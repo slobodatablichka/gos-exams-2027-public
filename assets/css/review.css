@@ -1,0 +1,6 @@
+.exam-review-bar{display:flex;justify-content:flex-end;margin:.4rem 0 .7rem}
+.exam-review-button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:5px;border:1px solid #d2dae2;border-radius:6px;background:#f6f9fb;color:#526b7e;cursor:pointer}
+.exam-review-button svg{width:100%;height:100%;display:block}
+.exam-review-button:hover,.exam-review-button:focus-visible{background:#eaf0f4;border-color:#8297a8;color:#263845}
+.exam-review-button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{.exam-review-bar{display:none}}
