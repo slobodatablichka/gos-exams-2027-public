@@ -14,5 +14,46 @@
  const bar=document.createElement('div');bar.className='exam-review-bar';bar.append(button);
  const nav=root.querySelector('.exam-subject-nav');if(nav)nav.after(bar);else root.prepend(bar);
  let selected='';button.addEventListener('pointerdown',()=>{const s=window.getSelection();selected=s&&s.anchorNode&&s.focusNode&&root.contains(s.anchorNode)&&root.contains(s.focusNode)?s.toString():'';});
- button.addEventListener('click',()=>{const c=context(location.pathname,script.dataset.version,selected);selected='';if(c)location.assign('https://logoscosmos.org/recorder-test/review.html#'+encodeURIComponent(JSON.stringify(c)));});
+
+ const origin='https://logoscosmos.org', endpoint=origin+'/recorder-test/review.html';
+ const key='exam-review-position-v1';
+ let panel,frame,handle,body,mode='compact',ready=false,dirty=true,active=false,clock='',url='',pending=null,drag=null;
+ const make=(tag,cls,label)=>{const e=document.createElement(tag);e.className=cls;if(label)e.textContent=label;return e;};
+ const control=(label,title,fn)=>{const e=make('button','exam-review-control',label);e.type='button';e.title=title;e.setAttribute('aria-label',title);e.onclick=fn;return e;};
+ const viewport=()=>({w:document.documentElement.clientWidth,h:window.innerHeight});
+ function clamp(x,y){const {w,h}=viewport();return [Math.max(0,Math.min(x,w-panel.offsetWidth)),Math.max(0,Math.min(y,h-panel.offsetHeight))];}
+ function place(x,y,save=false){const p=clamp(x,y);panel.style.left=p[0]+'px';panel.style.top=p[1]+'px';if(save)try{localStorage.setItem(key,JSON.stringify(p));}catch{}}
+ function fit(){if(panel)place(panel.offsetLeft,panel.offsetTop);}
+ function setMode(next){mode=next;panel.dataset.mode=next;body.inert=next==='collapsed';body.setAttribute('aria-hidden',String(next==='collapsed'));fit();}
+ function confirmLoss(){return (!dirty&&!active)||window.confirm('Рецензия может быть не сохранена. Закрыть окно и потерять запись или текст?');}
+ function dispose(){drag=null;clearTimeout(pending);panel.remove();panel=frame=handle=body=null;ready=false;dirty=true;active=false;clock='';button.setAttribute('aria-expanded','false');}
+ function close(){if(confirmLoss()){dispose();button.focus();}}
+ function full(){if(confirmLoss()){const target=url;dispose();location.assign(target);}}
+ function open(c){
+  url=endpoint+'#'+encodeURIComponent(JSON.stringify(c));ready=false;dirty=true;active=false;clock='';
+  panel=make('aside','exam-review-window');panel.setAttribute('aria-label','Рецензия на учебный материал');panel.dataset.mode='compact';
+  const top=make('div','exam-review-header');handle=make('div','exam-review-handle','Рецензия');handle.title='Переместить окно';handle.tabIndex=0;handle.setAttribute('aria-label','Переместить окно стрелками');
+  const collapse=control('−','Свернуть или восстановить',()=>setMode(mode==='collapsed'?'compact':'collapsed'));
+  const expand=control('□','Развернуть или уменьшить',()=>setMode(mode==='expanded'?'compact':'expanded'));
+  top.append(handle,collapse,expand,control('↗','Полноэкранный режим',full),control('×','Закрыть',close));
+  body=make('div','exam-review-body');const hint=make('p','exam-review-hint','Открывается диктофон…');frame=make('iframe','exam-review-frame');frame.title='Голосовая и текстовая рецензия';frame.allow="microphone https://logoscosmos.org";frame.src=url;body.append(hint,frame);panel.append(top,body);document.body.append(panel);
+  button.setAttribute('aria-expanded','true');mode='compact';
+  let p;try{p=JSON.parse(localStorage.getItem(key));}catch{}const v=viewport();if(!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))p=[v.w-panel.offsetWidth-12,v.h-panel.offsetHeight-12];place(...p);
+  pending=setTimeout(()=>{if(!ready&&panel){hint.textContent='Если диктофон не открылся, воспользуйтесь полноэкранным режимом (↗).';}},5000);
+  handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:panel.offsetLeft,top:panel.offsetTop};handle.setPointerCapture(e.pointerId);e.preventDefault();});
+  handle.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)place(drag.left+e.clientX-drag.x,drag.top+e.clientY-drag.y);});
+  const end=e=>{if(drag?.id===e.pointerId){drag=null;if(panel)place(panel.offsetLeft,panel.offsetTop,true);}};
+  handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);handle.addEventListener('lostpointercapture',end);
+  handle.addEventListener('keydown',e=>{const d={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(d){e.preventDefault();place(panel.offsetLeft+d[0],panel.offsetTop+d[1],true);}});
+ }
+ window.addEventListener('message',e=>{
+  if(!frame||e.origin!==origin||e.source!==frame.contentWindow)return;
+  const d=e.data;if(!d||d.type!=='lc-review-state'||d.schema!==1||typeof d.dirty!=='boolean'||typeof d.active!=='boolean'||typeof d.clock!=='string'||!/^\d{2}:\d{2}$/.test(d.clock))return;
+  ready=true;dirty=d.dirty;active=d.active;clock=d.clock;clearTimeout(pending);body.querySelector('.exam-review-hint').hidden=true;
+  handle.textContent=active?'Рецензия · '+clock:'Рецензия';
+ });
+ window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
+ window.addEventListener('beforeunload',e=>{if(panel&&(dirty||active)){e.preventDefault();e.returnValue='';}});
+ button.setAttribute('aria-expanded','false');
+ button.addEventListener('click',()=>{const c=context(location.pathname,script.dataset.version,selected);selected='';if(panel){if(mode==='collapsed')setMode('compact');handle.focus();return;}if(c)open(c);});
 })();
