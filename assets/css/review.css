@@ -29,3 +29,5 @@
 .exam-review-window[data-mode="fullscreen"]{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
 .exam-review-window[data-mode="fullscreen"] .exam-review-body{height:auto;flex:1}
 .exam-review-window[data-mode="fullscreen"] .exam-review-handle{cursor:default}
+
+.exam-review-window[data-mode="fullscreen"] .exam-review-full{width:auto;padding:0 8px;font:13px system-ui,sans-serif}
