@@ -31,3 +31,16 @@
 .exam-review-window[data-mode="fullscreen"] .exam-review-handle{cursor:default}
 
 .exam-review-window[data-mode="fullscreen"] .exam-review-full{width:auto;padding:0 8px;font:13px system-ui,sans-serif}
+
+
+/* M5 integration: preserve the accepted 6.7 recorder controls inside KINOVAR. */
+.kinovar-type button.exam-review-button{min-height:44px;padding:5px;border:1px solid #d2dae2;border-radius:6px;background:#f6f9fb;color:#526b7e}
+.kinovar-type button.exam-review-button:is(:hover,:focus-visible){background:#eaf0f4;border-color:#8297a8;color:#263845}
+.kinovar-type .exam-review-window button.exam-review-control{width:36px;height:36px;min-height:36px;padding:0;border:1px solid #8297a8;border-radius:5px;background:#fff;color:#263845;font:20px system-ui}
+.kinovar-type .exam-review-window button.exam-review-control:is(:hover,:active){background:#eaf0f4}
+.kinovar-type .exam-review-window button.exam-review-fallback{width:auto;height:auto;min-height:0;padding:4px 6px;border:0;background:transparent;color:#526b7e;font:12px system-ui,sans-serif}
+.kinovar-type .exam-review-window button.exam-review-fallback:is(:hover,:active){background:transparent;color:#263845}
+.kinovar-type .exam-review-window .exam-review-confirm button.exam-review-control{width:auto;height:auto;min-height:36px;padding:6px 8px;font:13px system-ui,sans-serif}
+.kinovar-type .exam-review-window[data-mode="fullscreen"] button.exam-review-full{width:auto;padding:0 8px;font:13px system-ui,sans-serif}
+.kinovar-type .exam-review-hint,.kinovar-type .exam-review-confirm-text{margin:0}
+@media(max-width:480px){.kinovar-type .exam-review-window button.exam-review-control{width:40px;height:40px;min-height:40px}}
