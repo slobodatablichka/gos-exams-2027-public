@@ -1,0 +1,12 @@
+/* Kinovar work-screen palette; layout and interaction remain in original module CSS. */
+@import url("../../fonts/kinovar/fonts.css");
+:root{--k-paper:#F7F4EB;--k-ink:#26231F;--k-red:#9E352B;--k-dark:#783029;--k-line:#b9ad98;--k-card:#fffdf7;--k-soft:#e9e3d5;--k-hover:#eadcd1;--k-muted:#5d554a;--k-good:#47684c;--k-bad:#9e352b;--k-warn:#8a6a33}
+body{background:var(--k-paper);color:var(--k-ink);font-family:"PT Sans",Arial,sans-serif}
+h1{font-family:Fedorovsk,serif;font-weight:400;color:var(--k-red);letter-spacing:normal}
+h2,h3{font-family:Literata,Georgia,serif;letter-spacing:normal}
+a{color:var(--k-red);text-underline-offset:.15em}
+button,select,input,textarea{font-family:"PT Sans",Arial,sans-serif;accent-color:var(--k-red)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid var(--k-ink);outline-offset:2px}
+.exam-global-nav{background:var(--k-paper);border-color:var(--k-line)}
+.exam-global-nav a{color:var(--k-red);text-decoration:none}
+.exam-global-nav a:hover,.exam-global-nav a:focus-visible{text-decoration:underline}

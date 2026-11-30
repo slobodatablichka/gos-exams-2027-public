@@ -1,0 +1,20 @@
+@import url("work-base.css");
+/* Existing three-stage panel geometry, dragging, hidden states and responsive breakpoints are inherited. */
+:root{--paper:var(--k-paper);--cream:var(--k-card);--ink:var(--k-ink);--muted:var(--k-muted);--line:var(--k-line);--sage:var(--k-red);--sage-dark:var(--k-dark);--soft:var(--k-soft);--gold:var(--k-warn);--focus:var(--k-ink);--danger:var(--k-bad);--success:var(--k-good);--shadow:none}
+header.top,.window,.feedback{background:var(--k-card);border-color:var(--k-line);box-shadow:none}
+.window,.selected-item,.category-drop,.apology-option,.oral-panel,.apology-feedback,.button,.trainer-nav a,.trainer-links .variant-links a,.taxonomy-toggle,.claim-category-select{border-radius:4px}
+.source-text,.selected-item p,.apology-option-text{font-family:Literata,Georgia,serif}
+.source-text{font-size:19px;line-height:1.65}
+.topline,.counter,.apology-category,.apology-explanation-heading,.oral-l3{color:var(--k-red)}
+.trainer-nav a,.trainer-links .variant-links a,.taxonomy-toggle,.stage3-context-links a{background:var(--k-card);border-color:var(--k-line);color:var(--k-red);box-shadow:none}
+.trainer-links .variant-links a[aria-current=page],.button.primary{background:var(--k-red);border-color:var(--k-red);color:white}
+.trainer-nav a:hover,.trainer-links a:hover,.button:hover,.source-unit:hover,.source-unit:focus-visible{background:var(--k-hover)}
+.trainer-links .variant-links a[aria-current=page]:hover,.button.primary:hover{background:var(--k-dark);color:white}
+.category-drop,.selected-item,.apology-option,.oral-panel,.apology-step,.stage-notice{background:var(--k-soft);border-color:var(--k-line);color:var(--k-ink)}
+.category-drop.over,.drop-zone.over,#taxonomy-panel[data-mode=apology] .category-drop.taxonomy-active,.apology-step.active{background:var(--k-hover);border-color:var(--k-red)}
+.apology-step.passed{background:#e4ede1;color:var(--k-good);border-color:var(--k-good)}
+.apology-option input{accent-color:var(--k-red)}
+.apology-option:hover,.apology-option:focus-within{background:var(--k-hover);border-color:var(--k-red)}
+.button,.trainer-nav a,.trainer-links .variant-links a{min-height:44px}
+.drag-ghost{background:var(--k-card);border-color:var(--k-red);font-family:Literata,Georgia,serif}
+@media(max-width:780px){.source-text{font-size:18px;line-height:1.5}}

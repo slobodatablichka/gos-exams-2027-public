@@ -15,7 +15,7 @@ async function generate(){
  const output=new Map(),emit=(p,s)=>{assert.ok(!output.has(p),"Duplicate "+p);output.set(p,s)};
  const template=read(PRIVATE,"prototypes/dogmatics/stage-06/template.html");
  const style=["prototypes/dogmatics/stage-04/stage1.css","prototypes/dogmatics/stage-05/stage5.css","prototypes/dogmatics/stage-06/stage6.css"].map(p=>read(PRIVATE,p)).join("\n\n");
- emit("assets/css/dogmatics-trainer.css",style+`
+ emit("assets/css/dogmatics-trainer.css",'@import url("../fonts/kinovar/fonts.css");\n'+style+`
 /* Dogmatics publication: standalone browser UI, independent of Jekyll Cayman CSS. */
 .trainer-nav,.trainer-links{max-width:1280px;margin:auto;padding:12px 28px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .trainer-nav a,.trainer-links .variant-links a{display:inline-block;padding:7px 12px;background:#fffcf7;border:1px solid #b7cbbf;border-radius:9px;text-decoration:none;color:#214b3a;font-weight:650}
@@ -27,7 +27,7 @@ async function generate(){
 .trainer-links a:hover,.trainer-nav a:hover{background:#e2eee3}
 #p8-note{background:#fff6df;border:1px solid #d9c79a;border-radius:10px;padding:12px 16px;margin-bottom:16px}
 @media(max-width:620px){.trainer-nav,.trainer-links{padding-left:14px;padding-right:14px}.trainer-nav a,.trainer-links .variant-links a{font-size:13px;padding:7px 9px}}
-`);
+`+"\n/* KINOVAR M3.4 presentation overlay */\n"+["work-base.css","work-dogmatics.css"].map(name=>read(PUBLIC,"assets/css/kinovar/"+name).replace(/^@import[^\n]*\n?/gm,"")).join("\n"));
  let ui=read(PRIVATE,"prototypes/dogmatics/stage-06/stage6-ui.js");
  const sourceUrlOld=`function sourceUrl(source){
     if(source.url)return source.url;

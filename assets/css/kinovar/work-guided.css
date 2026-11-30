@@ -1,0 +1,27 @@
+/* Scoped overrides of inline presentation only; no changes to tool DOM. */
+.kinovar-work main{max-width:900px}
+.kinovar-work main.wide{max-width:1200px}
+.kinovar-work .vg-root{font-family:"PT Sans",Arial,sans-serif;color:#26231F;max-width:100%}
+.kinovar-work .vg-root .vg-cue{font-family:Literata,Georgia,serif;background:#e9e3d5;border-radius:4px}
+.kinovar-work .vg-root :is(.vg-step,.vg-results,.vg-lesson){background:#fffdf7;border-color:#b9ad98;border-radius:4px}
+.kinovar-work .vg-root .vg-step.vg-current{border-color:#9E352B;background:#fffdf7}
+.kinovar-work .vg-root :is(.vg-section-label,.vg-stat){background:#e9e3d5;color:#26231F;border-radius:4px}
+.kinovar-work .vg-root :is(.vg-heading,.vg-step-head,.vg-source,.vg-stat span,.vg-details summary){color:#5d554a}
+.kinovar-work .vg-root button,.kinovar-work #full-day-guide :is(button,select),.kinovar-work .vm-tool :is(button,select){font-family:"PT Sans",Arial,sans-serif;border:1px solid #9E352B;color:#9E352B;background:#fffdf7;border-radius:4px;min-height:44px}
+.kinovar-work .vg-root button:hover:not(:disabled){background:#eadcd1}
+.kinovar-work .vg-root :is(.vg-reveal,.vg-jump),.kinovar-work #full-day-guide .fd-primary,.kinovar-work .vm-tool button[aria-pressed=true]{background:#9E352B;color:white;border-color:#9E352B;box-shadow:none}
+.kinovar-work .vg-root :is(.vg-reveal,.vg-jump):hover:not(:disabled){background:#783029;color:white}
+.kinovar-work .vg-root .vg-choice.is-correct,.kinovar-work #full-day-guide .fd-correct{background:#e4ede1;color:#35543b;border-color:#47684c}
+.kinovar-work .vg-root .vg-choice.is-wrong,.kinovar-work #full-day-guide .fd-wrong{background:#f4e3df;color:#8a3028;border-color:#9E352B}
+.kinovar-work #full-day-guide :is(.fd-card,details){border-color:#b9ad98;border-radius:4px;background:#fffdf7}
+.kinovar-work #full-day-guide .fd-current,.kinovar-work #full-day-guide .fd-heading{border-color:#9E352B}
+.kinovar-work #fd-jump{background:#9E352B!important}
+.kinovar-work progress{accent-color:#9E352B}
+.kinovar-work .vm-tool{font-family:"PT Sans",Arial,sans-serif;color:#26231F}
+.kinovar-work .vm-tool table{width:max-content;table-layout:fixed;border-collapse:separate}
+.kinovar-work .vm-tool :is(th,td){border-color:#b9ad98}
+.kinovar-work .vm-tool :is(thead th,th.vm-sticky,.vm-group){background:#e9e3d5}
+.kinovar-work .vm-tool :is(.vm-card,.vm-scroller,#vm-selected-picker){border-color:#b9ad98;border-radius:4px;background:#fffdf7}
+.kinovar-type .lit-quiz-nav__item,.kinovar-type .lit-quiz-nav__future{background:#fffdf7;border-color:#b9ad98;border-radius:4px;box-shadow:none;color:#26231F}
+.kinovar-type .lit-quiz-nav__item:hover,.kinovar-type .lit-quiz-nav__item:focus-visible{background:#eadcd1;border-color:#9E352B}
+.kinovar-type .lit-quiz-nav__item strong{color:#9E352B}.kinovar-type .lit-quiz-nav__item span{color:#5d554a}

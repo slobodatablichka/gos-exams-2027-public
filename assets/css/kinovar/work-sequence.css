@@ -1,0 +1,9 @@
+@import url("work-base.css");
+:root{font-family:"PT Sans",Arial,sans-serif;color:var(--k-ink);background:var(--k-paper)}
+.exam-panel,.exam-session{background:var(--k-card);border-color:var(--k-line);border-radius:4px}
+.exam-panel button,.exam-actions button{background:var(--k-red);color:white;border:1px solid var(--k-red);border-radius:4px;min-height:44px}
+.exam-actions button.secondary{background:var(--k-card);color:var(--k-red)}
+.exam-panel select,.exam-case-choice{background:var(--k-card);color:var(--k-ink);border-color:var(--k-line);border-radius:4px;min-height:44px}
+.exam-sequence a,.exam-panel summary{color:var(--k-red)}
+.exam-note,.exam-status,.exam-panel label{color:var(--k-muted)}
+.exam-status.checked{color:var(--k-good)}

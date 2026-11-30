@@ -1,0 +1,20 @@
+@import url("work-base.css");
+:root{font-family:"PT Sans",Arial,sans-serif;color:var(--k-ink);background:var(--k-paper)}
+.column,.report,.detail,.liturgics-trainer-nav,.exam-sequence-nav{background:var(--k-card);border-color:var(--k-line);border-radius:4px}
+.column.sandbox{background:#eee7db;border-color:#b9ad98}
+.column.pyramid{background:#e7eddf;border-color:#9cae98}
+.column.sandbox .heading,.column.sandbox .count{background:#e9dfd0;color:var(--k-ink)}
+.column.pyramid .heading,.column.pyramid .count{background:#dce7d7;color:#35543b}
+.column.sandbox .brick,.column.pyramid .brick,.brick{background:var(--k-card);border-color:var(--k-line);border-radius:4px}
+.brick.selected,.brick:hover{border-color:var(--k-red);background:var(--k-hover)}
+.slot.target{background:var(--k-red)}
+.controls{border-color:var(--k-line)}
+.controls button,.smallbtn,.liturgics-trainer-nav__adjacent a{background:var(--k-card);border:1px solid var(--k-red);color:var(--k-red);border-radius:4px}
+.controls button:active,.smallbtn:active{background:var(--k-hover)}
+#checkBtn{background:var(--k-red);color:white}
+.controls button{min-height:44px}
+.header a,header a,.footer a,.footer button,.detail a,.liturgics-trainer-nav a,.result-l3-link,.exam-sequence-nav a{color:var(--k-red)}
+.sub,.count,.kbd,.detail .muted,.liturgics-trainer-nav__note{color:var(--k-muted)}
+.report.good{border-color:var(--k-good)}.report.warn{border-color:var(--k-warn)}
+.swap-columns{color:var(--k-red)}.swap-columns:hover{color:var(--k-dark);background:var(--k-card)}
+.ghost{background:var(--k-hover);border-color:var(--k-red)}
