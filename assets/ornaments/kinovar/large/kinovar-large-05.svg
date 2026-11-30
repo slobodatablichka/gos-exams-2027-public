@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" role="img" aria-label="Киноварь — БЗ-05. Плетение">
+<defs>
+ <g id="bz5-knot" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="9" d="M-76 0 Q-76-10-65-20 L-15-58 Q0-70 15-58 L65-20 Q76-10 76 0 Q76 10 65 20 L15 58 Q0 70-15 58 L-65 20 Q-76 10-76 0Z"/>
+  <path stroke-width="8" d="M-44-34 L-11-8 M11 8 L44 34 M-44 34 L44-34"/>
+  <path stroke-width="5" d="M-24-45 Q-12-30 0-38 Q12-46 1-51 M24 45 Q12 30 0 38 Q-12 46-1 51"/>
+  <path stroke-width="5" d="M-58 0 Q-43-13-34 0 Q-43 13-58 0 M58 0 Q43-13 34 0 Q43 13 58 0"/>
+ </g>
+ <g id="bz5-flower" fill="currentColor"><path d="M0 0 C-6-12-25-12-25-25 C-25-34-13-36-9-27 C-11-39-3-43 0-48 C3-43 11-39 9-27 C13-36 25-34 25-25 C25-12 6-12 0 0Z M0-12 Q-10-24 0-35 Q10-24 0-12Z" fill-rule="evenodd"/></g>
+ <g id="bz5-corner" fill="currentColor"><path d="M76 54 C50 42 26 35 18 19 C9 2 33-4 43 8 C54 21 36 32 30 20 C41 22 44 11 34 9 C20 5 21 21 36 28 C51 36 71 27 79 10 C89 29 80 38 65 40 C80 42 91 49 94 61Z"/><path d="M43 39 Q18 38 12 52 Q24 48 31 59 Q36 48 43 39Z"/></g>
+ <g id="bz5-side" fill="currentColor"><path d="M113 116 C100 110 91 96 99 85 C106 77 118 84 116 94 C112 87 105 90 106 97 C107 105 116 108 125 116 C116 124 107 127 106 135 C105 142 112 145 116 138 C118 148 106 155 99 147 C91 136 100 122 113 116Z"/><path d="M83 116 Q96 103 106 116 Q96 129 83 116Z"/></g>
+</defs>
+<g color="inherit">
+ <g fill="none" stroke="currentColor" stroke-linecap="butt">
+  <path stroke-width="14" d="M256.10 178.67 A125 79 0 1 1 281.76 161.88"/>
+  <path stroke-width="3" d="M243.48 166.16 A108 62 0 0 1 116.52 166.16 M116.52 65.84 A108 62 0 0 1 243.48 65.84"/>
+  <path stroke-width="14" d="M283.90 53.33 A125 79 0 0 1 461.76 161.88 M436.10 178.67 A125 79 0 0 1 258.24 70.12"/>
+  <path stroke-width="3" d="M423.48 166.16 A108 62 0 0 1 296.52 166.16 M296.52 65.84 A108 62 0 0 1 423.48 65.84"/>
+  <path stroke-width="14" d="M463.90 53.33 A125 79 0 1 1 438.24 70.12"/>
+  <path stroke-width="3" d="M603.48 166.16 A108 62 0 0 1 476.52 166.16 M476.52 65.84 A108 62 0 0 1 603.48 65.84"/>
+ </g>
+ <use href="#bz5-knot" transform="translate(180 116) scale(.65 .75)"/>
+ <use href="#bz5-knot" transform="translate(360 116) scale(.65 .75)"/>
+ <use href="#bz5-knot" transform="translate(540 116) scale(.65 .75)"/>
+ <path fill="currentColor" fill-rule="evenodd" d="M270 84 Q300 116 270 148 Q240 116 270 84Z M270 98 Q282 116 270 134 Q258 116 270 98Z M450 84 Q480 116 450 148 Q420 116 450 84Z M450 98 Q462 116 450 134 Q438 116 450 98Z"/>
+ <use href="#bz5-flower" transform="translate(270 57) scale(.88)"/><use href="#bz5-flower" transform="translate(450 57) scale(.88)"/>
+ <use href="#bz5-flower" transform="translate(270 175) scale(.88 -.88)"/><use href="#bz5-flower" transform="translate(450 175) scale(.88 -.88)"/>
+ <use href="#bz5-corner" transform="translate(18 8)"/><use href="#bz5-corner" transform="translate(702 8) scale(-1 1)"/>
+ <use href="#bz5-corner" transform="translate(18 224) scale(1 -1)"/><use href="#bz5-corner" transform="translate(702 224) scale(-1 -1)"/>
+ <use href="#bz5-side"/><use href="#bz5-side" transform="translate(720 0) scale(-1 1)"/>
+ <path fill="currentColor" d="M360 8 Q345 20 360 32 Q375 20 360 8Z M360 200 Q345 212 360 224 Q375 212 360 200Z"/>
+</g>
+</svg>

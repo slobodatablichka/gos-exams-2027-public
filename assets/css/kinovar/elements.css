@@ -1,0 +1,40 @@
+/* Element-specific rules; typography and interface primitives inherited. */
+.kinovar-content{min-width:0;display:flow-root}
+.kinovar-content :is(p,li,dd){overflow-wrap:anywhere}
+.kinovar-content dt{font-weight:700}.kinovar-content dd{margin:0 0 .7rem 1.25rem}
+.kinovar-content .dates{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem}
+.kinovar-content .dates dd{margin:0}
+.kinovar-content .chain{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.kinovar-content .chain span{border:1px solid #b9ad98;border-radius:4px;padding:.55rem}
+.kinovar-content cite,.kinovar-content figcaption,.kinovar-content small{font:14px/1.5 "PT Sans",sans-serif}
+.kinovar-content cite{display:block;margin-top:.5rem;color:#5d554a}
+.kinovar-content .statement,.kinovar-content .notice,.kinovar-content .wrong,.kinovar-content .right,.kinovar-content .step{border:1px solid #b9ad98;border-inline-start:3px solid #827762;padding:.8rem;margin:.8rem 0}
+.kinovar-content .wrong{border-inline-start-color:#9E352B}
+.kinovar-content .right{border-inline-start-color:#47684c}
+.kinovar-content .notice{border-inline-start-color:#8a6a33}
+.kinovar-content :is(.statement,.notice,.wrong,.right,.step)>p:last-child{margin-bottom:0}
+.kinovar-content details{border:1px solid #b9ad98;border-radius:4px;padding:.7rem;margin:.7rem 0}
+.kinovar-content summary{cursor:pointer;font-weight:600}
+.kinovar-content .content-scroll{max-width:100%;overflow-x:auto}
+.kinovar-content table.wide{min-width:620px}
+.kinovar-content table.liturgy-table{min-width:1200px}
+.kinovar-content .liturgy-table td{white-space:pre-line}
+.kinovar-content table th{background:#e9e3d5}
+.kinovar-content caption{caption-side:top;text-align:left;font:14px/1.5 "PT Sans",sans-serif;margin-bottom:.5rem}
+.kinovar-content figure{margin:0}.kinovar-content figure img{display:block;max-width:100%;height:auto}
+.kinovar-content .scan{min-height:170px;border:1px dashed #b9ad98;display:grid;place-content:center;text-align:center}
+.kinovar-content .service-sign{display:inline-flex;vertical-align:middle;width:40px;height:40px}
+.kinovar-content .service-sign svg{width:100%;height:100%}
+.kinovar-content .replica{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.6rem;margin:.5rem 0}
+.kinovar-content .replica>b{color:var(--red);text-align:center;border:1px solid #b9ad98;align-self:start}
+.kinovar-content .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.kinovar-content .board section{border:1px solid #b9ad98;padding:.7rem;min-width:0}
+.kinovar-content .board .tile{margin:.5rem 0;font:16px/1.5 "PT Sans",sans-serif}
+.kinovar-content fieldset{min-width:0;border:1px solid #b9ad98;margin:.8rem 0;padding:.7rem}
+.kinovar-content label{display:block;margin:.5rem 0;font:16px/1.5 "PT Sans",sans-serif}
+.kinovar-content :is(select,textarea){max-width:100%;padding:.6rem;border:1px solid #9e9381;border-radius:4px;background:#fffdf7;color:var(--ink)}
+.kinovar-content textarea{display:block;width:100%;min-height:100px}
+.kinovar-content :is(input[type=radio],input[type=checkbox]){width:20px;height:20px;vertical-align:middle;accent-color:var(--red)}
+.kinovar-content progress{width:100%;accent-color:var(--red)}
+.kinovar-content .note{font-size:.9375rem;margin:1rem 0}
+@media(max-width:600px){.kinovar-content .board{grid-template-columns:1fr}.kinovar-content .chain{flex-direction:column;align-items:stretch}.kinovar-content .chain>b{text-align:center;transform:rotate(90deg)}}

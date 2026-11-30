@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 132" color="#26231F" role="img" aria-label="Киноварь — большая растительная заставка 01">
+<defs><g id="sprig"><g fill="black">
+<path d="M299 104 C266 110 248 97 230 75 C209 48 180 35 150 43 C120 51 111 78 83 83 C62 87 41 73 48 54 C53 41 72 39 79 51 C85 63 71 72 64 61 C77 65 79 49 65 49 C50 49 51 68 67 73 C91 82 108 52 129 41 C168 18 210 38 236 68 C258 94 274 101 299 96Z"/>
+<path d="M248 87 C230 83 212 92 193 82 C175 72 171 52 151 50 C166 45 190 49 204 61 C215 71 226 78 248 87Z"/>
+<path d="M219 65 C207 45 208 29 184 20 C208 17 230 28 231 48 C232 56 225 61 219 65Z"/>
+<path d="M179 39 C166 25 145 24 126 30 C113 34 102 29 95 20 C96 38 116 46 135 39 C151 33 163 36 179 39Z"/>
+<path d="M118 55 C99 50 91 35 91 20 C74 25 76 43 88 51 C96 57 106 58 118 55Z"/>
+<path d="M111 69 C97 91 77 105 49 100 C60 110 90 114 108 99 C119 90 121 77 111 69Z"/>
+<path d="M137 55 C129 76 137 97 158 105 C148 91 156 76 150 65 C147 60 143 57 137 55Z"/>
+<path d="M163 66 C178 85 170 100 190 108 C203 111 216 105 220 96 C208 102 195 99 191 91 C184 77 176 70 163 66Z"/>
+<path d="M33 27 C49 19 65 23 72 36 C58 31 53 39 47 42 C38 46 30 39 33 27Z M29 80 C42 80 46 91 40 99 C31 108 24 97 29 80Z"/>
+<circle cx="116" cy="105" r="3"/><circle cx="235" cy="106" r="3"/><circle cx="245" cy="29" r="3"/>
+<path d="M256 86 C241 73 242 52 253 43 C250 59 266 61 268 73 C269 80 263 85 256 86Z"/>
+</g><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round"><path d="M197 26 Q216 38 221 55 M161 54 Q186 60 207 77 M87 29 Q88 46 105 52 M56 101 Q87 105 108 80 M141 65 Q143 87 150 96 M177 79 Q183 98 201 104 M104 27 Q121 36 140 30 M253 55 Q254 70 260 77"/></g></g><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="132" style="mask-type:luminance"><rect x="9" y="10" width="582" height="112" fill="white"/><use href="#sprig"/><use href="#sprig" transform="translate(600 0) scale(-1 1)"/><g fill="black"><path d="M300 108 C284 89 279 72 285 53 C267 55 258 42 260 30 C277 31 287 41 290 49 C283 34 289 22 300 16 C311 22 317 34 310 49 C313 41 323 31 340 30 C342 42 333 55 315 53 C321 72 316 89 300 108Z"/><path d="M300 112 Q279 109 270 92 Q289 94 300 112 Q311 94 330 92 Q321 109 300 112Z"/></g><path d="M300 25 V94 M300 62 Q282 47 269 37 M300 62 Q318 47 331 37" stroke="white" stroke-width="2" fill="none"/></mask></defs>
+<g fill="currentColor"><rect x="9" y="10" width="582" height="112" mask="url(#cut)"/><rect x="3" y="4" width="594" height="124" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7 H591 M9 125 H591" stroke="currentColor" stroke-width="1"/></g></svg>

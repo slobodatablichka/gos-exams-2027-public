@@ -1,0 +1,33 @@
+/* Shared presentation entry point. Reuse accepted typography and UI rules. */
+@import url("../../fonts/kinovar/fonts.css");
+@import url("typography.css");
+@import url("pages.css");
+/* Semantic content rules live in the common element stylesheet, not per page. */
+@import url("elements.css");
+.kinovar-type .skip{position:absolute;inset-inline-start:1rem;top:-10rem;padding:.5rem;background:var(--paper);z-index:10}
+.kinovar-type .skip:focus{top:1rem}
+.kinovar-type .kinovar-content{display:flow-root;min-width:0}
+.kinovar-type .kinovar-content [data-kinovar-slot]{min-width:0}
+.kinovar-type .kinovar-content :is(p,li,dd){overflow-wrap:anywhere}
+.kinovar-type .primary:hover,.kinovar-type [aria-current=page]:hover,.kinovar-type [aria-pressed=true]:hover{background:#812c24;color:white}
+
+/* Quiet presentation: common semantic controls, independent of subject. */
+.kinovar-type .nav a{text-decoration:none}
+.kinovar-type .nav a:hover,.kinovar-type .nav a:focus-visible{text-decoration:underline}
+.kinovar-type .quiet-question-text a{font-weight:400;color:var(--ink);text-decoration:none}
+.kinovar-type .quiet-question-text a:hover,.kinovar-type .quiet-question-text a:focus-visible{color:var(--red);text-decoration:underline}
+.kinovar-type .quiet-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem .8rem;border:1px solid #b9ad98;border-radius:4px;color:var(--red);text-decoration:none;text-align:center;font:400 1rem/1.35 "PT Sans",sans-serif;overflow-wrap:anywhere;min-width:0}
+.kinovar-type .quiet-entry{background:#F0EADF}
+.kinovar-type .quiet-material{background:transparent}
+.kinovar-type .quiet-download{color:#5d554a;border-color:#c6bcac;font-size:.875rem}
+.kinovar-type .quiet-button:hover,.kinovar-type .quiet-button:focus-visible{background:#e9e0d1;text-decoration:none}
+.kinovar-type .quiet-button[aria-current=page],.kinovar-type .quiet-button[aria-pressed=true]{background:var(--red);color:white}
+.kinovar-type .quiet-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.kinovar-type .quiet-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.kinovar-type .quiet-question{padding:.8rem 0;border-bottom:1px solid #d8d0c1}
+.kinovar-type .quiet-question:last-child{border:0}
+.kinovar-type .quiet-question .fos-number{text-align:start;font-size:var(--lesson)}
+.kinovar-type .quiet-pdf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0}
+.kinovar-type .quiet-downloads,.kinovar-type .quiet-extras{margin-top:1rem}
+.kinovar-type .quiet-pdfs summary{cursor:pointer;font:400 1rem/1.5 "PT Sans",sans-serif}
+@media(max-width:600px){.kinovar-type .quiet-entry-grid{grid-template-columns:1fr}.kinovar-type .quiet-pdf-row{grid-template-columns:1fr}}

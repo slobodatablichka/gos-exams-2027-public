@@ -1,0 +1,42 @@
+/* Stage 11: page composition only. Typography inherited from stage 9. */
+.kinovar-type main{max-width:calc(720px + 2 * var(--gutter))}
+.kinovar-type main.wide{max-width:1200px}
+.album{padding:12px 16px;background:#e9e3d5;border-bottom:1px solid #b9ad98;font:16px/1.5 "PT Sans",sans-serif}
+.album label{display:block}.album select{max-width:100%;width:100%}
+.kinovar-type :is(button,select,input,textarea,.control){font:400 1rem/1.35 "PT Sans",sans-serif}
+.kinovar-type :is(button,.control){display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.55rem .8rem;border:1px solid var(--red);border-radius:4px;color:var(--red);background:transparent;text-decoration:none;cursor:pointer;text-align:center}
+.kinovar-type :is(button,.control):hover{background:#eadcd1}
+.kinovar-type :is(button,.control):active{background:#ddc8b8}
+.kinovar-type :is(.primary,[aria-current=page],[aria-pressed=true]){background:var(--red);color:white}
+.kinovar-type :is(button,.control):disabled{opacity:.5;cursor:default}
+.kinovar-type :is(button,a,select,input,textarea,summary):focus-visible{outline:3px solid #26231F;outline-offset:3px}
+.nav,.actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin:.8rem 0}
+.nav a{min-height:44px;display:inline-flex;align-items:center;padding:.25rem .5rem;font:16px/1.35 "PT Sans",sans-serif}
+.nav details{font:16px/1.35 "PT Sans",sans-serif}.nav summary{cursor:pointer;padding:.7rem .4rem}
+.nav details a{display:block}
+.hero,.orn-line,.orn-end{display:block;height:auto;max-width:100%;margin:1rem auto}
+.hero{width:min(100%,var(--orn-width));margin:1.2rem auto .65rem}
+.orn-line{width:min(100%,var(--orn-width));margin:1.4rem auto .7rem}
+.orn-end{width:min(100%,var(--orn-width));margin:1.5rem auto}
+.pen{width:24px;height:24px;object-fit:contain}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.tile,.work{border:1px solid #b9ad98;border-radius:4px;padding:.9rem;min-width:0}
+.tile a{display:block;font-weight:600}.tile p{margin:.4rem 0 0}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:1rem 0}
+.levels .control{display:flex;flex-direction:column;padding:.5rem .2rem}
+.levels small{font-size:.78rem}
+.task-title{font:400 var(--task)/1.2 Fedorovsk,serif;color:var(--red)}
+.work label{display:block;margin:.5rem 0}.work input[type=radio],.work input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:.4rem}
+.work select,.work textarea{max-width:100%;width:100%;padding:.6rem;border:1px solid #9e9381;border-radius:4px;background:#fffdf7;color:var(--ink)}
+.work progress{width:100%;accent-color:var(--red)}
+.feedback{border-inline-start:3px solid var(--red);padding:.6rem;margin:.7rem 0;font:16px/1.5 "PT Sans",sans-serif}
+.table-scroll{overflow:auto;max-width:100%}.table-scroll table{min-width:480px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.question-row{padding:.75rem 0;border-bottom:1px solid #b9ad98}
+.footer-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.album-note{font:14px/1.4 "PT Sans",sans-serif;color:#5d554a}
+@media(max-width:600px){.cards,.split{grid-template-columns:1fr}.kinovar-type main{padding-top:.8rem}.nav{gap:.1rem}.nav a{padding:.2rem .4rem}.hero{margin:.8rem auto .5rem}.tile,.work{padding:.7rem}}
+
+/* Canonical ending sizes, approved 28.11.2026; applies to all specimens and future components. */
+.orn-end[data-ornament="endings-02"]{width:min(100%,168px)}
+.orn-end[data-ornament="endings-03"]{width:min(100%,138px)}

@@ -1,0 +1,17 @@
+/* KINOVAR: local fonts only; stage 8, not public integration. */
+@font-face{font-family:Pomorsky;unicode-range:U+0-42C,U+42E,U+430-10FFFF;src:url("pomorsky/Pomorsky-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Fedorovsk;src:url("fedorovsk/Fedorovsk-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url("literata/Literata%5Bopsz,wght%5D.ttf") format("truetype");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url("literata/Literata-Italic%5Bopsz,wght%5D.ttf") format("truetype");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"PT Sans";src:url("pt-sans/PT_Sans-Web-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"PT Sans";src:url("pt-sans/PT_Sans-Web-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"PT Sans";src:url("pt-sans/PT_Sans-Web-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"PT Sans";src:url("pt-sans/PT_Sans-Web-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+
+/* Pomorsky has placeholder outlines for Э (U+042D) and Я (U+042F). Use Fedorovsk for these capitals. */
+.kinovar-dropcap{font-family:Pomorsky,Fedorovsk,serif;font-weight:400;font-style:normal}
+
+/* Fedorovsk family-level digit correction; shared text processor supplies attributes. */
+.kinovar-fedorovsk-run{white-space:nowrap}
+[data-kinovar-fedorovsk-digit]{font-size:1.3em;line-height:1;vertical-align:baseline}
+[data-kinovar-fedorovsk-digit="2"],[data-kinovar-fedorovsk-digit="3"],[data-kinovar-fedorovsk-digit="5"],[data-kinovar-fedorovsk-digit="7"],[data-kinovar-fedorovsk-digit="9"]{vertical-align:.15em}
