@@ -1,21 +1,10 @@
 ---
-layout: default
-title: Учебные материалы ФОС — 2027
+layout: kinovar-catalog
+title: "Учебные материалы"
+kinovar_type: P02
+kinovar_hero: "БЗ-01"
 ---
 
-[Главная](../index.html) › **Учебные материалы**
+<div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="../subjects/nt/2027/index.html">Священное Писание Нового Завета</a><a class="quiet-button quiet-entry" href="../subjects/ot/2027/index.html">Священное Писание Ветхого Завета</a><a class="quiet-button quiet-entry" href="../subjects/oi/2027/index.html">Общецерковная история</a><a class="quiet-button quiet-entry" href="../subjects/rpc/2027/index.html">История Русской Православной Церкви</a><a class="quiet-button quiet-entry" href="../subjects/dogmatics/2027/index.html">Догматическое богословие</a><a class="quiet-button quiet-entry" href="../subjects/liturgics/2027/index.html">Литургика</a></div>
 
-# Учебные материалы нового ФОС-2027
-
-По шести дисциплинам подготовлены 150 официальных вопросов. Выберите предмет и вопрос по официальному номеру от 1 до 25.
-
-**L3** — полный учебный разбор. **L2** — связный устный ответ. **L1** — краткие тезисы. PDF доступны для отдельных вопросов и в полных сборниках.
-
-- [Священное Писание Нового Завета](../subjects/nt/2027/index.html) — 25 вопросов №1–25.
-- [Священное Писание Ветхого Завета](../subjects/ot/2027/index.html) — 25 вопросов №1–25.
-- [Общецерковная история](../subjects/oi/2027/index.html) — 25 вопросов №1–25.
-- [История Русской Православной Церкви](../subjects/rpc/2027/index.html) — 25 вопросов №1–25.
-- [Догматическое богословие](../subjects/dogmatics/2027/index.html) — 25 вопросов №1–25.
-- [Литургика](../subjects/liturgics/2027/index.html) — 25 вопросов №1–25.
-
-[**Общий указатель и PDF-сборники**](../subjects/index.html)
+<a class="quiet-button quiet-download" href="../subjects/index.html">Общий указатель и PDF-сборники</a>

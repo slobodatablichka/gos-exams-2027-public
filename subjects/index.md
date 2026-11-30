@@ -1,19 +1,11 @@
 ---
-layout: default
-title: Предметы ФОС БПДС — 2027
+layout: kinovar-catalog
+title: "Все предметы"
+kinovar_type: P02
+kinovar_hero: "БЗ-09"
 ---
 
-[Главная](../index.html) › **Предметы**
+<div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="nt/2027/index.html">Священное Писание Нового Завета</a><a class="quiet-button quiet-entry" href="ot/2027/index.html">Священное Писание Ветхого Завета</a><a class="quiet-button quiet-entry" href="oi/2027/index.html">Общецерковная история</a><a class="quiet-button quiet-entry" href="rpc/2027/index.html">История Русской Православной Церкви</a><a class="quiet-button quiet-entry" href="dogmatics/2027/index.html">Догматическое богословие</a><a class="quiet-button quiet-entry" href="liturgics/2027/index.html">Литургика</a></div>
 
-# Предметы государственного экзамена — 2027
-
-Здесь размещены **только новые официальные вопросы ФОС-2027**. Каждый предмет содержит 25 вопросов, ответы L3/L2/L1 и PDF-сборники.
-
-- **[Священное Писание Нового Завета](nt/2027/index.html)** — 25 вопросов №1–25 · [PDF L3](nt/2027/pdf/l3.pdf) · [PDF L2](nt/2027/pdf/l2.pdf) · [PDF L1](nt/2027/pdf/l1.pdf).
-- **[Священное Писание Ветхого Завета](ot/2027/index.html)** — 25 вопросов №1–25 · [PDF L3](ot/2027/pdf/l3.pdf) · [PDF L2](ot/2027/pdf/l2.pdf) · [PDF L1](ot/2027/pdf/l1.pdf).
-- **[Общецерковная история](oi/2027/index.html)** — 25 вопросов №1–25 · [PDF L3](oi/2027/pdf/l3.pdf) · [PDF L2](oi/2027/pdf/l2.pdf) · [PDF L1](oi/2027/pdf/l1.pdf).
-- **[История Русской Православной Церкви](rpc/2027/index.html)** — 25 вопросов №1–25 · [PDF L3](rpc/2027/pdf/l3.pdf) · [PDF L2](rpc/2027/pdf/l2.pdf) · [PDF L1](rpc/2027/pdf/l1.pdf).
-- **[Догматическое богословие](dogmatics/2027/index.html)** — 25 вопросов №1–25 · [PDF L3](dogmatics/2027/pdf/l3.pdf) · [PDF L2](dogmatics/2027/pdf/l2.pdf) · [PDF L1](dogmatics/2027/pdf/l1.pdf).
-- **[Литургика](liturgics/2027/index.html)** — 25 вопросов №1–25 · [PDF L3](liturgics/2027/pdf/l3.pdf) · [PDF L2](liturgics/2027/pdf/l2.pdf) · [PDF L1](liturgics/2027/pdf/l1.pdf).
-
-[Главная](../index.html) · [Библиотека БПДС](https://library.logoscosmos.org/bpds/gos-exams-2027/)
+{% include kinovar-ornament.html code="ОЛ-05" %}
+<section class="quiet-downloads"><h2>Скачать сборники</h2><details class="quiet-pdfs"><summary>PDF по дисциплинам</summary><section><h3>Священное Писание Нового Завета</h3><div class="quiet-actions"><a class="quiet-button quiet-download" href="nt/2027/pdf/l3.pdf">PDF L3</a><a class="quiet-button quiet-download" href="nt/2027/pdf/l2.pdf">PDF L2</a><a class="quiet-button quiet-download" href="nt/2027/pdf/l1.pdf">PDF L1</a></div></section><section><h3>Священное Писание Ветхого Завета</h3><div class="quiet-actions"><a class="quiet-button quiet-download" href="ot/2027/pdf/l3.pdf">PDF L3</a><a class="quiet-button quiet-download" href="ot/2027/pdf/l2.pdf">PDF L2</a><a class="quiet-button quiet-download" href="ot/2027/pdf/l1.pdf">PDF L1</a></div></section><section><h3>Общецерковная история</h3><div class="quiet-actions"><a class="quiet-button quiet-download" href="oi/2027/pdf/l3.pdf">PDF L3</a><a class="quiet-button quiet-download" href="oi/2027/pdf/l2.pdf">PDF L2</a><a class="quiet-button quiet-download" href="oi/2027/pdf/l1.pdf">PDF L1</a></div></section><section><h3>История Русской Православной Церкви</h3><div class="quiet-actions"><a class="quiet-button quiet-download" href="rpc/2027/pdf/l3.pdf">PDF L3</a><a class="quiet-button quiet-download" href="rpc/2027/pdf/l2.pdf">PDF L2</a><a class="quiet-button quiet-download" href="rpc/2027/pdf/l1.pdf">PDF L1</a></div></section><section><h3>Догматическое богословие</h3><div class="quiet-actions"><a class="quiet-button quiet-download" href="dogmatics/2027/pdf/l3.pdf">PDF L3</a><a class="quiet-button quiet-download" href="dogmatics/2027/pdf/l2.pdf">PDF L2</a><a class="quiet-button quiet-download" href="dogmatics/2027/pdf/l1.pdf">PDF L1</a></div></section><section><h3>Литургика</h3><div class="quiet-actions"><a class="quiet-button quiet-download" href="liturgics/2027/pdf/l3.pdf">PDF L3</a><a class="quiet-button quiet-download" href="liturgics/2027/pdf/l2.pdf">PDF L2</a><a class="quiet-button quiet-download" href="liturgics/2027/pdf/l1.pdf">PDF L1</a></div></section></details></section>

@@ -1,22 +1,11 @@
 ---
-layout: default
-title: Практика — Госэкзамены 2027
+layout: kinovar-catalog
+title: "Практика"
+kinovar_type: P02
+kinovar_hero: "БЗ-05"
 ---
 
-# Практика
+<section class="quiet-group"><h2>Литургика</h2><div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="../subjects/liturgics/2027/practicum/index.html">Богослужебный практикум — занятия и учебные материалы</a><a class="quiet-button quiet-entry" href="../subjects/liturgics/2027/trainers/index.html">Составление богослужений и поиск ошибок</a><a class="quiet-button quiet-entry" href="../subjects/liturgics/2027/trainers/sequence.html">Самопроверка по выбранным вопросам</a><a class="quiet-button quiet-entry" href="../subjects/liturgics/2027/trainers/year.html">Богослужебный год</a></div><p class="note">Учебные материалы доступны для занятий №1–4. Занятия №5–10 представлены планами.</p></section>
 
-**[Богослужебный практикум — программа десяти занятий](../subjects/liturgics/2027/practicum/index.html)** — учебные материалы №1–4 готовы. Материалы занятий №5–10 будут разработаны после проведения первого круга и анализа его результатов.
-
-**[Литургика — каталог 61 электронного тренажёра](../subjects/liturgics/2027/trainers/index.html)** — 15 основных заданий, 45 вариантов А/Б/В и одно дополнительное диагностическое.
-
-[Последовательная экзаменационная тренировка](../subjects/liturgics/2027/trainers/sequence.html) — один вопрос, выбранные или все 15.
-
-[Богослужебный год](../subjects/liturgics/2027/trainers/year.html) — подготовленные календарные случаи.
-
-Сборка богослужебных последований и выявление ошибок. Все задания распределены по занятиям №1–4, указаны номера ФОС, ссылки на преподавательские образцы и полный ответ L3.
-
-[Все предметы нового ФОС](../subjects/index.html)
-
-<!-- dogmatics-2027-trainers:start -->
-**[Догматика — 40 электронных тренажёров](../subjects/dogmatics/2027/trainers/index.html)** — 10 практических номеров ФОС и 30 учебных вариантов.
-<!-- dogmatics-2027-trainers:end -->
+{% include kinovar-ornament.html code="ОЛ-05" %}
+<section class="quiet-group"><h2>Догматическое богословие</h2><div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="../subjects/dogmatics/2027/trainers/index.html">Распознавание и опровержение ересей</a></div></section>

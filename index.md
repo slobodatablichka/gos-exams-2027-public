@@ -1,35 +1,11 @@
 ---
-layout: default
-title: Госэкзамены — 2027
+layout: kinovar-catalog
+title: "Дисциплины"
+kinovar_type: P01
+kinovar_hero: "БЗ-10"
 ---
 
-# Государственные экзамены — 2027
+<div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="subjects/nt/2027/index.html">Священное Писание Нового Завета</a><a class="quiet-button quiet-entry" href="subjects/ot/2027/index.html">Священное Писание Ветхого Завета</a><a class="quiet-button quiet-entry" href="subjects/oi/2027/index.html">Общецерковная история</a><a class="quiet-button quiet-entry" href="subjects/rpc/2027/index.html">История Русской Православной Церкви</a><a class="quiet-button quiet-entry" href="subjects/dogmatics/2027/index.html">Догматическое богословие</a><a class="quiet-button quiet-entry" href="subjects/liturgics/2027/index.html">Литургика</a></div>
 
-Учебные материалы по **утверждённому ФОС БПДС** для подготовки к государственным экзаменам 2027 года.
-
-**Шесть дисциплин · 150 вопросов · три уровня ответа · PDF-сборники.**
-
-[**Практика: экзаменационные тренажёры**](practice/index.html)
-
-[**Литургика — изучение богослужебных последований**](subjects/liturgics/2027/quiz/index.html) · [**Всенощное бдение**](subjects/liturgics/2027/vigil-guided.html)
-
-[Богослужебный год: учебные случаи](subjects/liturgics/2027/trainers/year.html)
-
-## Дисциплины
-
-- **[Священное Писание Нового Завета](subjects/nt/2027/index.html)** — 25 официальных вопросов, уровни L3/L2/L1 и PDF.
-- **[Священное Писание Ветхого Завета](subjects/ot/2027/index.html)** — 25 официальных вопросов, уровни L3/L2/L1 и PDF.
-- **[Общецерковная история](subjects/oi/2027/index.html)** — 25 официальных вопросов, уровни L3/L2/L1 и PDF.
-- **[История Русской Православной Церкви](subjects/rpc/2027/index.html)** — 25 официальных вопросов, уровни L3/L2/L1 и PDF.
-- **[Догматическое богословие](subjects/dogmatics/2027/index.html)** — 25 официальных вопросов, уровни L3/L2/L1 и PDF.
-- **[Литургика](subjects/liturgics/2027/index.html)** — 25 официальных вопросов, уровни L3/L2/L1 и PDF.
-
-[**Открыть общий указатель предметов**](subjects/index.html)
-
-## Как пользоваться
-
-**L3** — полный разбор темы с источниками. **L2** — связный устный ответ. **L1** — тезисный план. В каждом предмете представлены вопросы по номерам 1–25, отдельные PDF и полные сборники.
-
-[Все учебные материалы](materials/index.html) · [Учебная библиотека БПДС](https://library.logoscosmos.org/bpds/gos-exams-2027/)
-
-*Незакрытые вопросы источниковой проверки отмечены внутри соответствующих материалов.*
+{% include kinovar-ornament.html code="ОЛ-05" %}
+<section class="quiet-group"><h2>Практическая подготовка</h2><div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="practice/index.html">Экзаменационные тренажёры</a><a class="quiet-button quiet-entry" href="subjects/liturgics/2027/quiz/index.html">Изучение богослужебных последований</a><a class="quiet-button quiet-entry" href="subjects/liturgics/2027/vigil-guided.html">Всенощное бдение</a><a class="quiet-button quiet-entry" href="subjects/liturgics/2027/trainers/year.html">Богослужебный год</a></div></section>

@@ -1,0 +1,164 @@
+{
+  "БЗ-01": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-01.svg",
+    "width": 640,
+    "kind": "large",
+    "id": "large-01"
+  },
+  "БЗ-02": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-02.svg",
+    "width": 560,
+    "kind": "large",
+    "id": "large-02"
+  },
+  "БЗ-03": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-03.svg",
+    "width": 560,
+    "kind": "large",
+    "id": "large-03"
+  },
+  "БЗ-04": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-04.svg",
+    "width": 720,
+    "kind": "large",
+    "id": "large-04"
+  },
+  "БЗ-05": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-05.svg",
+    "width": 520,
+    "kind": "large",
+    "id": "large-05"
+  },
+  "БЗ-06": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-06.svg",
+    "width": 640,
+    "kind": "large",
+    "id": "large-06"
+  },
+  "БЗ-07": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-07.svg",
+    "width": 640,
+    "kind": "large",
+    "id": "large-07"
+  },
+  "БЗ-08": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-08.svg",
+    "width": 640,
+    "kind": "large",
+    "id": "large-08"
+  },
+  "БЗ-09": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-09.svg",
+    "width": 640,
+    "kind": "large",
+    "id": "large-09"
+  },
+  "БЗ-10": {
+    "path": "/assets/ornaments/kinovar/large/kinovar-large-10.svg",
+    "width": 720,
+    "kind": "large",
+    "id": "large-10"
+  },
+  "МЗ-01": {
+    "path": "/assets/ornaments/kinovar/small/kinovar-small-01.svg",
+    "width": 190,
+    "kind": "small",
+    "id": "small-01"
+  },
+  "МЗ-02": {
+    "path": "/assets/ornaments/kinovar/small/kinovar-small-02.svg",
+    "width": 180,
+    "kind": "small",
+    "id": "small-02"
+  },
+  "МЗ-03": {
+    "path": "/assets/ornaments/kinovar/small/kinovar-small-03.svg",
+    "width": 230,
+    "kind": "small",
+    "id": "small-03"
+  },
+  "МЗ-04": {
+    "path": "/assets/ornaments/kinovar/small/kinovar-small-04.svg",
+    "width": 185,
+    "kind": "small",
+    "id": "small-04"
+  },
+  "МЗ-05": {
+    "path": "/assets/ornaments/kinovar/small/kinovar-small-05.svg",
+    "width": 185,
+    "kind": "small",
+    "id": "small-05"
+  },
+  "МЗ-06": {
+    "path": "/assets/ornaments/kinovar/small/kinovar-small-06.svg",
+    "width": 180,
+    "kind": "small",
+    "id": "small-06"
+  },
+  "ОЛ-01": {
+    "path": "/assets/ornaments/kinovar/lines/kinovar-line-01.svg",
+    "width": 320,
+    "kind": "lines",
+    "id": "lines-01"
+  },
+  "ОЛ-02": {
+    "path": "/assets/ornaments/kinovar/lines/kinovar-line-02.svg",
+    "width": 360,
+    "kind": "lines",
+    "id": "lines-02"
+  },
+  "ОЛ-03": {
+    "path": "/assets/ornaments/kinovar/lines/kinovar-line-03.svg",
+    "width": 320,
+    "kind": "lines",
+    "id": "lines-03"
+  },
+  "ОЛ-04": {
+    "path": "/assets/ornaments/kinovar/lines/kinovar-line-04.svg",
+    "width": 300,
+    "kind": "lines",
+    "id": "lines-04"
+  },
+  "ОЛ-05": {
+    "path": "/assets/ornaments/kinovar/lines/kinovar-line-05.svg",
+    "width": 400,
+    "kind": "lines",
+    "id": "lines-05"
+  },
+  "ОЛ-06": {
+    "path": "/assets/ornaments/kinovar/lines/kinovar-line-06.svg",
+    "width": 240,
+    "kind": "lines",
+    "id": "lines-06"
+  },
+  "К-01": {
+    "path": "/assets/ornaments/kinovar/endings/kinovar-ending-01.svg",
+    "width": 180,
+    "kind": "endings",
+    "id": "endings-01"
+  },
+  "К-02": {
+    "path": "/assets/ornaments/kinovar/endings/kinovar-ending-02.svg",
+    "width": 168,
+    "kind": "endings",
+    "id": "endings-02"
+  },
+  "К-03": {
+    "path": "/assets/ornaments/kinovar/endings/kinovar-ending-03.svg",
+    "width": 138,
+    "kind": "endings",
+    "id": "endings-03"
+  },
+  "К-04": {
+    "path": "/assets/ornaments/kinovar/endings/kinovar-ending-04.svg",
+    "width": 200,
+    "kind": "endings",
+    "id": "endings-04"
+  },
+  "П-01": {
+    "path": "/assets/ornaments/kinovar/icons/kinovar-pen-01.svg",
+    "width": 24,
+    "kind": "icons",
+    "id": "icons-01"
+  }
+}
