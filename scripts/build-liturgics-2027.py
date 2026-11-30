@@ -32,6 +32,7 @@ def write(rel,title,text,nav=""):
     base_link=posixpath.relpath(str(BASE/"index.html"),str(path.parent))
     dest.write_text(pre(title)+"[Литургика — экзамен 2027]("+base_link+")\n\n"+nav+convert(text,path)+"\n",encoding="utf-8")
 def main():
+    from kinovar_catalog import update_kinovar_catalog
     import subject_pdf
     from reportlab import rl_config
     rl_config.invariant=1  # reproducible PDF IDs and creation metadata
@@ -108,7 +109,7 @@ def main():
             entry += f" · [Практика](practice/q{n:02d}.html) · [Упражнения](examples/q{n:02d}.html)"
             entry += f'\n\n{{% include liturgics-game-links.html id="{n:02d}" %}}'
         catalog.append(entry + "\n\n")
-    index_path.write_text("".join(catalog).rstrip() + "\n", encoding="utf-8")
+    index_path.write_text(update_kinovar_catalog(index_path, "".join(catalog).rstrip() + "\n"), encoding="utf-8")
     (dest/"numbers.md").write_text(
         pre("Вопросы №1–25") +
         "# Вопросы №1–25\n\n"

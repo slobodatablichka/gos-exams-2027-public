@@ -37,6 +37,7 @@ def patch(path,old,new):
     if old not in text:return  # New-only navigation has no archive anchor
     p.write_text(text.replace(old,new,1),encoding="utf-8")
 def main():
+    from kinovar_catalog import update_kinovar_catalog
     import subject_pdf
     from reportlab import rl_config
     rl_config.invariant=1
@@ -87,7 +88,7 @@ def main():
                 +" · ".join(f"[{v.upper()}]({key}-{v}.html) · [PDF](pdf/{key}-{v}.pdf)" for v in LEVELS)+"\n\n")
             catalog.append(item);numbers.append(item)
     dest.mkdir(parents=True,exist_ok=True)
-    (dest/"index.md").write_text(front("Общецерковная история — экзамен 2027")+"".join(catalog),encoding="utf-8")
+    (dest/"index.md").write_text(update_kinovar_catalog(dest/"index.md", front("Общецерковная история — экзамен 2027")+"".join(catalog)),encoding="utf-8")
     (dest/"numbers.md").write_text(front("Общецерковная история — 25 билетов 2027")+"".join(numbers),encoding="utf-8")
     model=dict(title="Общецерковная история — экзамен 2027",
         sections=[dict(id=code,title=title,official_numbers=list(ns)) for code,title,ns in GROUPS],

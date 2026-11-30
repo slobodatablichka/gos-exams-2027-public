@@ -83,6 +83,7 @@ def verify_legacy():
             raise ValueError("Unrelated subject missing: " + folder)
 
 def generate(private, source_sha):
+    from kinovar_catalog import update_kinovar_catalog
     import subject_pdf
     from reportlab import rl_config
     rl_config.invariant = 1
@@ -123,7 +124,7 @@ def generate(private, source_sha):
             sem.append(entry(n))
     for n in range(1, 26):
         numeric.append(entry(n))
-    write(dest / "index.md", front("Ветхий Завет — экзамен 2027") + "".join(sem))
+    write(dest / "index.md", update_kinovar_catalog(dest / "index.md", front("Ветхий Завет — экзамен 2027") + "".join(sem)))
     write(dest / "numbers.md", front("Ветхий Завет — номера 2027") + "".join(numeric))
 
     # subject_pdf uses its historical canonical folder, but only the temporary

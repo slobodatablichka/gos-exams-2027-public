@@ -33,6 +33,7 @@ def write(rel,title,body,nav=""):
     home=posixpath.relpath(str(BASE/"index.html"),str(rp.parent))
     file.write_text(pre(title)+"[Догматика — 2027]("+home+")\n\n"+nav+convert(body,rp).rstrip()+"\n",encoding="utf-8")
 def main():
+    from kinovar_catalog import update_kinovar_catalog
     import subject_pdf
     from reportlab import rl_config
     rl_config.invariant=1
@@ -95,7 +96,7 @@ def main():
             if n>=16:entry+=f" · [Практикум](practice/practicum-{n-15:02d}.html)"
             catalog.append(entry+"\n\n");numbers.append(entry+"\n\n")
     dest=ROOT/BASE;dest.mkdir(parents=True,exist_ok=True)
-    (dest/"index.md").write_text(pre("Догматика — экзамен 2027")+"".join(catalog),encoding="utf-8")
+    (dest/"index.md").write_text(update_kinovar_catalog(dest/"index.md", pre("Догматика — экзамен 2027")+"".join(catalog)),encoding="utf-8")
     (dest/"numbers.md").write_text(pre("Догматика — номера 2027")+"".join(numbers),encoding="utf-8")
     write("source-status.md","Догматика 2027 — статус практического №8",
           "# Статус практического задания №8\n\n**Рабочая редакция (review_pending).** В тексте есть монофизитская формула «одна сложная природа», монофелитская/моноэнергистская формула об одной Божественной воле и действии, а также пелагианское положение о спасении без благодати. Термин «сложная Ипостась» сам по себе допустим. Формальное требование комиссии о двух ересях нуждается в уточнении. [L3](q23-l3.html) · [L2](q23-l2.html) · [L1](q23-l1.html) · [Практикум](practice/practicum-08.html).\n")
