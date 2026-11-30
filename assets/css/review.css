@@ -78,3 +78,13 @@
 .exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
 .exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
 .exam-review-kinovar[data-mode="compact"].exam-review-narrow{min-width:min(310px,100vw)}
+
+/* I2: owner review corrections. Keep the legacy recovery link only until
+   a successful frame handshake; hide it during normal operation. */
+.exam-review-handle{font:600 19px Literata,Georgia,serif;color:#26231F}
+.exam-review-kinovar .exam-review-fallback{display:none!important}
+.exam-review-kinovar[data-mode="collapsed"]{width:min(330px,100vw);height:42px}
+.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"]{width:min(290px,100vw);height:37px}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
