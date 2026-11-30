@@ -1,0 +1,29 @@
+{% assign parts = page.path | split: '/' %}
+{% assign subject = parts[1] %}
+{% assign filename = parts | last %}
+{% assign subject_data = site.data.kinovar_subjects[subject] %}
+{% assign page_kind = 'document' %}
+{% assign ending = 'К-01' %}
+{% assign hero = subject_data.small %}
+{% assign answer = false %}
+{% assign narrative = false %}
+{% assign filename_prefix = filename | slice: 0, 1 %}
+{% assign filename_length = filename | size %}
+{% if parts.size == 4 and filename_prefix == 'q' and filename contains '-l' and filename_length == 9 %}
+  {% assign answer = true %}
+  {% assign page_kind = 'answer' %}
+  {% assign number = filename | slice: 1, 2 | plus: 0 %}
+  {% assign level = filename | slice: 5, 1 %}
+  {% assign number_key = number | append: '' %}
+  {% assign question = site.data.kinovar_questions[subject][number_key] %}
+  {% assign ending = 'К-03' %}
+  {% if level == '3' %}{% assign ending = 'К-01' %}{% endif %}
+  {% if level != '1' %}{% assign narrative = true %}{% endif %}
+{% elsif filename contains 'methodology' or page.path contains '/examples/' %}
+  {% assign ending = 'К-04' %}
+{% elsif filename == 'numbers.md' or filename == 'source-status.md' or filename contains 'comparison' or filename == 'service-signs.md' or filename contains 'vespers-matins' or filename == 'divine-liturgies-sequences.md' %}
+  {% assign ending = nil %}
+  {% assign page_kind = 'reference' %}
+{% elsif page.path contains '/practicum/lessons/' %}
+  {% assign ending = nil %}
+{% endif %}

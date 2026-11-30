@@ -1,3 +1,4 @@
+{% assign kinovar_path = page.path | split: '/' %}{% assign kinovar_filename = kinovar_path | last %}{% assign kinovar_subject = site.data.kinovar_subjects[kinovar_path[1]] %}{% assign kinovar_study = false %}{% if kinovar_path[0] == 'subjects' and kinovar_path[2] == '2027' and kinovar_subject %}{% if kinovar_filename != 'index.md' and kinovar_filename != 'year.md' and kinovar_filename != 'vigil-guided.md' and kinovar_filename != 'divine-liturgy-basil.md' and kinovar_filename != 'divine-liturgy-chrysostom.md' and kinovar_filename != 'presanctified-guided.md' and kinovar_filename != 'lenten-guided.md' and kinovar_filename != 'vespers-matins.md' %}{% assign kinovar_study = true %}{% endif %}{% endif %}{% if kinovar_study %}{% include kinovar-study-document.html %}{% else %}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
@@ -43,3 +44,5 @@
   <script src="{{ '/assets/js/review-launch.js?v=' | append: site.github.build_revision | relative_url }}" data-version="{{ site.github.build_revision | default: site.time | escape }}"></script>
   </body>
 </html>
+
+{% endif %}
