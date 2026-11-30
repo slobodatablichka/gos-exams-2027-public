@@ -5,7 +5,7 @@ kinovar_type: P03
 kinovar_hero: "БЗ-07"
 ---
 
-<div class="quiet-questions" id="liturgics-fos" markdown="1">
+<div class="quiet-questions" id="questions" markdown="1">
 
 <section markdown="1" class="quiet-question" id="q01"><p class="fos-number">Вопрос 1</p><p class="quiet-question-text"><a href="q01-l3.html">Понятия догмата и ереси. Что такое Предание Церкви и как оно соотносится со Священным Писанием? В чем заключается проблема догматического развития?</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q01-l3.html">L3</a><a class="quiet-button quiet-material" href="q01-l2.html">L2</a><a class="quiet-button quiet-material" href="q01-l1.html">L1</a></div>
 
@@ -167,13 +167,15 @@ kinovar_hero: "БЗ-07"
 
 ## Дополнительные материалы
 
-**[40 электронных тренажёров Догматики](trainers/index.html)** — основные задания и тренировочные варианты.
+<!-- dogmatics-2027-trainers:start -->
+[Тренажёры Догматики](trainers/index.html) — основные задания и тренировочные варианты.
+<!-- dogmatics-2027-trainers:end -->
 
 [Методика](practice/methodology.html) · [Таблица ересей](practice/heresy-comparison.html)
 
 
 
 
-**Практическое №8:** [рабочая редакция, требуется уточнение](source-status.html).
+**Практическое задание №8:** [условие требует уточнения](source-status.html).
 
 </section>

@@ -5,7 +5,7 @@ kinovar_type: P03
 kinovar_hero: "БЗ-08"
 ---
 
-<div class="quiet-questions" id="liturgics-fos" markdown="1">
+<div class="quiet-questions" id="questions" markdown="1">
 
 <section markdown="1" class="quiet-question" id="q01"><p class="fos-number">Вопрос 1</p><p class="quiet-question-text"><a href="q01-l3.html">Канон Ветхого Завета в иудейской традиции, Древней Церкви и в современных христианских конфессиях: протестантизме, католичестве, греческом Православии и в Русской Церкви.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q01-l3.html">L3</a><a class="quiet-button quiet-material" href="q01-l2.html">L2</a><a class="quiet-button quiet-material" href="q01-l1.html">L1</a></div>
 

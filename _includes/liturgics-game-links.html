@@ -1,7 +1,7 @@
 {% assign trainer_question = site.data.liturgics_trainers_2027.questions | where: 'id', include.id | first %}
 {% if trainer_question and trainer_question.cases.size > 0 %}
 {% assign trainer_prefix = '/subjects/liturgics/2027/' %}
-<p><strong>Электронные тренажёры ФОС №{{ trainer_question.number }}:</strong>
+<p><strong>Тренажёры вопроса №{{ trainer_question.number }}:</strong>
 {% for trainer_case in trainer_question.cases %}
 {% assign trainer_link = trainer_prefix | append: trainer_case.path %}
 {% if trainer_case.variant %}

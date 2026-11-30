@@ -5,7 +5,7 @@ kinovar_type: P03
 kinovar_hero: "БЗ-04"
 ---
 
-<div class="quiet-questions" id="liturgics-fos" markdown="1">
+<div class="quiet-questions" id="questions" markdown="1">
 
 <section markdown="1" class="quiet-question" id="q01"><p class="fos-number">Вопрос 1</p><p class="quiet-question-text"><a href="q01-l3.html">Какие исторические факторы способствовали гонениям римских властей против христиан в I — начале IV вв.? Какие внутрицерковные конфликты были вызваны антихристианскими гонениями?</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q01-l3.html">L3</a><a class="quiet-button quiet-material" href="q01-l2.html">L2</a><a class="quiet-button quiet-material" href="q01-l1.html">L1</a></div>
 
@@ -167,6 +167,6 @@ kinovar_hero: "БЗ-04"
 
 ## Дополнительные материалы
 
-[Источниковые уточнения](source-status.html) · [Все предметы](../../index.html) · [Библиотека БПДС](https://library.logoscosmos.org/bpds/gos-exams-2027/)
+[Источниковые уточнения](source-status.html)
 
 </section>

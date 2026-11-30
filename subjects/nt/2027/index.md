@@ -5,7 +5,7 @@ kinovar_type: P03
 kinovar_hero: "БЗ-06"
 ---
 
-<div class="quiet-questions" id="liturgics-fos" markdown="1">
+<div class="quiet-questions" id="questions" markdown="1">
 
 <section markdown="1" class="quiet-question" id="q01"><p class="fos-number">Вопрос 1</p><p class="quiet-question-text"><a href="q01-l3.html">Классификация рукописей Нового Завета и важнейшие представители отдельных групп. История перевода Нового Завета на славянский и русский язык. Православные принципы толкования Священного Писания.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q01-l3.html">L3</a><a class="quiet-button quiet-material" href="q01-l2.html">L2</a><a class="quiet-button quiet-material" href="q01-l1.html">L1</a></div>
 
