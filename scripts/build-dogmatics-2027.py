@@ -101,7 +101,7 @@ def main():
     write("source-status.md","Догматика 2027 — статус практического №8",
           "# Статус практического задания №8\n\n**Рабочая редакция (review_pending).** В тексте есть монофизитская формула «одна сложная природа», монофелитская/моноэнергистская формула об одной Божественной воле и действии, а также пелагианское положение о спасении без благодати. Термин «сложная Ипостась» сам по себе допустим. Формальное требование комиссии о двух ересях нуждается в уточнении. [L3](q23-l3.html) · [L2](q23-l2.html) · [L1](q23-l1.html) · [Практикум](practice/practicum-08.html).\n")
     model=dict(title="Догматическое богословие — экзамен 2027",sections=[dict(id=group,title=title,official_numbers=list(nums)) for group,title,nums in GROUPS],topics=rows)
-    subject_pdf._external_article_link=lambda row,lev,slug:f"https://slobodatablichka.github.io/gos-exams-2027-public/subjects/dogmatics/2027/q{row['official_number']:02d}-{lev}.html"
+    subject_pdf._external_article_link=lambda row,lev,slug:f"https://exams.logoscosmos.org/subjects/dogmatics/2027/q{row['official_number']:02d}-{lev}.html"
     manifest=dict(source_sha=arg.source_sha,pdfs=[])
     with tempfile.TemporaryDirectory() as td:
         base=Path(td)

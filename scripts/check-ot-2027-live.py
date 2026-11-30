@@ -3,7 +3,7 @@
 import json, time, urllib.request
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-BASE="https://slobodatablichka.github.io/gos-exams-2027-public/"
+BASE="https://exams.logoscosmos.org/"
 FOLDER=Path("subjects/ot/2027")
 manifest=json.loads((FOLDER/"pdf-manifest.json").read_text(encoding="utf-8"))
 urls=["subjects/ot/2027/index.html","subjects/ot/2027/numbers.html"]

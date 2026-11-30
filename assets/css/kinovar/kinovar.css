@@ -31,3 +31,6 @@
 .kinovar-type .quiet-downloads,.kinovar-type .quiet-extras{margin-top:1rem}
 .kinovar-type .quiet-pdfs summary{cursor:pointer;font:400 1rem/1.5 "PT Sans",sans-serif}
 @media(max-width:600px){.kinovar-type .quiet-entry-grid{grid-template-columns:1fr}.kinovar-type .quiet-pdf-row{grid-template-columns:1fr}}
+
+/* Visible keyboard focus when scrolling a wide study table. */
+.kinovar-type .content-scroll:focus-visible,.kinovar-type .table-scroll:focus-visible{outline:3px solid #26231F;outline-offset:3px}

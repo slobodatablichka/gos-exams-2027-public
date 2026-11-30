@@ -118,7 +118,7 @@ def main():
         encoding="utf-8",
     )
     # Existing PDF renderer + searchable A4 text, Cyrillic, bookmarks and TOC.
-    subject_pdf._external_article_link=lambda r,l,slug:f"https://slobodatablichka.github.io/gos-exams-2027-public/subjects/liturgics/2027/q{r['official_number']:02d}-{l}.html"
+    subject_pdf._external_article_link=lambda r,l,slug:f"https://exams.logoscosmos.org/subjects/liturgics/2027/q{r['official_number']:02d}-{l}.html"
     manifest={"source_sha":a.source_sha,"pdfs":[]}
     with tempfile.TemporaryDirectory() as td:
         temp=Path(td)

@@ -7,7 +7,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-BASE = "https://slobodatablichka.github.io/gos-exams-2027-public/"
+BASE = "https://exams.logoscosmos.org/"
 HTML = {
     "index.html": ("Учебные материалы по предметам",),
     "materials/index.html": ("По предметам",),

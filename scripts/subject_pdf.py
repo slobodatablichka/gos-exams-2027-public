@@ -28,7 +28,7 @@ from reportlab.platypus.tableofcontents import TableOfContents, TableOfContents 
 
 
 LEVEL_NAMES = {"l3": "Полный ответ", "l2": "Устный ответ", "l1": "Тезисный план"}
-PUBLIC_SITE = "https://slobodatablichka.github.io/gos-exams-2027-public/"
+PUBLIC_SITE = "https://exams.logoscosmos.org/"
 FONTS = (
     ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
      "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),

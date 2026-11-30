@@ -94,7 +94,7 @@ def main():
         sections=[dict(id=code,title=title,official_numbers=list(ns)) for code,title,ns in GROUPS],
         topics=rows)
     subject_pdf._external_article_link=lambda row,lev,slug:(
-        f"https://slobodatablichka.github.io/gos-exams-2027-public/"
+        f"https://exams.logoscosmos.org/"
         f"subjects/rpc/2027/q{row['official_number']:02d}-{lev}.html")
     manifest=dict(source_sha=a.source_sha,pdfs=[])
     with tempfile.TemporaryDirectory() as td:

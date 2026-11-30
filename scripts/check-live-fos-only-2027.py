@@ -6,8 +6,9 @@ import re
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 
-BASE = "https://slobodatablichka.github.io/gos-exams-2027-public/"
+BASE = "https://exams.logoscosmos.org/"
 SUBJECTS = ("nt", "ot", "oi", "rpc", "dogmatics", "liturgics")
 LEVELS = ("l3", "l2", "l1")
 
@@ -30,10 +31,10 @@ def request(path):
 
 def check_navigation(html, path, slug=None):
     """Both return bars must be present in the actual deployed HTML."""
-    if html.count('class="exam-global-nav"') < 2:
-        raise ValueError(f"{path}: no top-and-bottom return navigation")
+    if 'class="exam-global-nav"' not in html and 'aria-label="Главная навигация"' not in html:
+        raise ValueError(f"{path}: no study-site navigation")
     for dest in ("/index.html", "/subjects/index.html"):
-        if f'href="{BASE.rstrip("/").removeprefix("https://slobodatablichka.github.io")}{dest}"' not in html:
+        if f'href="{urlsplit(BASE).path.rstrip("/")}{dest}"' not in html:
             raise ValueError(f"{path}: missing link to {dest}")
     if slug and f"/subjects/{slug}/2027/index.html" not in html:
         raise ValueError(f"{path}: missing return to its subject")

@@ -21,7 +21,7 @@ from docx.shared import Cm, Pt, RGBColor
 from markdown import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://slobodatablichka.github.io/gos-exams-2027-public/subjects"
+BASE = "https://exams.logoscosmos.org/subjects"
 SUBJECTS = {
     "nt": "Священное Писание Нового Завета",
     "ot": "Священное Писание Ветхого Завета",

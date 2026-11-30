@@ -130,7 +130,7 @@ def generate(private, source_sha):
     # subject_pdf uses its historical canonical folder, but only the temporary
     # source-root is changed; the actual old public and private files are untouched.
     subject_pdf._external_article_link = lambda row, level, slug: (
-        "https://slobodatablichka.github.io/gos-exams-2027-public/"
+        "https://exams.logoscosmos.org/"
         + row["level_urls"][level]
     )
     manifest = dict(source_sha=source_sha, pdfs=[])
