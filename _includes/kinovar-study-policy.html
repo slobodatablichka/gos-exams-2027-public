@@ -14,8 +14,6 @@
   {% assign page_kind = 'answer' %}
   {% assign number = filename | slice: 1, 2 | plus: 0 %}
   {% assign level = filename | slice: 5, 1 %}
-  {% assign number_key = number | append: '' %}
-  {% assign question = site.data.kinovar_questions[subject][number_key] %}
   {% assign ending = 'К-03' %}
   {% if level == '3' %}{% assign ending = 'К-01' %}{% endif %}
   {% if level != '1' %}{% assign narrative = true %}{% endif %}
