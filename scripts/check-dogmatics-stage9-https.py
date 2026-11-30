@@ -9,7 +9,7 @@ import urllib.request
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-ROOT="https://slobodatablichka.github.io/gos-exams-2027-public/"
+ROOT="https://exams.logoscosmos.org/"
 PUBLIC=Path(__file__).resolve().parent.parent
 # Exact local publication bytes guard against a stale Pages CDN or an old,
 # differently worded set of trainers. The 40 HTML and shared JS/CSS are

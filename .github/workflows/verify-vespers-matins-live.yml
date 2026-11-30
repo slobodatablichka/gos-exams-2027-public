@@ -23,7 +23,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, pathlib, time, urllib.request
           root = pathlib.Path(".")
-          base = "https://slobodatablichka.github.io/gos-exams-2027-public"
+          base = "https://exams.logoscosmos.org"
           relative = {
             "/subjects/liturgics/2027/vespers-matins.html": None,
             "/assets/liturgics/vespers-matins-data.json": root / "assets/liturgics/vespers-matins-data.json",

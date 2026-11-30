@@ -23,7 +23,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "slobodatablichka/gos-exams-2027-public"
-SITE = "https://slobodatablichka.github.io/gos-exams-2027-public"
+SITE = "https://exams.logoscosmos.org"
 LINK = re.compile(r'(?:href=["\']([^"\']+)["\']|\]\(([^)]+)\))')
 
 

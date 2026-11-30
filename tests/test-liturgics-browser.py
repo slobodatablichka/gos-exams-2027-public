@@ -5,7 +5,7 @@ import time
 from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright, expect
 
-BASE = "https://slobodatablichka.github.io/gos-exams-2027-public/subjects/liturgics/2027/"
+BASE = "https://exams.logoscosmos.org/subjects/liturgics/2027/"
 SEQ = BASE + "trainers/sequence.html"
 
 def ensure_deployed():
