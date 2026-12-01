@@ -115,3 +115,8 @@
 .exam-review-layout5[data-mode="compact"] .exam-review-body{min-height:0;flex:1 1 auto}
 .exam-review-layout5[data-mode="collapsed"],.exam-review-layout5.exam-review-narrow[data-mode="collapsed"]{width:min(394px,100vw);height:54px}
 .exam-review-layout5[data-mode="collapsed"] .exam-review-body{overflow:hidden}
+
+/* ZRP-06 v6: owner-supplied microphone includes its own frame. */
+button.exam-review-button,.kinovar-type button.exam-review-button{width:44px;height:44px;min-height:44px;padding:1px;border:0;border-radius:14px;background:transparent;color:#9E352B;box-sizing:border-box}
+button.exam-review-button:is(:hover,:focus-visible),.kinovar-type button.exam-review-button:is(:hover,:focus-visible){background:#eee5d6;color:#9E352B;border:0}
+.exam-review-layout5,.exam-review-layout5 .exam-review-body,.exam-review-layout5 .exam-review-frame{min-width:0;max-width:100%;overflow-x:hidden}
