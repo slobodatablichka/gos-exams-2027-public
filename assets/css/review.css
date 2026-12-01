@@ -12,11 +12,11 @@
 .exam-review-body{height:min(480px,calc(100dvh - 46px));position:relative;min-height:0;overflow:hidden}
 .exam-review-frame{display:block;width:100%;height:100%;border:0}
 .exam-review-hint{position:absolute;bottom:0;left:0;right:0;margin:0;padding:8px;background:#fff;color:#263845;pointer-events:none}
-.exam-review-window[data-mode="expanded"]{width:min(680px,100vw)}
-.exam-review-window[data-mode="expanded"] .exam-review-body{height:min(720px,calc(100dvh - 46px))}
+
+
 .exam-review-window[data-mode="collapsed"]{width:min(320px,100vw)}
 .exam-review-window[data-mode="collapsed"] .exam-review-body{height:0;visibility:hidden;pointer-events:none}
-@media(max-width:480px){.exam-review-window{width:calc(100vw - 12px)}.exam-review-body{height:min(390px,calc(100dvh - 46px))}.exam-review-control{width:40px;height:40px}.exam-review-window[data-mode="expanded"]{width:100vw}}
+@media(max-width:480px){.exam-review-window{width:calc(100vw - 12px)}.exam-review-body{height:min(390px,calc(100dvh - 46px))}.exam-review-control{width:40px;height:40px}}
 @media print{.exam-review-window{display:none}}
 
 /* Stage 6.7 acceptance corrections: same iframe in all window modes. */
@@ -31,3 +31,73 @@
 .exam-review-window[data-mode="fullscreen"] .exam-review-handle{cursor:default}
 
 .exam-review-window[data-mode="fullscreen"] .exam-review-full{width:auto;padding:0 8px;font:13px system-ui,sans-serif}
+
+
+/* M5 integration: preserve the accepted 6.7 recorder controls inside KINOVAR. */
+.kinovar-type button.exam-review-button{min-height:44px;padding:5px;border:1px solid #d2dae2;border-radius:6px;background:#f6f9fb;color:#526b7e}
+.kinovar-type button.exam-review-button:is(:hover,:focus-visible){background:#eaf0f4;border-color:#8297a8;color:#263845}
+.kinovar-type .exam-review-window button.exam-review-control{width:36px;height:36px;min-height:36px;padding:0;border:1px solid #8297a8;border-radius:5px;background:#fff;color:#263845;font:20px system-ui}
+.kinovar-type .exam-review-window button.exam-review-control:is(:hover,:active){background:#eaf0f4}
+.kinovar-type .exam-review-window button.exam-review-fallback{width:auto;height:auto;min-height:0;padding:4px 6px;border:0;background:transparent;color:#526b7e;font:12px system-ui,sans-serif}
+.kinovar-type .exam-review-window button.exam-review-fallback:is(:hover,:active){background:transparent;color:#263845}
+.kinovar-type .exam-review-window .exam-review-confirm button.exam-review-control{width:auto;height:auto;min-height:36px;padding:6px 8px;font:13px system-ui,sans-serif}
+.kinovar-type .exam-review-window[data-mode="fullscreen"] button.exam-review-full{width:auto;padding:0 8px;font:13px system-ui,sans-serif}
+.kinovar-type .exam-review-hint,.kinovar-type .exam-review-confirm-text{margin:0}
+@media(max-width:480px){.kinovar-type .exam-review-window button.exam-review-control{width:40px;height:40px;min-height:40px}}
+
+/* M5.3.4: negotiated Kinovar frame; legacy iframe fallback stays usable. */
+.exam-review-window{background:#F7F4EB;color:#26231F;border-color:#9E352B;border-radius:4px;box-shadow:none;font:14px "PT Sans",Arial,sans-serif;max-width:100vw}
+.exam-review-header{background:#F7F4EB}
+.exam-review-window .exam-review-control,.kinovar-type .exam-review-window button.exam-review-control{background:#F7F4EB;color:#9E352B;border-color:#9E352B;border-radius:4px}
+.exam-review-window .exam-review-control:is(:hover,:active),.kinovar-type .exam-review-window button.exam-review-control:is(:hover,:active){background:#eee5d6}
+.exam-review-button,.kinovar-type button.exam-review-button{background:#F7F4EB;color:#9E352B;border-color:#9E352B;border-radius:4px}
+.exam-review-button:is(:hover,:focus-visible),.kinovar-type button.exam-review-button:is(:hover,:focus-visible){background:#eee5d6;color:#9E352B;border-color:#9E352B}
+.exam-review-window .exam-review-confirm,.exam-review-window .exam-review-hint{background:#F7F4EB;color:#26231F;border-color:#9E352B}
+.exam-review-window .exam-review-fallback,.kinovar-type .exam-review-window button.exam-review-fallback{color:#9E352B}
+.exam-review-window[data-mode="compact"]{height:min(526px,100dvh);min-width:min(380px,100vw)}
+.exam-review-window[data-mode="compact"] .exam-review-body{height:auto;flex:1}
+.exam-review-kinovar .exam-review-legacy{display:none!important}
+.exam-review-kinovar[data-mode="collapsed"]{width:min(380px,100vw);height:min(112px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"] .exam-review-header,.exam-review-kinovar[data-mode="collapsed"] .exam-review-fallback{display:none}
+.exam-review-kinovar[data-mode="collapsed"] .exam-review-body{height:auto;flex:1;visibility:visible;pointer-events:auto}
+.exam-review-window .exam-review-resize{position:absolute;z-index:3;touch-action:none}
+.exam-review-window:not([data-mode="compact"]) .exam-review-resize{display:none}
+.resize-n,.resize-s{height:6px;left:8px;right:8px;cursor:ns-resize}
+.resize-n{top:0}.resize-s{bottom:0}
+.resize-w,.resize-e{width:6px;top:8px;bottom:8px;cursor:ew-resize}
+.resize-w{left:0}.resize-e{right:0}
+.resize-nw,.resize-ne,.resize-sw,.resize-se{width:10px;height:10px}
+.resize-nw{top:0;left:0;cursor:nwse-resize}.resize-se{bottom:0;right:0;cursor:nwse-resize}
+.resize-ne{top:0;right:0;cursor:nesw-resize}.resize-sw{bottom:0;left:0;cursor:nesw-resize}
+@media(max-width:480px){.exam-review-window[data-mode="compact"]{width:min(420px,100vw);height:min(436px,100dvh)}}
+
+/* M5.3.4 stable width and adaptive confirmation height. */
+.exam-review-kinovar[data-mode="collapsed"]{width:min(380px,100vw);height:48px}
+.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"]{width:min(310px,100vw);height:40px}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
+.exam-review-kinovar[data-mode="compact"].exam-review-narrow{min-width:min(310px,100vw)}
+
+/* I2: owner review corrections. Keep the legacy recovery link only until
+   a successful frame handshake; hide it during normal operation. */
+.exam-review-handle{font:600 19px Literata,Georgia,serif;color:#26231F}
+.exam-review-kinovar .exam-review-fallback{display:none!important}
+.exam-review-kinovar[data-mode="collapsed"]{width:min(330px,100vw);height:42px}
+.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"]{width:min(290px,100vw);height:37px}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
+
+/* ZRP-06: stable control dimensions across window states. */
+@font-face{font-family:Literata;src:url("https://exams.logoscosmos.org/assets/fonts/kinovar/literata/Literata%5Bopsz,wght%5D.ttf") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"PT Sans";src:url("https://exams.logoscosmos.org/assets/fonts/kinovar/pt-sans/PT_Sans-Web-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.exam-review-window{box-sizing:border-box;font:14px "PT Sans",Arial,sans-serif}
+.exam-review-window[data-mode="compact"],.exam-review-kinovar[data-mode="compact"].exam-review-narrow{min-width:min(320px,100vw)}
+.exam-review-kinovar[data-mode="collapsed"],.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"]{width:min(380px,100vw);height:48px}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
+.exam-review-window[data-mode="fullscreen"]{max-width:100vw}
+.exam-review-confirm-text{font:14px "PT Sans",Arial,sans-serif}
+.exam-review-window .exam-review-confirm button.exam-review-control{font:13px "PT Sans",Arial,sans-serif}
