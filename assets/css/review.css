@@ -108,3 +108,10 @@
 .exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
 .exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
 .exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
+
+/* ZRP-06 window v5: the iframe reports natural content height. */
+.exam-review-layout5 .exam-review-full{display:none!important}
+.exam-review-layout5[data-mode="compact"],.exam-review-layout5.exam-review-narrow[data-mode="compact"]{min-width:min(438px,100vw);width:min(438px,100vw);height:auto}
+.exam-review-layout5[data-mode="compact"] .exam-review-body{min-height:0;flex:1 1 auto}
+.exam-review-layout5[data-mode="collapsed"],.exam-review-layout5.exam-review-narrow[data-mode="collapsed"]{width:min(394px,100vw);height:54px}
+.exam-review-layout5[data-mode="collapsed"] .exam-review-body{overflow:hidden}
