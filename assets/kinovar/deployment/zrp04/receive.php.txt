@@ -1,0 +1,62 @@
+<?php
+declare(strict_types=1);
+ini_set('display_errors','0'); umask(0077);
+header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');
+function out(int $s,array $v): never {http_response_code($s);echo json_encode($v,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE|JSON_THROW_ON_ERROR);exit;}
+set_exception_handler(function(Throwable $e): void {out(500,['ok'=>false,'error'=>'storage_error']);});
+function fail(int $s,string $e): never {out($s,['ok'=>false,'error'=>$e]);}
+function encode(array $v): string {return json_encode($v,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);}
+function writeFile(string $p,string $s): void {if(file_put_contents($p,$s,LOCK_EX)!==strlen($s)||!chmod($p,0600))throw new RuntimeException('write');}
+function readJson(string $p): array {if(is_link($p)||!is_file($p))throw new RuntimeException('missing');return json_decode(file_get_contents($p),true,512,JSON_THROW_ON_ERROR);}
+function validId($id): bool {return is_string($id)&&preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/D',$id)===1;}
+if(!in_array($_SERVER['HTTPS']??'',['on','1'],true))fail(403,'https_required');
+if(($_SERVER['REQUEST_METHOD']??'')!=='POST')fail(405,'post_required');
+$admin=hash_equals('__ADMIN_HASH__',hash('sha256',$_SERVER['HTTP_X_LC_ADMIN']??''));
+$action=$_POST['action']??'submit';
+if(!in_array($action,['submit','verify','attach_processing'],true))fail(400,'unknown_action');
+if($action!=='submit'&&!$admin)fail(403,'admin_required');
+if((int)($_SERVER['CONTENT_LENGTH']??0)>12000000)fail(413,'body_too_large');
+$root=realpath($_SERVER['DOCUMENT_ROOT']??'');if(!$root||realpath(__DIR__)!==$root.'/recorder-test')fail(500,'unexpected_document_root');
+$owner=null;$policy=null;
+if($action==='submit'){
+ define('LC_RECORD_IDENTITY_INTERNAL',true);require_once __DIR__.'/exam-record-identity.php';$owner=examRecordIdentity($root);
+ if($owner===null)fail(401,'login_required');
+ define('LC_RECORDING_POLICY_INTERNAL',true);require_once __DIR__.'/exam-recording-policy.php';$policy=examRecordingPolicy($root);
+}
+$dir=dirname($root).'/.lc-review-private';
+if(!is_dir($dir)&&!mkdir($dir,0700)&&!is_dir($dir))fail(500,'storage_unavailable');
+if(is_link($dir)||realpath($dir)!==$dir||!chmod($dir,0700))fail(500,'unsafe_storage');
+$lockPath=$dir.'/.lock';if(is_link($lockPath))fail(500,'unsafe_lock');$lock=fopen($lockPath,'c+');if(!$lock||!flock($lock,LOCK_EX))fail(503,'lock_unavailable');
+// Lock remains held until request exit, including atomic directory publication.
+$id=$_POST['id']??'';
+if(!validId($id))fail(400,'invalid_id');$target=$dir.'/'.$id;
+if(is_link($target))fail(500,'unsafe_record');
+function verifyRecord(string $target): array { $m=readJson($target.'/manifest.json');$c=readJson($target.'/context.json');$note=$target.'/note.txt';if(is_link($note)||!is_file($note)||hash_file('sha256',$note)!==$m['note_sha256']||filesize($note)!==$m['note_bytes']||hash_file('sha256',$target.'/context.json')!==$m['context_sha256'])throw new RuntimeException('integrity');if($m['audio_bytes']){$a=$target.'/audio.'.$m['audio_format'];if(is_link($a)||!is_file($a)||filesize($a)!==$m['audio_bytes']||hash_file('sha256',$a)!==$m['audio_sha256'])throw new RuntimeException('integrity');}return $m+['context'=>$c,'integrity_ok'=>true]; }
+if($action==='verify'){if(!$admin)fail(403,'admin_required');if(!is_dir($target))fail(404,'not_found');$m=verifyRecord($target);if(is_file($target.'/processing.json')){$m['processing']=readJson($target.'/processing.json');$m['status']=$m['processing']['status'];}out(200,['ok'=>true,'persisted'=>true]+$m);}
+// Admin-only attachment of pipeline results, using a single atomic file for status and data.
+if($action==='attach_processing'){if(!$admin)fail(403,'admin_required');if(!is_dir($target))fail(404,'not_found');verifyRecord($target);$raw=$_POST['processing']??'';if(!is_string($raw)||strlen($raw)>8000000)fail(400,'invalid_processing');$p=json_decode($raw,true);if(!is_array($p)||!in_array($p['status']??'', ['speech_ready','awaiting_admin','processing_failed'],true)||!is_string($p['audio_sha256']??null))fail(400,'invalid_processing');$m=readJson($target.'/manifest.json');if(!$m['audio_sha256']||!hash_equals($m['audio_sha256'],$p['audio_sha256']))fail(409,'audio_mismatch');if(($p['status']==='speech_ready'||$p['status']==='awaiting_admin')&&(!is_string($p['transcript']??null)||trim($p['transcript'])===''||!is_array($p['speech_events']??null)||!$p['speech_events']||!is_string($p['operation_id']??null)||!preg_match('/^[A-Za-z0-9_-]{8,100}$/D',$p['operation_id'])))fail(400,'speech_missing');if($p['status']==='awaiting_admin'&&(!is_string($p['draft']??null)||trim($p['draft'])===''))fail(400,'draft_missing');$p['updated_at']=gmdate('c');$dest=$target.'/processing.json';if(is_link($dest))fail(500,'unsafe_processing');if(is_file($dest))fail(409,'processing_exists');$tmp=$target.'/.processing-'.bin2hex(random_bytes(8));writeFile($tmp,encode($p));if(!rename($tmp,$dest))throw new RuntimeException('rename');out(200,['ok'=>true,'id'=>$id,'status'=>$p['status']]);}
+if($action!=='submit')fail(403,'submit_required');
+if(($_POST['record_type']??'review')!=='review')fail(400,'invalid_record_type');
+$ctx=$_POST['context']??'';$note=$_POST['note']??'';$duration=$_POST['duration']??'0';
+if(!is_string($ctx)||strlen($ctx)>16000||!is_string($note)||strlen($note)>48000||!is_string($duration)||!ctype_digit($duration)||strlen($duration)>5||(int)$duration>$policy['review_seconds']||!preg_match('//u',$note))fail(400,'invalid_fields');
+$c=json_decode($ctx,true);if(!is_array($c)||!is_string($c['url']??null)||!is_string($c['version']??null)||!is_string($c['captured_at']??null))fail(400,'invalid_context');
+// Preserve the legacy pilot, but validate every real submission at the shared endpoint.
+if($c['url']!=='https://logoscosmos.org/recorder-test/recorder.html'||($c['object']??'')!=='Испытание диктофона'){
+ define('LC_REVIEW_CONTEXT_INTERNAL',true);require_once __DIR__.'/review-context.php';validateReviewContext($c);
+}
+
+$n=0;$hash=null;$type=null;$source=null;
+if(isset($_FILES['audio'])){$f=$_FILES['audio'];if(!is_int($f['error']??null)||$f['error']!==UPLOAD_ERR_OK||!is_uploaded_file($f['tmp_name'])||$f['size']<1||$f['size']>8388608)fail(400,'invalid_audio');$source=$f['tmp_name'];$n=filesize($source);if(!is_int($n)||$n<1||$n>8388608||(int)$duration<1)fail(400,'invalid_audio_or_duration');$head=file_get_contents($source,false,null,0,16);$type=str_starts_with($head,"\x1a\x45\xdf\xa3")?'webm':(substr($head,4,4)==='ftyp'?'mp4':(str_starts_with($head,'OggS')?'ogg':null));if($type!=='ogg')fail(415,'ogg_opus_required');$h=file_get_contents($source,false,null,0,300);if(strlen($h)<28||substr($h,27+ord($h[26]),8)!=='OpusHead')fail(415,'invalid_ogg_opus');$hash=hash_file('sha256',$source);}
+if(!$n&&(int)$duration!==0)fail(400,'invalid_duration');
+if(!$n&&trim($note)==='')fail(400,'empty_review');
+$ctxEncoded=encode($c);$fingerprint=hash('sha256',encode([$hash,$n,$type,hash('sha256',$note),hash('sha256',$ctxEncoded),(int)$duration]));
+if(is_dir($target)){$m=verifyRecord($target);if(($m['owner_id']??null)!==$owner)fail(409,'id_conflict');if(!hash_equals($m['fingerprint'],$fingerprint))fail(409,'id_conflict');out(200,['ok'=>true,'persisted'=>true,'duplicate'=>true,'ai_called'=>false]+$m);}
+// Bounded pilot storage and global submission rate, protected by the existing lock.
+$count=0;foreach(new DirectoryIterator($dir) as $entry){if(!$entry->isDot()&&$entry->isDir())$count++;}if($count>=30)fail(429,'test_storage_limit');
+$recent=0;$now=time();foreach(new DirectoryIterator($dir) as $entry){if($entry->isDot()||$entry->isLink()||!$entry->isDir())continue;if($entry->getMTime()>$now-60)$recent++;}if($recent>=5)fail(429,'submission_rate_limit');
+$tmp=$dir.'/.pending-'.$id.'-'.bin2hex(random_bytes(6));if(!mkdir($tmp,0700))throw new RuntimeException('mkdir');
+try {if($source!==null){$a=$tmp.'/audio.'.$type;if(!move_uploaded_file($source,$a)||!chmod($a,0600)||hash_file('sha256',$a)!==$hash||filesize($a)!==$n)throw new RuntimeException('audio_write');}
+writeFile($tmp.'/note.txt',$note);writeFile($tmp.'/context.json',$ctxEncoded);
+$m=['owner_id'=>$owner,'record_type'=>'review','id'=>$id,'received_at'=>gmdate('c'),'status'=>'queued','audio_bytes'=>$n,'audio_format'=>$type,'audio_sha256'=>$hash,'note_bytes'=>strlen($note),'note_sha256'=>hash('sha256',$note),'context_sha256'=>hash('sha256',$ctxEncoded),'duration'=>(int)$duration,'fingerprint'=>$fingerprint];writeFile($tmp.'/manifest.json',encode($m));verifyRecord($tmp);if(!rename($tmp,$target))throw new RuntimeException('publish');
+}catch(Throwable $e){foreach(glob($tmp.'/*')?:[] as $f)if(is_file($f)&&!is_link($f))unlink($f);if(is_dir($tmp))rmdir($tmp);throw $e;}
+out(201,['ok'=>true,'persisted'=>true,'duplicate'=>false,'ai_called'=>false]+verifyRecord($target));

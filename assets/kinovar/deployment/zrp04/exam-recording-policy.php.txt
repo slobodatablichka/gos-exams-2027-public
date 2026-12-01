@@ -1,0 +1,21 @@
+<?php
+declare(strict_types=1);
+if(!defined('LC_RECORDING_POLICY_INTERNAL')){http_response_code(404);exit;}
+/* Operator configuration outside the web root; absent file keeps defaults.
+ * Storage is independent of paid processing. Duration is declared by the browser. */
+function examRecordingPolicy(string $root): array {
+    $policy=['review_seconds'=>180,'personal_seconds'=>3600,'personal_audio_enabled'=>true,'review_max_bytes'=>8388608,'personal_max_bytes'=>33554432,'duration_source'=>'browser','personal_processing_enabled'=>false];
+    $path=dirname($root).'/.lc-exam-recording-policy.json';
+    if(is_link($path))throw new RuntimeException('unsafe_policy');
+    if(!file_exists($path))return $policy;
+    if(!is_file($path)||realpath($path)!==$path||filesize($path)>4096)throw new RuntimeException('unsafe_policy');
+    $raw=json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR);
+    if(!is_array($raw))throw new RuntimeException('invalid_policy');
+    foreach(['review_seconds'=>1800,'personal_seconds'=>7200] as $key=>$max){
+        if(!array_key_exists($key,$raw))continue;
+        if(!is_int($raw[$key])||$raw[$key]<30||$raw[$key]>$max)throw new RuntimeException('invalid_policy');
+        $policy[$key]=$raw[$key];
+    }
+    // Paid processing remains disabled here; this is a storage policy only.
+    return $policy;
+}

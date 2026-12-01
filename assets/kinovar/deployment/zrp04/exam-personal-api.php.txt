@@ -1,0 +1,113 @@
+<?php
+declare(strict_types=1);
+ini_set('display_errors','0');umask(0077);
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+header('Content-Type: application/json; charset=utf-8');
+header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+function reply(int $status,array $body): never {http_response_code($status);echo json_encode($body,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);exit;}
+function fail(int $status,string $error): never {reply($status,['ok'=>false,'error'=>$error]);}
+set_exception_handler(static function(Throwable $e):void{fail(500,'storage_error');});
+if(!in_array($_SERVER['HTTPS']??'',['on','1'],true))fail(403,'https_required');
+if(($_SERVER['REQUEST_METHOD']??'')!=='POST')fail(405,'post_required');
+if(($_SERVER['HTTP_ORIGIN']??'')!=='https://logoscosmos.org')fail(403,'origin');
+$root=realpath($_SERVER['DOCUMENT_ROOT']??'');
+if(!$root||realpath(__DIR__)!==$root.'/recorder-test')fail(500,'configuration');
+define('LC_RECORD_IDENTITY_INTERNAL',true);
+require __DIR__.'/exam-record-identity.php';
+$uid=examRecordIdentity($root);
+if($uid===null)fail(401,'login_required');
+define('LC_PERSONAL_RECORDS_INTERNAL',true);
+require __DIR__.'/exam-personal-records.php';
+$records=new ExamPersonalRecords($root,$uid);
+$action=$_POST['action']??'list';
+if($action==='policy'){
+    define('LC_RECORDING_POLICY_INTERNAL',true);
+    require __DIR__.'/exam-recording-policy.php';
+    reply(200,['ok'=>true,'policy'=>examRecordingPolicy($root)]);
+}
+if($action==='review_list'||$action==='review_detail'){
+    $dir=dirname($root).'/.lc-review-private';
+    if(!file_exists($dir)){if($action==='review_list')reply(200,['ok'=>true,'records'=>[]]);fail(404,'not_found');}
+    if(is_link($dir)||realpath($dir)!==$dir||!is_dir($dir))fail(500,'unsafe_storage');
+    $lockPath=$dir.'/.lock';
+    if(is_link($lockPath)||!is_file($lockPath))fail(503,'lock_unavailable');
+    $lock=fopen($lockPath,'rb');
+    if(!$lock||!flock($lock,LOCK_SH))fail(503,'lock_unavailable');
+    $read=function(string $path,int $limit): ?string {
+        if(is_link($path)||!is_file($path)||realpath($path)!==$path||filesize($path)>$limit)return null;
+        $v=file_get_contents($path);return is_string($v)?$v:null;
+    };
+    $owned=function(string $id)use($dir,$uid,$read): ?array {
+        if(!ExamPersonalRecords::validId($id))return null;
+        $target=$dir.'/'.$id;
+        if(is_link($target)||!is_dir($target)||realpath($target)!==$target)return null;
+        $raw=$read($target.'/manifest.json',65536);
+        if($raw===null)return null;
+        $m=json_decode($raw,true);
+        if(!is_array($m)||($m['owner_id']??null)!==$uid||($m['id']??null)!==$id||($m['record_type']??null)!=='review')return null;
+        $ctx=$read($target.'/context.json',32000);
+        if($ctx===null||!hash_equals((string)($m['context_sha256']??''),hash('sha256',$ctx)))return null;
+        $c=json_decode($ctx,true);
+        if(!is_array($c))return null;
+        return ['id'=>$id,'record_type'=>'review','received_at'=>$m['received_at']??'','duration'=>$m['duration']??0,'status'=>$m['status']??'queued','context'=>$c];
+    };
+    if($action==='review_list'){
+        $rows=[];
+        foreach(new DirectoryIterator($dir) as $entry){if($entry->isDot()||$entry->isLink()||!$entry->isDir())continue;$row=$owned($entry->getFilename());if($row!==null)$rows[]=$row;}
+        usort($rows,fn($a,$b)=>strcmp($b['received_at'],$a['received_at']));
+        reply(200,['ok'=>true,'records'=>$rows]);
+    }
+    $id=$_POST['id']??'';
+    if(!is_string($id)||!ExamPersonalRecords::validId($id))fail(400,'invalid_id');
+    $row=$owned($id);if($row===null)fail(404,'not_found');
+    $target=$dir.'/'.$id;
+    $m=json_decode($read($target.'/manifest.json',65536),true);
+    $note=$read($target.'/note.txt',48000);
+    if($note===null||!hash_equals((string)($m['note_sha256']??''),hash('sha256',$note)))fail(500,'integrity');
+    $row['note']=$note;
+    // Do not expose administrator drafts or internal pipeline data.
+    reply(200,['ok'=>true,'record'=>$row]);
+}
+if($action==='list')reply(200,['ok'=>true,'records'=>$records->list()]);
+$id=$_POST['id']??'';
+if(!is_string($id)||!ExamPersonalRecords::validId($id))fail(400,'invalid_id');
+if($action==='detail'){
+    $row=$records->get($id);
+    if($row===null)fail(404,'not_found');
+    reply(200,['ok'=>true,'record'=>$row]);
+}
+if($action!=='submit')fail(400,'unknown_action');
+if(($_POST['record_type']??null)!=='personal')fail(400,'invalid_record_type');
+if((int)($_SERVER['CONTENT_LENGTH']??0)>35000000)fail(413,'body_too_large');
+$ctx=$_POST['context']??'';
+if(!is_string($ctx)||strlen($ctx)>16000)fail(400,'invalid_context');
+$c=json_decode($ctx,true);
+if(!is_array($c))fail(400,'invalid_context');
+define('LC_REVIEW_CONTEXT_INTERNAL',true);
+require __DIR__.'/review-context.php';
+validateReviewContext($c);
+$note=$_POST['note']??'';
+if(!is_string($note)||strlen($note)>48000||!preg_match('//u',$note))fail(400,'invalid_note');
+define('LC_RECORDING_POLICY_INTERNAL',true);
+require __DIR__.'/exam-recording-policy.php';
+$policy=examRecordingPolicy($root);
+$audio=null;$duration=0;
+if(isset($_FILES['audio'])){
+    if(!$policy['personal_audio_enabled'])fail(409,'personal_audio_not_enabled');
+    $f=$_FILES['audio'];
+    if(!is_int($f['error']??null)||$f['error']!==UPLOAD_ERR_OK||!is_string($f['tmp_name']??null)||!is_uploaded_file($f['tmp_name'])||$f['size']<1||$f['size']>33554432)fail(400,'invalid_audio');
+    $audio=$f['tmp_name'];$bytes=filesize($audio);
+    if(!is_int($bytes)||$bytes<1||$bytes>$policy['personal_max_bytes'])fail(400,'invalid_audio');
+    $declared=$_POST['duration']??null;
+    if(!is_string($declared)||!ctype_digit($declared)||strlen($declared)>5||(int)$declared<1||(int)$declared>$policy['personal_seconds'])fail(400,'invalid_duration');
+    $duration=(int)$declared;
+    // Existing format signature check, not a duration validator.
+    $head=file_get_contents($audio,false,null,0,300);
+    if(!is_string($head)||strlen($head)<28||!str_starts_with($head,'OggS')||substr($head,27+ord($head[26]),8)!=='OpusHead')fail(415,'ogg_opus_required');
+}else if(($_POST['duration']??'0')!=='0')fail(400,'invalid_duration');
+if($audio===null&&trim($note)==='')fail(400,'empty_answer');
+try{$result=$records->submit($id,$c,$note,$audio,$duration);}
+catch(DomainException $e){fail(409,'id_conflict');}
+catch(OverflowException $e){fail(429,'storage_limit');}
+reply($result['duplicate']?200:201,['ok'=>true]+$result);
