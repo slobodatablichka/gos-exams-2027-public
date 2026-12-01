@@ -1,0 +1,99 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Рецензия на учебный материал</title><style>
+:root{color-scheme:light;--paper:#F7F4EB;--ink:#26231F;--red:#9E352B;--size:40px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px "PT Sans",Arial,sans-serif}main{max-width:680px;margin:auto;padding:8px}h1{font:600 20px Literata,Georgia,serif;margin:0 0 6px}p{margin:6px 0}section{padding:0}button,textarea{font:inherit}button{border:1px solid var(--red);border-radius:4px;background:var(--paper);color:var(--red);cursor:pointer}button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}.actions{display:flex;align-items:center;gap:2px;white-space:nowrap}.actions button{flex:0 0 var(--size);width:var(--size);height:var(--size);padding:0;font:22px Arial,sans-serif}.actions #clock{font:12px Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:12px;min-width:36px;text-align:center;touch-action:none;cursor:grab}label{display:block;margin:8px 0}textarea{width:100%;padding:6px;background:var(--paper);color:var(--ink);border:1px solid #a99a88;border-radius:4px}small{display:block}audio{width:100%;margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}[hidden]{display:none!important}.embedded-review main{padding:3px}.embedded-review h1{display:none}.mini-review .secondary-content,.mini-review #target,.mini-review h1,.mini-review #returnMaterial{display:none!important}.mini-review main{padding:3px}.mini-review #status{display:none}.embedded-review:not(.mini-review) #toggle,.embedded-review #close{display:block}html:not(.embedded-review) #toggle,html:not(.embedded-review) #close{display:none}.confirm{padding:5px;border:1px solid var(--red);background:var(--paper)}.confirm button{padding:4px;margin-right:4px}@media(max-width:480px){:root{--size:36px}}@media(max-width:370px){:root{--size:32px}.actions{gap:1px}.actions #clock{min-width:34px}}
+
+.embedded-review:not(.kinovar-host) #toggle,.embedded-review:not(.kinovar-host) #close{display:none!important}
+.kinovar-host{--size:40px}.kinovar-host.narrow-host{--size:32px}
+.kinovar-host .actions{gap:1px}.kinovar-host .actions #clock{min-width:34px}
+.kinovar-host .actions button{display:inline-flex;align-items:center;justify-content:center}
+.mini-review .confirm{font-size:13px}.mini-review .confirm button{min-height:26px}
+/* ZRP-06: identical control sizes in compact and collapsed windows. */
+@font-face{font-family:Literata;src:url("https://exams.logoscosmos.org/assets/fonts/kinovar/literata/Literata%5Bopsz,wght%5D.ttf") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"PT Sans";src:url("https://exams.logoscosmos.org/assets/fonts/kinovar/pt-sans/PT_Sans-Web-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.kinovar-host{--size:29px}.kinovar-host.narrow-host{--size:25px}
+.kinovar-host main,.kinovar-host.mini-review main{padding:3px}
+.kinovar-host .actions{display:flex;flex-wrap:nowrap;gap:1px;width:100%;align-items:center}
+.kinovar-host .actions button{box-sizing:border-box;flex:0 0 var(--size);width:var(--size);height:var(--size);min-width:0;padding:0}
+.kinovar-host .actions #clock{flex:0 0 34px;min-width:34px;font:12px "PT Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.kinovar-host .actions button svg{max-width:100%;max-height:100%}
+.kinovar-host #target{font:600 14px Literata,Georgia,serif;color:#9E352B}
+.kinovar-host.mini-review .mode-bar,.kinovar-host.mini-review #cabinet{display:none!important}
+.kinovar-host.mini-review .cabinet-open .actions{display:flex!important}
+.kinovar-host .confirm{overflow-wrap:anywhere}
+/* ZRP-06 visual correction 3: SVG controls, no new recorder functions. */
+.actions button{display:inline-flex;align-items:center;justify-content:center;flex:0 1 var(--size);width:var(--size);height:auto;aspect-ratio:1;min-width:0;padding:0;border:0;background:transparent}
+.actions button svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%}
+.kinovar-host .actions button{flex:0 0 var(--size);height:var(--size)}
+#start[data-recording="true"]{opacity:1}
+#start[data-recording="true"] .record-dot{animation:recordPulse 1s steps(2,end) infinite}
+@keyframes recordPulse{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#start[data-recording="true"] .record-dot{animation:none;opacity:1}}
+#target{font:600 14px Literata,Georgia,serif;color:var(--red)}
+/* ZRP-06 sizing v4: eight equal controls, clock and 1px gaps. */
+.kinovar-host,.kinovar-host.narrow-host{--size:clamp(0px,calc((100vw - 56px)/8),42px)}
+.kinovar-host .actions{gap:1px;flex-wrap:nowrap}
+.kinovar-host .actions button{flex:0 0 var(--size);width:var(--size);height:var(--size)}
+.kinovar-host .actions #clock{flex:0 0 34px;min-width:34px}
+/* ZRP-06 window v5 */
+.kinovar-host,.kinovar-host.narrow-host{--size:clamp(0px,calc((100vw - 56px)/9),42px)}
+.kinovar-host.mini-review,.kinovar-host.mini-review.narrow-host{--size:clamp(0px,calc((100vw - 56px)/8),42px);overflow:hidden}
+.kinovar-host.mini-review body{overflow:hidden}
+.kinovar-host.mini-review #full{display:none!important}
+.kinovar-host .actions{gap:1px;flex-wrap:nowrap}
+.kinovar-host .actions button{flex:0 0 var(--size);width:var(--size);height:var(--size)}
+.kinovar-host .actions #clock{flex:0 0 34px;min-width:34px}
+.kinovar-host main{display:flow-root;padding:3px}
+.kinovar-host #returnMaterial[hidden]{display:none}
+.kinovar-host main+p:has(#returnMaterial[hidden]){display:none}
+.kinovar-host details{margin:0}
+.kinovar-host details .context-scroll{max-height:160px;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+.kinovar-host details pre{margin:4px 0}
+html:not(.kinovar-host) #full{display:none!important}
+/* ZRP-06 window v6: intrinsic widths and split mini alignment. */
+html,body{max-width:100%;min-width:0;overflow-x:hidden}
+main,#recorder,.secondary-content,details,.context-scroll,pre{min-width:0;max-width:100%;overflow-wrap:anywhere}
+textarea,audio{max-width:100%;min-width:0}
+.kinovar-host .actions{min-width:0;max-width:100%;--size:clamp(0px,calc((100% - 49px)/9),42px)}
+.kinovar-host.mini-review .actions{--size:clamp(0px,calc((100% - 49px)/8),42px)}
+.kinovar-host .actions button{flex:0 0 var(--size);width:var(--size);height:auto;aspect-ratio:1;min-width:0}
+.kinovar-host .actions #clock{flex:0 0 34px;min-width:34px;margin-left:2px}
+.kinovar-host.mini-review .actions #toggle{margin-left:auto}
+.kinovar-host details .context-scroll{overflow-x:hidden;overflow-y:auto}
+.kinovar-host pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+
+/* ZRP-09: account navigation; the accepted recorder toolbar is unchanged. */
+#modeBar{display:flex;align-items:center;gap:4px;min-width:0;margin:0 0 4px;flex-wrap:nowrap}
+#modeBar .mode-choice{font:14px "PT Sans",Arial,sans-serif;flex:0 1 auto;padding:5px 8px;white-space:nowrap;min-width:0;min-height:32px}
+#modeBar .mode-choice[aria-pressed="true"],.account-submit{background:var(--red);color:var(--paper)}
+#modeBar #cabinetOpen{margin-left:auto}
+.account-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:0;min-height:0;border:0;background:transparent;padding:0;color:var(--red);text-decoration:none}
+.account-icon svg{display:block;width:100%;height:100%}
+.account-icon:is(:hover,:focus-visible){background:#eee5d6;border-radius:12px}
+#accountHint,#personalNotice{font-size:13px;margin:4px 0;overflow-wrap:anywhere}
+#accountHint:empty{display:none}
+.mini-review #modeBar,.mini-review #accountHint,.mini-review #personalNotice{display:none!important}
+#recorder.personal-pending .secondary-content{display:none!important}
+#accountScreen{padding:5px;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.account-heading{display:flex;align-items:center;gap:3px;margin:0 0 8px;min-width:0}
+.account-title{font:600 19px Literata,Georgia,serif;color:var(--red);margin:0;flex:1;min-width:0}
+.account-nav{display:flex;flex:0 0 auto;align-items:center;gap:2px}
+.account-status{font-size:13px;margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.account-status:empty{display:none}
+#accountScreen form label{display:block;margin:7px 0;font:14px "PT Sans",Arial,sans-serif}
+#accountScreen input{display:block;box-sizing:border-box;font:16px "PT Sans",Arial,sans-serif;color:var(--ink);background:var(--paper);border:1px solid #a99a88;border-radius:4px;padding:7px;width:100%;min-width:0;max-width:100%}
+.account-password-row{display:flex;align-items:center;gap:4px}
+.account-password-row input{flex:1;min-width:0}
+.account-password-row button{flex:0 0 34px;width:34px;height:34px;padding:6px;border:0}
+.account-password-row svg{width:100%;height:100%}
+.account-submit{display:block;width:100%;padding:7px 10px;margin:8px 0 0;min-height:36px;font:15px "PT Sans",Arial,sans-serif}
+#accountContact{margin:12px 0 0;border-top:1px solid #d9cbb8;padding-top:8px}
+#accountContact summary{color:var(--red);font-size:14px;cursor:pointer;text-decoration:underline;text-align:center}
+.account-contact-row{display:flex;gap:4px;align-items:center}
+.account-contact-row input{flex:1;min-width:0;font-size:13px!important}
+#accountProfile{font:15px "PT Sans",Arial,sans-serif}
+.account-subjects{margin:8px 0;border-top:1px solid #d9cbb8}
+.account-subjects a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #d9cbb8;color:var(--red);text-decoration:none;font-size:14px}
+.account-subjects a span:first-child{min-width:0;overflow-wrap:anywhere}
+.account-subjects a small{flex:none;color:var(--ink);font-size:12px}
+#accountContact a{color:var(--red)}
+@media(max-width:350px){.account-title{font-size:16px}.account-icon{flex-basis:32px;width:32px;height:32px}.account-nav{gap:1px}#modeBar .mode-choice{font-size:13px;padding:4px 6px}}
+</style><main><h1>Диктофон</h1><p id="target"><span id="reviewTarget"></span></p><section id="recorder"><div class="actions"><button type="button" id="start" disabled title="Запись" aria-label="Запись"><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><circle cx="805.36" cy="805.36" r="467.29"/><circle cx="805.36" cy="805.36" r="182.23" fill="var(--paper)"/><circle class="record-dot" cx="805.36" cy="805.36" r="182.23" fill="#9E352B" opacity="0"/></svg></button><button type="button" id="pause" title="Пауза" aria-label="Пауза" disabled><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><rect x="577.56" y="371.34" width="115.74" height="868.04"/><rect x="917.43" y="371.34" width="115.74" height="868.04"/></svg></button><button type="button" id="stop" title="Стоп" aria-label="Стоп" disabled><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><rect x="480.13" y="480.13" width="650.46" height="650.46"/></svg></button><button type="button" id="listen" title="Слушать" aria-label="Слушать" disabled><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><polygon points="528.68,1186.85 1189.43,805.36 528.68,423.87"/></svg></button><button type="button" id="send" title="Отправить" aria-label="Отправить" disabled><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><polygon points="487.08,1234.88 1231.03,805.36 487.08,375.84 712.70,805.36"/></svg></button><button type="button" id="clear" title="Удалить" aria-label="Удалить" disabled><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><g transform="translate(-18227.31 0)"><path d="M18764.22 510.05l536.91 0c14.82,0 26.84,12.02 26.84,26.84 0,1.18 -0.08,2.35 -0.22,3.48l-42.84 696.07c-0.83,14.24 -12.66,25.22 -26.74,25.21l0 0.07 -451 0c-14.82,0 -26.84,-12.02 -26.84,-26.85l-42.84 -696.4c-0.86,-14.77 10.4,-27.45 25.17,-28.31l1.57 -0.04 0 -0.06zm508.42 53.69l-479.93 0 39.64 644.29 400.63 0 39.65 -644.29z"/><path d="M18844.76 510.05l0 -161.07 375.83 0 0 161.07 187.92 0c14.82,0 26.84,12.02 26.84,26.84 0,14.83 -12.02,26.85 -26.84,26.85l-751.66 0c-14.83,0 -26.85,-12.02 -26.85,-26.85 0,-14.82 12.02,-26.84 26.85,-26.84l187.91 0zm53.69 -107.38l0 107.38 268.45 0 0 -107.38 -268.45 0zm-0.01 295.3c0,-14.83 12.02,-26.85 26.85,-26.85 14.82,0 26.84,12.02 26.84,26.85l0 375.84c0,14.82 -12.02,26.84 -26.84,26.84 -14.83,0 -26.85,-12.02 -26.85,-26.84l0 -375.84zm214.76 0c0,-14.83 12.02,-26.85 26.84,-26.85 14.83,0 26.85,12.02 26.85,26.85l0 375.84c0,14.82 -12.02,26.84 -26.85,26.84 -14.82,0 -26.84,-12.02 -26.84,-26.84z"/></g></svg></button><span id="clock">00:00</span><button type="button" id="toggle" title="Свернуть / развернуть" aria-label="Свернуть / развернуть"><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><rect x="445.21" y="777.8" width="720.3" height="55.11"/></svg></button><button type="button" id="full" title="Полноэкранный режим" aria-label="Полноэкранный режим"><svg viewBox="0 0 324.73 324.73" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M108.24 0l108.24 0c59.62,0 108.24,48.63 108.24,108.24l0 108.24c0,59.62 -48.63,108.24 -108.24,108.24l-108.24 0c-59.62,0 -108.24,-48.63 -108.24,-108.24l0 -108.24c0,-59.62 48.63,-108.24 108.24,-108.24zm0 10.82c-53.64,0 -97.42,43.78 -97.42,97.42l0 108.24c0,53.64 43.78,97.42 97.42,97.42l108.24 0c53.64,0 97.42,-43.78 97.42,-97.42l0 -108.24c0,-53.64 -43.78,-97.42 -97.42,-97.42l-108.24 0z"/><polygon points="248.66,76.07 224.61,148.19 204.5,128.08 128.08,204.5 148.19,224.61 76.07,248.66 100.11,176.52 120.23,196.65 196.65,120.23 176.52,100.11"/></svg></button><button type="button" id="close" title="Закрыть" aria-label="Закрыть"><svg viewBox="0 0 1610.72 1610.72" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="26.845" y="26.845" width="1557.03" height="1557.03" rx="510.065" fill="none" stroke="currentColor" stroke-width="53.69"/><path d="M456.37 456.37l698 698m0 -698l-698 698" fill="none" stroke="currentColor" stroke-width="53.69" stroke-linecap="round"/></svg></button></div><div id="deleteConfirm" class="confirm" hidden role="alertdialog" aria-label="Удаление рецензии">Удалить запись и текст?<button id="deleteCancel">Отмена</button><button id="deleteAccept">Удалить</button></div><div class="secondary-content"><audio id="audio" controls hidden></audio><label><textarea aria-label="Текстовое замечание" id="note" disabled rows="4" maxlength="12000"></textarea></label><small>Запись отправляется только по кнопке. Рецензия сохраняется в закрытом хранилище, может обрабатываться SpeechKit и Qwen и проверяется администратором. Не записывайте личные данные.</small><p id="status" role="status" aria-live="polite"></p><details><summary>Контекст и результат передачи</summary><div class="context-scroll"><pre id="context"></pre><pre id="receipt"></pre></div></details></div></section></main><script src="opus-remux.js?v=1"></script><p><a id="returnMaterial" hidden>Вернуться к учебному материалу</a></p><script src="review.js?v=kinovar-ZRP09-auth-1"></script></html>

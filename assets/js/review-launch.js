@@ -18,7 +18,7 @@
  const nav=root.querySelector('.exam-subject-nav');if(nav)nav.after(bar);else root.prepend(bar);
  let selected='';button.addEventListener('pointerdown',()=>{const s=window.getSelection();selected=s&&s.anchorNode&&s.focusNode&&root.contains(s.anchorNode)&&root.contains(s.focusNode)?s.toString():'';});
 
- const origin='https://logoscosmos.org', endpoint=origin+'/recorder-test/review.html?v=zrp06-window6';
+ const origin='https://logoscosmos.org', endpoint=origin+'/recorder-test/review.html?v=zrp09-auth1';
  const key='exam-review-position-v1';
  let panel,frame,handle,body,mode='compact',ready=false,dirty=true,active=false,clock='',url='',pending=null,drag=null,prompt=null,fullPosition=null,kinovar=false,normalSize=null,remoteDrag=null,windowLayout=0,contentHeight=0;
  const make=(tag,cls,label)=>{const e=document.createElement(tag);e.className=cls;if(label)e.textContent=label;return e;};
