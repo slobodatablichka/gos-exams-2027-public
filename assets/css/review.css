@@ -101,3 +101,10 @@
 .exam-review-window[data-mode="fullscreen"]{max-width:100vw}
 .exam-review-confirm-text{font:14px "PT Sans",Arial,sans-serif}
 .exam-review-window .exam-review-confirm button.exam-review-control{font:13px "PT Sans",Arial,sans-serif}
+
+/* ZRP-06 sizing v4: equal usable width in both modes. */
+.exam-review-window[data-mode="compact"],.exam-review-kinovar[data-mode="compact"].exam-review-narrow{min-width:min(394px,100vw)}
+.exam-review-kinovar[data-mode="collapsed"],.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"]{width:min(394px,100vw);height:54px}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
