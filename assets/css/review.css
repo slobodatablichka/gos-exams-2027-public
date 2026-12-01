@@ -120,3 +120,8 @@
 button.exam-review-button,.kinovar-type button.exam-review-button{width:44px;height:44px;min-height:44px;padding:1px;border:0;border-radius:14px;background:transparent;color:#9E352B;box-sizing:border-box}
 button.exam-review-button:is(:hover,:focus-visible),.kinovar-type button.exam-review-button:is(:hover,:focus-visible){background:#eee5d6;color:#9E352B;border:0}
 .exam-review-layout5,.exam-review-layout5 .exam-review-body,.exam-review-layout5 .exam-review-frame{min-width:0;max-width:100%;overflow-x:hidden}
+
+/* ZRP-09: fullscreen must use the visible layout viewport, not 100vw (includes the page scrollbar). */
+.exam-review-window[data-mode="fullscreen"]{inset:0;box-sizing:border-box;width:auto;min-width:0;max-width:100%;height:auto;max-height:100%}
+.exam-review-window[data-mode="fullscreen"] .exam-review-body{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.exam-review-window[data-mode="fullscreen"] .exam-review-frame{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
