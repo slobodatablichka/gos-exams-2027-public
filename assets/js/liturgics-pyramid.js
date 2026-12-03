@@ -226,3 +226,13 @@ initLiturgicsTrainer().catch(error=>{
  const report=document.getElementById("report");
  if(report)report.textContent="Ошибка запуска учебного задания: "+error.message;
 });
+
+// UI-02: these standalone trainer pages do not use the Jekyll default layout.
+(function(){
+ if(typeof document==='undefined'||!document.currentScript?.src||document.querySelector('script[src*="review-launch.js"]'))return;
+ const src=document.currentScript.src;
+ if(!document.querySelector('link[href*="/css/review.css"]')){
+  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/review.css?v=ui20261203',src).href;document.head.append(css);
+ }
+ const script=document.createElement('script');script.src=new URL('./review-launch.js?v=ui20261203',src).href;script.dataset.version='8795fb9c2eea44ed4a18e6f8d522f773ae71f6fd';document.head.append(script);
+})();
