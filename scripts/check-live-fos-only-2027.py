@@ -29,16 +29,11 @@ def request(path):
                 raise
             time.sleep(2)
 
-def check_navigation(html, path, slug=None):
-    """Both return bars must be present in the actual deployed HTML."""
-    if 'class="exam-global-nav"' not in html and 'aria-label="Главная навигация"' not in html:
-        raise ValueError(f"{path}: no study-site navigation")
-    for dest in ("/index.html", "/subjects/index.html"):
-        if f'href="{urlsplit(BASE).path.rstrip("/")}{dest}"' not in html:
-            raise ValueError(f"{path}: missing link to {dest}")
-    if slug and f"/subjects/{slug}/2027/index.html" not in html:
-        raise ValueError(f"{path}: missing return to its subject")
-
+# The same structural contract as the rendered-site check.
+from importlib.machinery import SourceFileLoader
+from pathlib import Path
+_navigation = SourceFileLoader("current_navigation",str(Path(__file__).with_name("check-global-navigation-2027.py"))).load_module()
+check_navigation = _navigation.check_navigation
 
 def check_gone(path):
     try:

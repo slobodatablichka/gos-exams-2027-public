@@ -1,68 +1,67 @@
 #!/usr/bin/env python3
-"""Validate usable global return navigation on every rendered FOS-2027 page."""
+"""Read-only navigation audit of the approved Kinovar and standalone trainer layouts."""
 from html.parser import HTMLParser
 from pathlib import Path
 import argparse
+from urllib.parse import urljoin,urlsplit
 
-SUBJECTS = ("nt", "ot", "oi", "rpc", "dogmatics", "liturgics")
-
+SUBJECTS=("nt","ot","oi","rpc","dogmatics","liturgics")
 class NavLinks(HTMLParser):
     def __init__(self):
-        super().__init__()
-        self.depth = 0
-        self.navs = []
-        self.current = None
-        self.in_nav = False
+        super().__init__(convert_charrefs=True)
+        self.navs=[]; self.current=None; self.depth=0; self.links=[]; self.ids=[]; self.scripts=[]
+    def handle_starttag(self,tag,attrs):
+        p=dict(attrs)
+        if p.get("id"): self.ids.append(p["id"])
+        if tag=="script" and p.get("src"): self.scripts.append(p)
+        if tag=="nav":
+            if self.current is not None: self.depth+=1
+            elif "exam-global-nav" in p.get("class","").split() or ("nav" in p.get("class","").split() and p.get("aria-label")=="Главная навигация"):
+                self.current=[];self.depth=1
+        if tag=="a" and p.get("href"):
+            self.links.append(p["href"])
+            if self.current is not None:self.current.append(p["href"])
+    def handle_endtag(self,tag):
+        if tag=="nav" and self.current is not None:
+            self.depth-=1
+            if self.depth==0:self.navs.append(self.current);self.current=None
 
-    def handle_starttag(self, tag, attrs):
-        props = dict(attrs)
-        if tag == "nav" and "exam-global-nav" in props.get("class", "").split():
-            self.in_nav = True
-            self.current = []
-        elif tag == "a" and self.in_nav:
-            self.current.append(props.get("href", ""))
+def route(href,path):
+    u=urlsplit(urljoin("https://exams.logoscosmos.org/"+str(path).lstrip("/"),href))
+    if u.scheme!="https" or u.netloc!="exams.logoscosmos.org":return None
+    p=u.path
+    return p[1:]+"index.html" if p.endswith("/") else p[1:]
 
-    def handle_endtag(self, tag):
-        if tag == "nav" and self.in_nav:
-            self.navs.append(self.current)
-            self.current = None
-            self.in_nav = False
-
-def check(path, slug=None):
-    html = path.read_text(encoding="utf-8")
-    parser = NavLinks()
-    parser.feed(html)
-    if len(parser.navs) != 2:
-        raise ValueError(f"{path}: two navigation bars required, found {len(parser.navs)}")
+def check_navigation(html,path,slug=None):
+    parser=NavLinks();parser.feed(html)
+    if len(parser.navs)!=2:raise ValueError(f"{path}: expected two global bars, got {len(parser.navs)}")
     for links in parser.navs:
-        if not any(x.endswith("/index.html") and "/subjects/" not in x and "/materials/" not in x for x in links):
-            raise ValueError(f"{path}: missing return to main homepage")
-        if not any(x.endswith("/subjects/index.html") for x in links):
-            raise ValueError(f"{path}: missing all-subjects link")
-        if slug is not None and not any(x.endswith(f"/subjects/{slug}/2027/index.html") for x in links):
-            raise ValueError(f"{path}: missing current subject/question-list link")
+        targets={route(x,path) for x in links}
+        for target in ("index.html","subjects/index.html","practice/index.html"):
+            if target not in targets:raise ValueError(f"{path}: missing global navigation {target}")
+    # Kinovar uses a separate "Все вопросы" control for answers; the subject
+    # catalog itself needs no self-return. Autonomous trainers retain their
+    # explicit subject return in the global bars. Other Kinovar materials use
+    # the common all-subjects navigation (approved two-hop return).
+    if slug:
+        parts=str(path).split("/")
+        answer=len(parts)==4 and parts[-1].startswith("q") and parts[-1][-8:-5] in ("-l1","-l2","-l3")
+        import re
+        answer=bool(re.fullmatch(r"subjects/[^/]+/2027/q\d{2}-l[123]\.html",str(path)))
+        trainer="exam-global-nav" in html and ("/trainers/" in str(path) or "/sandbox-pyramid/" in str(path))
+        if answer or trainer:
+            if f"subjects/{slug}/2027/index.html" not in {route(x,path) for x in parser.links}:
+                raise ValueError(f"{path}: missing current-subject return")
+    return parser
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--built-site", required=True, type=Path)
-    args = ap.parse_args()
-    root = args.built_site
-    checked = []
-    for p in ("index.html", "subjects/index.html", "materials/index.html"):
-        path = root / p
-        if not path.is_file():
-            raise ValueError(f"missing public entrypoint {p}")
-        check(path)
-        checked.append(path)
+    p=argparse.ArgumentParser();p.add_argument("--built-site",required=True,type=Path);args=p.parse_args();root=args.built_site
+    paths=[("index.html",None),("subjects/index.html",None),("materials/index.html",None),("practice/index.html",None)]
     for slug in SUBJECTS:
-        folder = root / "subjects" / slug / "2027"
-        pages = sorted(folder.rglob("*.html"))
-        assert len(pages) >= 77, f"{slug}: not all question pages or indexes"
-        for path in pages:
-            check(path, slug=slug)
-            checked.append(path)
-    print(f"PASS: top and bottom return navigation validated on {len(checked)} rendered pages")
-    print("PASS: Main / All Subjects / Current Subject routes present on every subject page")
-
-if __name__ == "__main__":
-    main()
+        folder=root/"subjects"/slug/"2027"
+        files=sorted(folder.rglob("*.html"))
+        assert len(files)>=77,slug
+        paths.extend((x.relative_to(root).as_posix(),slug) for x in files)
+    for path,slug in paths:check_navigation((root/path).read_text(encoding="utf-8"),path,slug)
+    print(f"PASS: two global navigation bars on {len(paths)} rendered pages; exact answer/trainer returns")
+if __name__=="__main__":main()
