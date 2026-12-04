@@ -8,6 +8,15 @@ const art=code=>{const x=window.KinovarOrnaments.find(a=>a.code===code);if(!x)re
 const before=(el,code)=>{const a=art(code);if(a)el.before(a);};
 if(answer){
 // Promote only recognized official-question wrappers; preserve substantive titles and inline markup.
+// One inherited composite answer retains an obsolete heading from the old numbering.
+// Demote only that exact heading, preserving its anchor and all source paragraphs.
+if(/\/subjects\/oi\/2027\/q16-l3\.html$/.test(location.pathname)){
+ const heads=[...root.children].filter(e=>e.tagName==="H1");
+ if(heads.length===2&&heads[0].textContent.trim()==="Общецерковная история — экзамен 2027. Вопрос №16"&&heads[1].textContent.trim()==="ОИ №15 — Пятый Вселенский Собор. L3"&&[...heads[1].attributes].every(a=>a.name==="id")&&[...heads[1].childNodes].every(n=>n.nodeType===3)){
+  const sub=document.createElement("h2");if(heads[1].id)sub.id=heads[1].id;
+  sub.textContent="Пятый Вселенский Собор";heads[1].replaceWith(sub);
+ }
+}
 window.KinovarContentTools?.promoteQuestion(root);
 // Consolidate only recognized legacy navigation paragraphs, preserving every distinct destination.
 const known=new Set([...main.querySelectorAll(":scope > nav a, :scope > .actions a")].map(a=>a.href));
