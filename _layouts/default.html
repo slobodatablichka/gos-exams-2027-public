@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
-  <link rel="stylesheet" href="{{ '/assets/css/review.css?v=' | append: site.github.build_revision | relative_url }}">
+  {% include review-assets.html %}
   </head>
   <body>
     <a id="skip-to-content" href="#content">К содержанию</a>
@@ -28,7 +28,6 @@
       {% include global-navigation.html %}
 
     </main>
-  <script src="{{ '/assets/js/review-launch.js?v=' | append: site.github.build_revision | relative_url }}" data-version="{{ site.github.build_revision | default: site.time | escape }}"></script>
   </body>
 </html>
 

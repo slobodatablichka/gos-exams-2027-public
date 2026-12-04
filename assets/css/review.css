@@ -62,13 +62,13 @@
 .exam-review-kinovar[data-mode="collapsed"] .exam-review-body{height:auto;flex:1;visibility:visible;pointer-events:auto}
 .exam-review-window .exam-review-resize{position:absolute;z-index:3;touch-action:none}
 .exam-review-window:not([data-mode="compact"]) .exam-review-resize{display:none}
-.resize-n,.resize-s{height:6px;left:8px;right:8px;cursor:ns-resize}
-.resize-n{top:0}.resize-s{bottom:0}
-.resize-w,.resize-e{width:6px;top:8px;bottom:8px;cursor:ew-resize}
-.resize-w{left:0}.resize-e{right:0}
-.resize-nw,.resize-ne,.resize-sw,.resize-se{width:10px;height:10px}
-.resize-nw{top:0;left:0;cursor:nwse-resize}.resize-se{bottom:0;right:0;cursor:nwse-resize}
-.resize-ne{top:0;right:0;cursor:nesw-resize}.resize-sw{bottom:0;left:0;cursor:nesw-resize}
+.exam-review-window .resize-n,.exam-review-window .resize-s{height:6px;left:8px;right:8px;cursor:ns-resize}
+.exam-review-window .resize-n{top:0}.exam-review-window .resize-s{bottom:0}
+.exam-review-window .resize-w,.exam-review-window .resize-e{width:6px;top:8px;bottom:8px;cursor:ew-resize}
+.exam-review-window .resize-w{left:0}.exam-review-window .resize-e{right:0}
+.exam-review-window .resize-nw,.exam-review-window .resize-ne,.exam-review-window .resize-sw,.exam-review-window .resize-se{width:10px;height:10px}
+.exam-review-window .resize-nw{top:0;left:0;cursor:nwse-resize}.exam-review-window .resize-se{bottom:0;right:0;cursor:nwse-resize}
+.exam-review-window .resize-ne{top:0;right:0;cursor:nesw-resize}.exam-review-window .resize-sw{bottom:0;left:0;cursor:nesw-resize}
 @media(max-width:480px){.exam-review-window[data-mode="compact"]{width:min(420px,100vw);height:min(436px,100dvh)}}
 
 /* M5.3.4 stable width and adaptive confirmation height. */
@@ -88,3 +88,48 @@
 .exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
 .exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
 .exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
+
+/* ZRP-06: stable control dimensions across window states. */
+@font-face{font-family:Literata;src:url("../fonts/kinovar/literata/Literata%5Bopsz,wght%5D.ttf") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"PT Sans";src:url("../fonts/kinovar/pt-sans/PT_Sans-Web-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.exam-review-window{box-sizing:border-box;font:14px "PT Sans",Arial,sans-serif}
+.exam-review-window[data-mode="compact"],.exam-review-kinovar[data-mode="compact"].exam-review-narrow{min-width:min(320px,100vw)}
+.exam-review-kinovar[data-mode="collapsed"],.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"]{width:min(380px,100vw);height:48px}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
+.exam-review-window[data-mode="fullscreen"]{max-width:100vw}
+.exam-review-confirm-text{font:14px "PT Sans",Arial,sans-serif}
+.exam-review-window .exam-review-confirm button.exam-review-control{font:13px "PT Sans",Arial,sans-serif}
+
+/* ZRP-06 sizing v4: equal usable width in both modes. */
+.exam-review-window[data-mode="compact"],.exam-review-kinovar[data-mode="compact"].exam-review-narrow{min-width:min(394px,100vw)}
+.exam-review-kinovar[data-mode="collapsed"],.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"]{width:min(394px,100vw);height:54px}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-deleting{height:min(128px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing{height:min(180px,100dvh)}
+.exam-review-kinovar[data-mode="collapsed"].exam-review-closing.exam-review-deleting{height:min(260px,100dvh)}
+
+/* ZRP-06 window v5: the iframe reports natural content height. */
+.exam-review-layout5 .exam-review-full{display:none!important}
+.exam-review-layout5[data-mode="compact"],.exam-review-layout5.exam-review-narrow[data-mode="compact"]{min-width:min(438px,100vw);width:min(438px,100vw);height:auto}
+.exam-review-layout5[data-mode="compact"] .exam-review-body{min-height:0;flex:1 1 auto}
+.exam-review-layout5[data-mode="collapsed"],.exam-review-layout5.exam-review-narrow[data-mode="collapsed"]{width:min(394px,100vw);height:54px}
+.exam-review-layout5[data-mode="collapsed"] .exam-review-body{overflow:hidden}
+
+/* ZRP-06 v6: owner-supplied microphone includes its own frame. */
+button.exam-review-button,.kinovar-type button.exam-review-button{width:44px;height:44px;min-height:44px;padding:1px;border:0;border-radius:14px;background:transparent;color:#9E352B;box-sizing:border-box}
+button.exam-review-button:is(:hover,:focus-visible),.kinovar-type button.exam-review-button:is(:hover,:focus-visible){background:#eee5d6;color:#9E352B;border:0}
+.exam-review-layout5,.exam-review-layout5 .exam-review-body,.exam-review-layout5 .exam-review-frame{min-width:0;max-width:100%;overflow-x:hidden}
+
+/* ZRP-09: fullscreen must use the visible layout viewport, not 100vw (includes the page scrollbar). */
+.exam-review-window[data-mode="fullscreen"]{inset:0;box-sizing:border-box;width:auto;min-width:0;max-width:100%;height:auto;max-height:100%}
+.exam-review-window[data-mode="fullscreen"] .exam-review-body{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.exam-review-window[data-mode="fullscreen"] .exam-review-frame{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+
+/* KINOVAR release: keep recorder geometry independent of page typography.
+   Percentages refer to the fixed containing block, excluding the page scrollbar. */
+.kinovar-type button.exam-review-button{flex:none;gap:0;line-height:1}
+.exam-review-window{max-width:100%}
+.exam-review-window[data-mode="compact"],.exam-review-kinovar[data-mode="compact"].exam-review-narrow{min-width:min(394px,100%)}
+.exam-review-layout5[data-mode="compact"],.exam-review-layout5.exam-review-narrow[data-mode="compact"]{min-width:min(438px,100%);width:min(438px,100%)}
+.exam-review-kinovar[data-mode="collapsed"],.exam-review-kinovar.exam-review-narrow[data-mode="collapsed"],.exam-review-layout5[data-mode="collapsed"],.exam-review-layout5.exam-review-narrow[data-mode="collapsed"]{width:min(394px,100%)}
