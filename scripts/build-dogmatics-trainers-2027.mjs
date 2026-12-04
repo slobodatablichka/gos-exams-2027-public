@@ -27,7 +27,7 @@ async function generate(){
 .trainer-links a:hover,.trainer-nav a:hover{background:#e2eee3}
 #p8-note{background:#fff6df;border:1px solid #d9c79a;border-radius:10px;padding:12px 16px;margin-bottom:16px}
 @media(max-width:620px){.trainer-nav,.trainer-links{padding-left:14px;padding-right:14px}.trainer-nav a,.trainer-links .variant-links a{font-size:13px;padding:7px 9px}}
-`+"\n/* KINOVAR M3.4 presentation overlay */\n"+["work-base.css","work-dogmatics.css"].map(name=>read(PUBLIC,"assets/css/kinovar/"+name).replace(/^@import[^\n]*\n?/gm,"")).join("\n"));
+`+"\n/* KINOVAR M3.4 presentation overlay */\n"+["work-base.css","work-dogmatics.css"].map(name=>read(PUBLIC,"assets/css/kinovar/"+name).replace(/^@import[^\n]*\n?/gm,name==="work-base.css"?"\n":"")).join("\n"));
  let ui=read(PRIVATE,"prototypes/dogmatics/stage-06/stage6-ui.js");
  const sourceUrlOld=`function sourceUrl(source){
     if(source.url)return source.url;
@@ -55,7 +55,7 @@ async function generate(){
  ui=ui.replace(labelOld,'$("source-label").textContent = (caseData.kind==="official"?"Официальное практическое №":"Учебный вариант "+caseData.variant+" · практическое №")+caseData.practical_no+" · ФОС №"+caseData.fos_no;');
  emit("assets/js/dogmatics-trainer.js",[
  "prototypes/dogmatics/stage-04/stage1-core.js","prototypes/dogmatics/stage-05/stage2-core.js","prototypes/dogmatics/stage-06/stage3-core.js"
- ].map(p=>read(PRIVATE,p)).concat(ui).join("\n;\n"));
+ ].map(p=>read(PRIVATE,p)).concat(ui).join("\n;\n")+"\n// UI-02: these standalone trainer pages do not use the Jekyll default layout.\n(function(){\n if(typeof document==='undefined'||!document.currentScript?.src||document.querySelector('script[src*=\"review-launch.js\"]'))return;\n const src=document.currentScript.src;\n if(!document.querySelector('link[href*=\"/css/review.css\"]')){\n  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/review.css?v=kinovar-release-20261204-1',src).href;document.head.append(css);\n }\n const script=document.createElement('script');script.src=new URL('./review-launch.js?v=kinovar-release-20261204-1',src).href;script.dataset.version='kinovar-release-20261204-1';document.head.append(script);\n})();\n");
  const fmt=x=>String(x).padStart(2,"0"), rows=[];
  for(let practical=1;practical<=10;practical++){
   const fos=practical+15,n=fmt(practical);
@@ -135,6 +135,20 @@ title: "Догматика — 40 электронных тренажёров"
  emit(`${dest}/trainers/index.md`,listing);
  function managed(rel,marker,text){
   const before=read(PUBLIC,rel),start=`<!-- ${marker}:start -->`,end=`<!-- ${marker}:end -->`;
+  // KINOVAR catalogs already contain the accepted link in the managed block.
+  // Never replace accepted HTML/quiet navigation with legacy Markdown.
+  if(marker==="dogmatics-2027-trainers"&&/^layout:\s*kinovar-catalog\s*$/m.test(before)){
+   const href=rel===`${dest}/index.md`?"trainers/index.html":rel==="practice/index.md"?"../subjects/dogmatics/2027/trainers/index.html":null;
+   assert.ok(href,"Unknown KINOVAR trainer catalog: "+rel);
+   assert.equal(before.split(start).length,2,"Missing or duplicate catalog start: "+rel);
+   assert.equal(before.split(end).length,2,"Missing or duplicate catalog end: "+rel);
+   const from=before.indexOf(start)+start.length,to=before.indexOf(end);
+   assert.ok(to>from,"Invalid catalog marker order: "+rel);
+   const current=before.slice(from,to);
+   assert.ok(current.includes('href="'+href+'"')||current.includes(']('+href+')'),"Missing approved trainer route: "+rel);
+   emit(rel,before);
+   return;
+  }
   const block=`${start}\n${text.trim()}\n${end}`;
   let after;
   if(before.includes(start)){

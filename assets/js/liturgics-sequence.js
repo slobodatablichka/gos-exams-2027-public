@@ -108,3 +108,13 @@
  window.addEventListener("pageshow",renderSession);
  renderSession();
 })();
+
+// UI-02: these standalone trainer pages do not use the Jekyll default layout.
+(function(){
+ if(typeof document==='undefined'||!document.currentScript?.src||document.querySelector('script[src*="review-launch.js"]'))return;
+ const src=document.currentScript.src;
+ if(!document.querySelector('link[href*="/css/review.css"]')){
+  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/review.css?v=kinovar-release-20261204-1',src).href;document.head.append(css);
+ }
+ const script=document.createElement('script');script.src=new URL('./review-launch.js?v=kinovar-release-20261204-1',src).href;script.dataset.version='kinovar-release-20261204-1';document.head.append(script);
+})();
