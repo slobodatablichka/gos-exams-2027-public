@@ -7,15 +7,8 @@ const base=main.dataset.kinovarBase.replace(/\/?$/,"/");
 const art=code=>{const x=window.KinovarOrnaments.find(a=>a.code===code);if(!x)return null;const el=document.createElement("img");el.className=x.kind==="lines"?"orn-line":x.kind==="endings"?"orn-end":"hero";el.dataset.ornament=x.kind+"-"+x.code.slice(-2);el.src=base+x.path;el.alt="";el.style.setProperty("--orn-width",x.width+"px");return el;};
 const before=(el,code)=>{const a=art(code);if(a)el.before(a);};
 if(answer){
-// Do not remove any source paragraph containing substantive text.
-// Promote only known exact official-question wrappers. Preserve inline markup.
-const official=[...root.children].find(e=>e.tagName==="P"&&/^\s*Официальн(?:ая формулировка|ый вопрос)[.:]?\s*:/i.test(e.textContent));
-if(official){const lead=official.querySelector(":scope > strong");if(lead&&/^Официальн(?:ая формулировка|ый вопрос)[.:]?\s*$/i.test(lead.textContent.trim())){
-const h=document.createElement("h1");h.className="fos-title";for(const child of [...official.childNodes])if(child!==lead)h.append(child);official.replaceWith(h);
-const original=[...root.children].find(e=>e.tagName==="H1"&&e!==h);
-if(original&&/2027/.test(original.textContent)&&/Вопрос\s*№/i.test(original.textContent)){if(original.id&&!h.id)h.id=original.id;original.remove();}
-root.prepend(h);
-}}
+// Promote only recognized official-question wrappers; preserve substantive titles and inline markup.
+window.KinovarContentTools?.promoteQuestion(root);
 // Consolidate only recognized legacy navigation paragraphs, preserving every distinct destination.
 const known=new Set([...main.querySelectorAll(":scope > nav a, :scope > .actions a")].map(a=>a.href));
 const extra=document.createElement("details");extra.className="answer-links";const summary=document.createElement("summary");summary.textContent="Дополнительные переходы и PDF";extra.append(summary);const actions=document.createElement("div");actions.className="quiet-actions";extra.append(actions);
@@ -37,10 +30,7 @@ if(el.tagName==="H2"){if(!el.id){let i=outline.length+1;while(document.getElemen
 }
 if(answer&&narrative&&!drop&&!finished&&el.tagName==="P"&&el.textContent.trim().length>100&&!/^(Уровень|L[123]|Устный ответ|Основа|Источниковое замечание|Билет|Официальн)/i.test(el.textContent.trim())&&!el.querySelector("a")){el.classList.add("drop-start");if(/^[ЭЯ]/i.test(el.textContent.trim()))el.classList.add("reserve");drop=true;}
 }
-for(const table of root.querySelectorAll("table")){
-if(table.closest(".content-scroll,.table-scroll"))continue;
-const wrap=document.createElement("div");wrap.className="content-scroll";wrap.tabIndex=0;wrap.setAttribute("aria-label","Таблица");table.before(wrap);wrap.append(table);
-}
+window.KinovarContentTools?.wrapTables(root);
 if(answer&&outline.length>1){const d=document.createElement("details");d.className="answer-index";const s=document.createElement("summary");s.textContent="Оглавление";d.append(s);const ul=document.createElement("ul");for(const e of outline){const li=document.createElement("li"),a=document.createElement("a");a.href="#"+encodeURIComponent(e.id);a.textContent=e.textContent;li.append(a);ul.append(li);}d.append(ul);root.prepend(d);}
 window.KinovarTypography?.apply(root);
 })();

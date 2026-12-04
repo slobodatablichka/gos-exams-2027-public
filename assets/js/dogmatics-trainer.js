@@ -327,7 +327,7 @@ return {createSession};
   let transitionBusy = false;
   let transitionWasAnimated = false;
   doc.title = "Скриптура → Ересь — " + caseName;
-  $("source-label").textContent = (caseData.kind==="official"?"Официальное практическое №":"Учебный вариант "+caseData.variant+" · практическое №")+caseData.practical_no+" · ФОС №"+caseData.fos_no;
+  $("source-label").textContent = (caseData.kind==="official"?"Официальное практическое №":"Учебный вариант "+caseData.variant+" · практическое №")+caseData.practical_no+" · вопрос №"+caseData.fos_no;
   function element(tag, attributes, content) {
     const node = doc.createElement(tag);
     for (const [key,value] of Object.entries(attributes || {})) {

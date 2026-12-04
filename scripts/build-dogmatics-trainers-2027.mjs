@@ -52,7 +52,7 @@ async function generate(){
  ui=ui.replaceAll("— П3 / №18", '— " + caseName').replaceAll('caseName";','caseName;');
  const labelOld='$("source-label").textContent = "Официальное практическое №" + caseData.practical_no + " · ФОС №" + caseData.fos_no;';
  assert.ok(ui.includes(labelOld));
- ui=ui.replace(labelOld,'$("source-label").textContent = (caseData.kind==="official"?"Официальное практическое №":"Учебный вариант "+caseData.variant+" · практическое №")+caseData.practical_no+" · ФОС №"+caseData.fos_no;');
+ ui=ui.replace(labelOld,'$("source-label").textContent = (caseData.kind==="official"?"Официальное практическое №":"Учебный вариант "+caseData.variant+" · практическое №")+caseData.practical_no+" · вопрос №"+caseData.fos_no;');
  emit("assets/js/dogmatics-trainer.js",[
  "prototypes/dogmatics/stage-04/stage1-core.js","prototypes/dogmatics/stage-05/stage2-core.js","prototypes/dogmatics/stage-06/stage3-core.js"
  ].map(p=>read(PRIVATE,p)).concat(ui).join("\n;\n")+"\n// UI-02: these standalone trainer pages do not use the Jekyll default layout.\n(function(){\n if(typeof document==='undefined'||!document.currentScript?.src||document.querySelector('script[src*=\"review-launch.js\"]'))return;\n const src=document.currentScript.src;\n if(!document.querySelector('link[href*=\"/css/review.css\"]')){\n  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/review.css?v=kinovar-release-20261204-1',src).href;document.head.append(css);\n }\n const script=document.createElement('script');script.src=new URL('./review-launch.js?v=kinovar-release-20261204-1',src).href;script.dataset.version='kinovar-release-20261204-1';document.head.append(script);\n})();\n");
@@ -63,7 +63,7 @@ async function generate(){
   assert.equal(group.length,4);
   const cases=[group.find(x=>x.kind==="official"),...group.filter(x=>x.kind==="training").sort((a,b)=>a.variant-b.variant)];
   assert.ok(cases.every(Boolean));
-  const links=cases.map(c=>({id:c.case_id,label:c.kind==="official"?"Официальный ФОС":"Учебный "+c.variant}));
+  const links=cases.map(c=>({id:c.case_id,label:c.kind==="official"?"Официальный текст":"Учебный "+c.variant}));
   rows.push({practical,fos,links});
   const nav=`<nav class="exam-global-nav trainer-nav" aria-label="Навигация по учебному сайту">
    <a href="../../../../index.html">Главная</a>
@@ -83,7 +83,7 @@ async function generate(){
    assert.equal(data.fos_no,fos);
    const label=c.kind==="official"?`П${practical} / №${fos}`:`Учебное П${practical}-${c.variant} / №${fos}`;
    const panel=`<section class="trainer-links" aria-label="Соседние учебные варианты">
-    <h2>Практическое №${practical} · ФОС №${fos}</h2>
+    <h2>Практическое №${practical} · вопрос №${fos}</h2>
     <div class="variant-links">${links.map(v=>`<a href="${v.id}.html"${v.id===c.case_id?' aria-current="page"':''}>${v.label}</a>`).join(" ")}</div>
     <p>Материал: <a href="../q${fmt(fos)}-l3.html">L3</a> · <a href="../q${fmt(fos)}-l2.html">L2</a> · <a href="../q${fmt(fos)}-l1.html">L1</a> · <a href="../practice/practicum-${n}.html">Практикум</a> · <a href="../practice/heresy-comparison.html">Таблица ересей</a></p>
     </section>`;
@@ -95,7 +95,7 @@ async function generate(){
      .replace("Опытный тренажёр · Этап I","Электронный тренажёр · Этап I")
      .replace("Исходная формулировка ФОС сохраняется неизменной. Это учебный прототип, а не официальный экзамен; все три этапа работают в опытном режиме; результаты не являются официальной экзаменационной оценкой.",
        "Исходная формулировка задания сохраняется неизменной. Это учебный тренажёр, а не официальный экзамен; результат самопроверки не является оценкой комиссии.");
-   if(c.kind==="training")html=html.replace("Официальный текст ФОС. Нажмите на фрагмент и перетащите целиком.","Учебный тренировочный текст. Нажмите на фрагмент и перетащите целиком.");
+   html=html.replace("Официальный текст ФОС. Нажмите на фрагмент и перетащите целиком.",c.kind==="training"?"Учебный тренировочный текст. Нажмите на фрагмент и перетащите целиком.":"Официальный экзаменационный текст. Нажмите на фрагмент и перетащите целиком.");
    html=html.replace("<!-- DATA_GOES_HERE -->",JSON.stringify(data).replace(/</g,"\\u003c").replace(/&/g,"\\u0026"));
    const scripts=/<script><!-- CORE_GOES_HERE --><\/script>\s*<script><!-- STAGE2_GOES_HERE --><\/script>\s*<script><!-- STAGE3_GOES_HERE --><\/script>\s*<script><!-- UI_GOES_HERE --><\/script>/;
    assert.ok(scripts.test(html),"Stage6 template script slots missing");
@@ -112,16 +112,16 @@ title: "Догматика — 40 электронных тренажёров"
 
 # Догматическое различение — 40 тренажёров
 
-**10 официальных текстов ФОС и 30 учебных вариантов.** Одна программная система: «Скриптура → Ересь → Таксономия → Апология». Три последовательных этапа: обнаружение, распределение по учениям и православное опровержение.
+**10 официальных экзаменационных текстов и 30 учебных вариантов.** Одна программная система: «Скриптура → Ересь → Таксономия → Апология». Три последовательных этапа: обнаружение, распределение по учениям и православное опровержение.
 
 [Все вопросы Догматики](../index.html) · [Практика](../../../../practice/index.html) · [Методика](../practice/methodology.html) · [Таблица ересей](../practice/heresy-comparison.html)
 
-| Практическое | Основной ФОС | Учебные варианты | Материалы |
+| Практическое | Официальный текст | Учебные варианты | Материалы |
 |---|---|---|---|
 `;
  for(const r of rows){
    const [main,...training]=r.links;
-   listing+=`| №${r.practical} / ФОС №${r.fos} | [Официальный](${main.id}.html) | ${training.map((v,i)=>`[${i+1}](${v.id}.html)`).join(" · ")} | [L3](../q${fmt(r.fos)}-l3.html) · [L2](../q${fmt(r.fos)}-l2.html) · [L1](../q${fmt(r.fos)}-l1.html) · [Практикум](../practice/practicum-${fmt(r.practical)}.html) |\n`;
+   listing+=`| №${r.practical} / вопрос №${r.fos} | [Официальный](${main.id}.html) | ${training.map((v,i)=>`[${i+1}](${v.id}.html)`).join(" · ")} | [L3](../q${fmt(r.fos)}-l3.html) · [L2](../q${fmt(r.fos)}-l2.html) · [L1](../q${fmt(r.fos)}-l1.html) · [Практикум](../practice/practicum-${fmt(r.practical)}.html) |\n`;
  }
  listing+=`
 ## Как работать
