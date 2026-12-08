@@ -55,7 +55,7 @@ def ready():
         try:
             with urlopen(Request(LIVE,headers={"User-Agent":"BPDS-reader-acceptance","Cache-Control":"no-cache"}),timeout=20) as r:
                 body=r.read().decode("utf-8")
-                if "data-bpds-library" in body:return
+                if 'data-reader-version="zrp03-v3"' in body:return
         except Exception as e: print("Awaiting deployment:",type(e).__name__,flush=True)
         time.sleep(8)
     raise RuntimeError("Reader page not deployed")
@@ -82,7 +82,8 @@ def browser_test():
         page.get_by_role("link",name="Типикон",exact=True).click()
         expect(page.locator(".library-book-title")).to_have_text("Типикон")
         expect(page.locator(".library-book-toc")).to_have_attribute("open","")
-        assert page.locator(".library-book-frame").bounding_box()["width"]>=550,"desktop reading pane too narrow"
+        box=page.locator(".library-book-frame").bounding_box()
+        assert box["width"]>=550,("desktop reading pane too narrow",box,page.locator("main").bounding_box())
         page.get_by_role("searchbox").fill("Глава 11.")
         matches=page.locator(".library-book-section:visible")
         assert matches.count()>=1

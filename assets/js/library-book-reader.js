@@ -69,7 +69,7 @@ async function boot(){
   status.hidden=true;
   const chosen=books.find(b=>b.id===params.get("book"));
   if(chosen){
-    shelf.hidden=true;returnLink.hidden=false;
+    shelf.hidden=true;returnLink.hidden=false;host.closest('main')?.classList.add('wide');
     const reader=create(view,{book:chosen,section:params.get("section"),onNavigate:(id,section)=>history.replaceState(null,"",makeAddress(id,section))});
     const selected=reader.getSelection();history.replaceState(null,"",makeAddress(selected.book,selected.section));
   }else if(params.has("book")){status.hidden=false;status.textContent="Выберите книгу из каталога.";}
