@@ -13,5 +13,5 @@
 {% assign qid = qstem | remove_first: 'q' %}{% include liturgics-game-links.html id=qid %}
 </section>
 {% endif %}
-<section id="books"><h2>Книги</h2><p><a href="https://library.logoscosmos.org/bpds/gos-exams-2027/">Библиотека БПДС</a></p></section>
+<section id="books"><h2>Книги</h2><p><a href="library/index.html">Богослужебные книги</a> · <a href="https://library.logoscosmos.org/bpds/gos-exams-2027/">Вся библиотека БПДС</a></p></section>
 <nav class="nav" aria-label="Соседние вопросы">{% if qnum > 1 %}{% assign qp = qnum | minus: 1 %}{% if qp < 10 %}{% assign qp = qp | prepend: '0' %}{% endif %}<a href="q{{ qp }}.html">← Предыдущий вопрос</a>{% endif %}<a href="index.html#liturgics-fos">Все вопросы</a>{% if qnum < 25 %}{% assign qn = qnum | plus: 1 %}{% if qn < 10 %}{% assign qn = qn | prepend: '0' %}{% endif %}<a href="q{{ qn }}.html">Следующий вопрос →</a>{% endif %}</nav>
