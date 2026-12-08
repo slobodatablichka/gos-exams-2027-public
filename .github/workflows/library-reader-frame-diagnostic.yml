@@ -1,0 +1,21 @@
+name: Library book reader — live frame diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/diagnose-library-frame.py'
+      - '.github/workflows/library-reader-frame-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install --quiet 'playwright>=1.55,<2'
+      - run: |
+          if ! command -v google-chrome && ! command -v chromium; then
+            python -m playwright install --with-deps chromium
+          fi
+      - run: python tests/diagnose-library-frame.py
