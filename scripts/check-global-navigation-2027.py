@@ -54,6 +54,39 @@ def check_navigation(html,path,slug=None):
                 raise ValueError(f"{path}: missing current-subject return")
     return parser
 
+
+def check_liturgics_question_hubs(root):
+    import json,re
+    from html import unescape
+    base = "subjects/liturgics/2027/"
+    catalog = (root/(base+"index.html")).read_text(encoding="utf-8")
+    registry = json.loads((Path(__file__).resolve().parents[1]/"_data/liturgics_trainers_2027.json").read_text(encoding="utf-8"))
+    case_map = {q["number"]:q["cases"] for q in registry["questions"]}
+    for n in range(1,26):
+        stem=f"q{n:02}"
+        path=base+stem+".html"
+        body=(root/path).read_text(encoding="utf-8")
+        links={route(x,path) for x in check_navigation(body,path,"liturgics").links}
+        for level in (1,3):
+            assert base+f"{stem}-l{level}.html" in links, (stem,level,"answer")
+            assert base+f"pdf/{stem}-l{level}.pdf" in links, (stem,level,"PDF")
+        for level in (1,2,3):
+            old=(root/(base+f"{stem}-l{level}.html")).read_text(encoding="utf-8")
+            assert f'href="{stem}.html"' in old, (stem,level,"return")
+        if not (root/(base+stem+"-l4.html")).is_file():
+            assert base+stem+"-l4.html" not in links
+            assert base+stem+"-l2.html" in links
+            assert base+f"pdf/{stem}-l2.pdf" in links
+        official=re.search(r'<h2[^>]*id="question-text"[^>]*>(.*?)</h2>',body,re.S)
+        original=re.search(r'<a href="'+stem+r'\.html">(.*?)</a>',catalog,re.S)
+        assert official and original and unescape(official.group(1)).strip()==unescape(original.group(1)).strip(), (stem,"official question")
+        for c in case_map.get(n,[]):
+            assert base+c["path"] in links,(stem,c["case_id"])
+        for link in links:
+            if link is not None and link.startswith(base):
+                assert (root/link).is_file(), (stem,link)
+    print("PASS: 25 question hubs, existing levels/PDF, 61 registered cases, exact wording and local targets")
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--built-site",required=True,type=Path);args=p.parse_args();root=args.built_site
     paths=[("index.html",None),("subjects/index.html",None),("materials/index.html",None),("practice/index.html",None)]
@@ -63,5 +96,6 @@ def main():
         assert len(files)>=77,slug
         paths.extend((x.relative_to(root).as_posix(),slug) for x in files)
     for path,slug in paths:check_navigation((root/path).read_text(encoding="utf-8"),path,slug)
+    check_liturgics_question_hubs(root)
     print(f"PASS: two global navigation bars on {len(paths)} rendered pages; exact answer/trainer returns")
 if __name__=="__main__":main()

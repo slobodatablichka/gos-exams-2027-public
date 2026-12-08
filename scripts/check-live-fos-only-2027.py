@@ -68,6 +68,9 @@ def main():
             trainer_probe = request("subjects/liturgics/2027/sandbox-pyramid/index.html").decode("utf-8")
             if "Занятие №03" not in trainer_probe or "Все задания по вопросу №11" not in trainer_probe:
                 raise ValueError("New contextual practice navigation has not yet been deployed")
+            hub_probe = request("subjects/liturgics/2027/q01.html").decode("utf-8")
+            if 'id="question-text"' not in hub_probe or 'href="q01-l3.html"' not in hub_probe:
+                raise ValueError("Universal question page has not yet been deployed")
             break
         except (ValueError, HTTPError, URLError, TimeoutError, OSError) as exc:
             print(f"Pages deployment attempt {attempt}/{args.attempts}: {exc}", flush=True)
@@ -119,6 +122,18 @@ def main():
             raise ValueError("Invalid or incomplete question-ordered L3+L2+L1 PDF: " + full)
         print("LIVE COMPLETE PDF PASS", full, len(full_bytes), flush=True)
         pdf_count += 1
+
+    for n in range(1, 26):
+        stem = f"q{n:02d}"
+        path = "subjects/liturgics/2027/"+stem+".html"
+        body = request(path).decode("utf-8")
+        check_navigation(body,path,"liturgics")
+        for level in ("l3","l1"):
+            if f'href="{stem}-{level}.html"' not in body or f'href="pdf/{stem}-{level}.pdf"' not in body:
+                raise ValueError("Missing answer or PDF on "+path)
+        if 'id="question-text"' not in body:
+            raise ValueError("Missing official wording on "+path)
+    print("LIVE PASS: 25 question hubs",flush=True)
 
     # Exercise pages are generated separately from L1/L2/L3 answers.
     for slug, route in (("liturgics", "practice/q01.html"),

@@ -1,0 +1,17 @@
+{% assign qstem = page.question_id %}
+{% assign qnum = qstem | remove_first: 'q' | plus: 0 %}
+<p><a href="index.html#liturgics-fos">Все экзаменационные вопросы</a> · <a href="practicum/index.html">Программа курса</a></p>
+<h2 class="fos-title" id="question-text">{{ page.official_question | escape }}</h2>
+<section id="materials" aria-label="Учебные материалы">
+<h2>Учебные материалы</h2>
+{% include liturgics-materials.html stem=qstem mode="hub" %}
+</section>
+{% if qnum <= 15 %}
+<section id="practice" aria-label="Практическая подготовка">
+<h2>Практика</h2>
+<div class="quiet-actions"><a class="quiet-button quiet-material" href="practice/{{ qstem }}.html">Практикум</a><a class="quiet-button quiet-material" href="examples/{{ qstem }}.html">Упражнения и разбор</a>{% if qnum <= 10 %}<a class="quiet-button quiet-material" href="examples/full/{{ qstem }}.html">Подробный образец</a>{% endif %}</div>
+{% assign qid = qstem | remove_first: 'q' %}{% include liturgics-game-links.html id=qid %}
+</section>
+{% endif %}
+<section id="books"><h2>Книги</h2><p><a href="https://library.logoscosmos.org/bpds/gos-exams-2027/">Библиотека БПДС</a></p></section>
+<nav class="nav" aria-label="Соседние вопросы">{% if qnum > 1 %}{% assign qp = qnum | minus: 1 %}{% if qp < 10 %}{% assign qp = qp | prepend: '0' %}{% endif %}<a href="q{{ qp }}.html">← Предыдущий вопрос</a>{% endif %}<a href="index.html#liturgics-fos">Все вопросы</a>{% if qnum < 25 %}{% assign qn = qnum | plus: 1 %}{% if qn < 10 %}{% assign qn = qn | prepend: '0' %}{% endif %}<a href="q{{ qn }}.html">Следующий вопрос →</a>{% endif %}</nav>

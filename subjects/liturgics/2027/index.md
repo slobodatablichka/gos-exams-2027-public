@@ -33,152 +33,152 @@ kinovar_hero: "БЗ-06"
 
 <div class="quiet-questions" id="liturgics-fos" markdown="1">
 
-<section markdown="1" class="quiet-question" id="q01"><p class="fos-number">Вопрос 1</p><p class="quiet-question-text"><a href="q01-l3.html">Богослужения седмичные и субботние периода пения Октоиха (условия совершения богослужения на выбор комиссии: день недели, глас, празднуемый святой, святой храма).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q01-l3.html">L3</a><a class="quiet-button quiet-material" href="q01-l2.html">L2</a><a class="quiet-button quiet-material" href="q01-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q01.html">Практика</a><a class="quiet-button quiet-material" href="examples/q01.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q01"><p class="fos-number">Вопрос 1</p><p class="quiet-question-text"><a href="q01.html">Богослужения седмичные и субботние периода пения Октоиха (условия совершения богослужения на выбор комиссии: день недели, глас, празднуемый святой, святой храма).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q01-l3.html">L3</a><a class="quiet-button quiet-material" href="q01-l2.html">L2</a><a class="quiet-button quiet-material" href="q01-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q01.html">Практика</a><a class="quiet-button quiet-material" href="examples/q01.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="01" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q02"><p class="fos-number">Вопрос 2</p><p class="quiet-question-text"><a href="q02-l3.html">Воскресное богослужение: порядок всенощного бдения (условия совершения богослужения на выбор комиссии: период (Октоих/Постная Триодь/Цветная Триодь), глас, празднуемый святой, святой храма).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q02-l3.html">L3</a><a class="quiet-button quiet-material" href="q02-l2.html">L2</a><a class="quiet-button quiet-material" href="q02-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q02.html">Практика</a><a class="quiet-button quiet-material" href="examples/q02.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q02"><p class="fos-number">Вопрос 2</p><p class="quiet-question-text"><a href="q02.html">Воскресное богослужение: порядок всенощного бдения (условия совершения богослужения на выбор комиссии: период (Октоих/Постная Триодь/Цветная Триодь), глас, празднуемый святой, святой храма).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q02-l3.html">L3</a><a class="quiet-button quiet-material" href="q02-l2.html">L2</a><a class="quiet-button quiet-material" href="q02-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q02.html">Практика</a><a class="quiet-button quiet-material" href="examples/q02.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="02" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q03"><p class="fos-number">Вопрос 3</p><p class="quiet-question-text"><a href="q03-l3.html">Богослужение двунадесятых / великих праздников: всенощное бдение и особенности Литургии (один из праздников кроме Рождества Христова, Богоявления и Благовещения, условия совершения богослужения на выбор комиссии: день недели, глас).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q03-l3.html">L3</a><a class="quiet-button quiet-material" href="q03-l2.html">L2</a><a class="quiet-button quiet-material" href="q03-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q03.html">Практика</a><a class="quiet-button quiet-material" href="examples/q03.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q03"><p class="fos-number">Вопрос 3</p><p class="quiet-question-text"><a href="q03.html">Богослужение двунадесятых / великих праздников: всенощное бдение и особенности Литургии (один из праздников кроме Рождества Христова, Богоявления и Благовещения, условия совершения богослужения на выбор комиссии: день недели, глас).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q03-l3.html">L3</a><a class="quiet-button quiet-material" href="q03-l2.html">L2</a><a class="quiet-button quiet-material" href="q03-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q03.html">Практика</a><a class="quiet-button quiet-material" href="examples/q03.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="03" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q04"><p class="fos-number">Вопрос 4</p><p class="quiet-question-text"><a href="q04-l3.html">Богослужение дней предпразднств и попразднств великих двунадесятых праздников («на 6», «с великим славословием», «с полиелеем») (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q04-l3.html">L3</a><a class="quiet-button quiet-material" href="q04-l2.html">L2</a><a class="quiet-button quiet-material" href="q04-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q04.html">Практика</a><a class="quiet-button quiet-material" href="examples/q04.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q04"><p class="fos-number">Вопрос 4</p><p class="quiet-question-text"><a href="q04.html">Богослужение дней предпразднств и попразднств великих двунадесятых праздников («на 6», «с великим славословием», «с полиелеем») (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q04-l3.html">L3</a><a class="quiet-button quiet-material" href="q04-l2.html">L2</a><a class="quiet-button quiet-material" href="q04-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q04.html">Практика</a><a class="quiet-button quiet-material" href="examples/q04.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="04" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q05"><p class="fos-number">Вопрос 5</p><p class="quiet-question-text"><a href="q05-l3.html">Богослужение седмичных и субботних дней Великого поста (вседневное, «с полиелеем») (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q05-l3.html">L3</a><a class="quiet-button quiet-material" href="q05-l2.html">L2</a><a class="quiet-button quiet-material" href="q05-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q05.html">Практика</a><a class="quiet-button quiet-material" href="examples/q05.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q05"><p class="fos-number">Вопрос 5</p><p class="quiet-question-text"><a href="q05.html">Богослужение седмичных и субботних дней Великого поста (вседневное, «с полиелеем») (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q05-l3.html">L3</a><a class="quiet-button quiet-material" href="q05-l2.html">L2</a><a class="quiet-button quiet-material" href="q05-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q05.html">Практика</a><a class="quiet-button quiet-material" href="examples/q05.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="05" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q06"><p class="fos-number">Вопрос 6</p><p class="quiet-question-text"><a href="q06-l3.html">Богослужение Страстной/Светлой седмицы (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q06-l3.html">L3</a><a class="quiet-button quiet-material" href="q06-l2.html">L2</a><a class="quiet-button quiet-material" href="q06-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q06.html">Практика</a><a class="quiet-button quiet-material" href="examples/q06.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q06"><p class="fos-number">Вопрос 6</p><p class="quiet-question-text"><a href="q06.html">Богослужение Страстной/Светлой седмицы (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q06-l3.html">L3</a><a class="quiet-button quiet-material" href="q06-l2.html">L2</a><a class="quiet-button quiet-material" href="q06-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q06.html">Практика</a><a class="quiet-button quiet-material" href="examples/q06.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="06" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q07"><p class="fos-number">Вопрос 7</p><p class="quiet-question-text"><a href="q07-l3.html">Богослужение храмового праздника (святой и день недели на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q07-l3.html">L3</a><a class="quiet-button quiet-material" href="q07-l2.html">L2</a><a class="quiet-button quiet-material" href="q07-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q07.html">Практика</a><a class="quiet-button quiet-material" href="examples/q07.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q07"><p class="fos-number">Вопрос 7</p><p class="quiet-question-text"><a href="q07.html">Богослужение храмового праздника (святой и день недели на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q07-l3.html">L3</a><a class="quiet-button quiet-material" href="q07-l2.html">L2</a><a class="quiet-button quiet-material" href="q07-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q07.html">Практика</a><a class="quiet-button quiet-material" href="examples/q07.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="07" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q08"><p class="fos-number">Вопрос 8</p><p class="quiet-question-text"><a href="q08-l3.html">Богослужение Рождества Христова, Богоявления, Благовещения Пресвятой Богородицы (один из праздников на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q08-l3.html">L3</a><a class="quiet-button quiet-material" href="q08-l2.html">L2</a><a class="quiet-button quiet-material" href="q08-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q08.html">Практика</a><a class="quiet-button quiet-material" href="examples/q08.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q08"><p class="fos-number">Вопрос 8</p><p class="quiet-question-text"><a href="q08.html">Богослужение Рождества Христова, Богоявления, Благовещения Пресвятой Богородицы (один из праздников на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q08-l3.html">L3</a><a class="quiet-button quiet-material" href="q08-l2.html">L2</a><a class="quiet-button quiet-material" href="q08-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q08.html">Практика</a><a class="quiet-button quiet-material" href="examples/q08.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="08" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q09"><p class="fos-number">Вопрос 9</p><p class="quiet-question-text"><a href="q09-l3.html">Богослужение седмичных и субботних дней в период пения Триоди цветной (один из дней периода и память святого на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q09-l3.html">L3</a><a class="quiet-button quiet-material" href="q09-l2.html">L2</a><a class="quiet-button quiet-material" href="q09-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q09.html">Практика</a><a class="quiet-button quiet-material" href="examples/q09.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q09"><p class="fos-number">Вопрос 9</p><p class="quiet-question-text"><a href="q09.html">Богослужение седмичных и субботних дней в период пения Триоди цветной (один из дней периода и память святого на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q09-l3.html">L3</a><a class="quiet-button quiet-material" href="q09-l2.html">L2</a><a class="quiet-button quiet-material" href="q09-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q09.html">Практика</a><a class="quiet-button quiet-material" href="examples/q09.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="09" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q10"><p class="fos-number">Вопрос 10</p><p class="quiet-question-text"><a href="q10-l3.html">Субботнее заупокойное богослужение литургического года (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q10-l3.html">L3</a><a class="quiet-button quiet-material" href="q10-l2.html">L2</a><a class="quiet-button quiet-material" href="q10-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q10.html">Практика</a><a class="quiet-button quiet-material" href="examples/q10.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q10"><p class="fos-number">Вопрос 10</p><p class="quiet-question-text"><a href="q10.html">Субботнее заупокойное богослужение литургического года (один из дней на выбор комиссии).</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q10-l3.html">L3</a><a class="quiet-button quiet-material" href="q10-l2.html">L2</a><a class="quiet-button quiet-material" href="q10-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q10.html">Практика</a><a class="quiet-button quiet-material" href="examples/q10.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="10" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q11"><p class="fos-number">Вопрос 11</p><p class="quiet-question-text"><a href="q11-l3.html">Проскомидия: последование, содержание молитв, толкование чина. Условия для совершения Литургии (время, место и вещества). Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q11-l3.html">L3</a><a class="quiet-button quiet-material" href="q11-l2.html">L2</a><a class="quiet-button quiet-material" href="q11-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q11.html">Практика</a><a class="quiet-button quiet-material" href="examples/q11.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q11"><p class="fos-number">Вопрос 11</p><p class="quiet-question-text"><a href="q11.html">Проскомидия: последование, содержание молитв, толкование чина. Условия для совершения Литургии (время, место и вещества). Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q11-l3.html">L3</a><a class="quiet-button quiet-material" href="q11-l2.html">L2</a><a class="quiet-button quiet-material" href="q11-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q11.html">Практика</a><a class="quiet-button quiet-material" href="examples/q11.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="11" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q12"><p class="fos-number">Вопрос 12</p><p class="quiet-question-text"><a href="q12-l3.html">Литургии оглашенных: последование, содержание молитв, толкование чина. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q12-l3.html">L3</a><a class="quiet-button quiet-material" href="q12-l2.html">L2</a><a class="quiet-button quiet-material" href="q12-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q12.html">Практика</a><a class="quiet-button quiet-material" href="examples/q12.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q12"><p class="fos-number">Вопрос 12</p><p class="quiet-question-text"><a href="q12.html">Литургии оглашенных: последование, содержание молитв, толкование чина. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q12-l3.html">L3</a><a class="quiet-button quiet-material" href="q12-l2.html">L2</a><a class="quiet-button quiet-material" href="q12-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q12.html">Практика</a><a class="quiet-button quiet-material" href="examples/q12.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="12" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q13"><p class="fos-number">Вопрос 13</p><p class="quiet-question-text"><a href="q13-l3.html">Анафора — евхаристическая молитва: структура, содержание, толкование текста. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q13-l3.html">L3</a><a class="quiet-button quiet-material" href="q13-l2.html">L2</a><a class="quiet-button quiet-material" href="q13-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q13.html">Практика</a><a class="quiet-button quiet-material" href="examples/q13.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q13"><p class="fos-number">Вопрос 13</p><p class="quiet-question-text"><a href="q13.html">Анафора — евхаристическая молитва: структура, содержание, толкование текста. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q13-l3.html">L3</a><a class="quiet-button quiet-material" href="q13-l2.html">L2</a><a class="quiet-button quiet-material" href="q13-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q13.html">Практика</a><a class="quiet-button quiet-material" href="examples/q13.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="13" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q14"><p class="fos-number">Вопрос 14</p><p class="quiet-question-text"><a href="q14-l3.html">Литургия верных: последование, содержание молитв, толкование чина. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q14-l3.html">L3</a><a class="quiet-button quiet-material" href="q14-l2.html">L2</a><a class="quiet-button quiet-material" href="q14-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q14.html">Практика</a><a class="quiet-button quiet-material" href="examples/q14.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q14"><p class="fos-number">Вопрос 14</p><p class="quiet-question-text"><a href="q14.html">Литургия верных: последование, содержание молитв, толкование чина. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q14-l3.html">L3</a><a class="quiet-button quiet-material" href="q14-l2.html">L2</a><a class="quiet-button quiet-material" href="q14-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q14.html">Практика</a><a class="quiet-button quiet-material" href="examples/q14.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="14" %}
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q15"><p class="fos-number">Вопрос 15</p><p class="quiet-question-text"><a href="q15-l3.html">Литургия Преждеосвященных Даров: последование, содержание молитв, толкование чина. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q15-l3.html">L3</a><a class="quiet-button quiet-material" href="q15-l2.html">L2</a><a class="quiet-button quiet-material" href="q15-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q15.html">Практика</a><a class="quiet-button quiet-material" href="examples/q15.html">Упражнения</a></div>
+<section markdown="1" class="quiet-question" id="q15"><p class="fos-number">Вопрос 15</p><p class="quiet-question-text"><a href="q15.html">Литургия Преждеосвященных Даров: последование, содержание молитв, толкование чина. Расскажите порядок совершения и поясните смысл, в святоотеческом толковании и историческом контексте.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q15-l3.html">L3</a><a class="quiet-button quiet-material" href="q15-l2.html">L2</a><a class="quiet-button quiet-material" href="q15-l1.html">L1</a><a class="quiet-button quiet-material" href="practice/q15.html">Практика</a><a class="quiet-button quiet-material" href="examples/q15.html">Упражнения</a></div>
 
 {% include liturgics-game-links.html id="15" %}
 
 </section>
 <h3>Теоретические вопросы №16–25</h3>
 
-<section markdown="1" class="quiet-question" id="q16"><p class="fos-number">Вопрос 16</p><p class="quiet-question-text"><a href="q16-l3.html">Таинства Крещения и Миропомазания: последование, содержание молитв, толкование чина.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q16-l3.html">L3</a><a class="quiet-button quiet-material" href="q16-l2.html">L2</a><a class="quiet-button quiet-material" href="q16-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q16"><p class="fos-number">Вопрос 16</p><p class="quiet-question-text"><a href="q16.html">Таинства Крещения и Миропомазания: последование, содержание молитв, толкование чина.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q16-l3.html">L3</a><a class="quiet-button quiet-material" href="q16-l2.html">L2</a><a class="quiet-button quiet-material" href="q16-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q17"><p class="fos-number">Вопрос 17</p><p class="quiet-question-text"><a href="q17-l3.html">Таинство Брака: последования Обручения, Венчания, о двоебрачных, содержание молитв, толкование чинов. Канонические препятствия к Браку.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q17-l3.html">L3</a><a class="quiet-button quiet-material" href="q17-l2.html">L2</a><a class="quiet-button quiet-material" href="q17-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q17"><p class="fos-number">Вопрос 17</p><p class="quiet-question-text"><a href="q17.html">Таинство Брака: последования Обручения, Венчания, о двоебрачных, содержание молитв, толкование чинов. Канонические препятствия к Браку.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q17-l3.html">L3</a><a class="quiet-button quiet-material" href="q17-l2.html">L2</a><a class="quiet-button quiet-material" href="q17-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q18"><p class="fos-number">Вопрос 18</p><p class="quiet-question-text"><a href="q18-l3.html">Таинство Покаяния: последование, содержание молитв, толкование чина. Присоединение к Церкви: виды чинов и порядок.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q18-l3.html">L3</a><a class="quiet-button quiet-material" href="q18-l2.html">L2</a><a class="quiet-button quiet-material" href="q18-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q18"><p class="fos-number">Вопрос 18</p><p class="quiet-question-text"><a href="q18.html">Таинство Покаяния: последование, содержание молитв, толкование чина. Присоединение к Церкви: виды чинов и порядок.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q18-l3.html">L3</a><a class="quiet-button quiet-material" href="q18-l2.html">L2</a><a class="quiet-button quiet-material" href="q18-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q19"><p class="fos-number">Вопрос 19</p><p class="quiet-question-text"><a href="q19-l3.html">Таинство Елеосвящения: последование, содержание молитв, толкование чина.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q19-l3.html">L3</a><a class="quiet-button quiet-material" href="q19-l2.html">L2</a><a class="quiet-button quiet-material" href="q19-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q19"><p class="fos-number">Вопрос 19</p><p class="quiet-question-text"><a href="q19.html">Таинство Елеосвящения: последование, содержание молитв, толкование чина.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q19-l3.html">L3</a><a class="quiet-button quiet-material" href="q19-l2.html">L2</a><a class="quiet-button quiet-material" href="q19-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q20"><p class="fos-number">Вопрос 20</p><p class="quiet-question-text"><a href="q20-l3.html">Таинство Священства: последование хиротоний и хиротесий, содержание молитв, толкование чинов. Канонические препятствия к Священству.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q20-l3.html">L3</a><a class="quiet-button quiet-material" href="q20-l2.html">L2</a><a class="quiet-button quiet-material" href="q20-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q20"><p class="fos-number">Вопрос 20</p><p class="quiet-question-text"><a href="q20.html">Таинство Священства: последование хиротоний и хиротесий, содержание молитв, толкование чинов. Канонические препятствия к Священству.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q20-l3.html">L3</a><a class="quiet-button quiet-material" href="q20-l2.html">L2</a><a class="quiet-button quiet-material" href="q20-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q21"><p class="fos-number">Вопрос 21</p><p class="quiet-question-text"><a href="q21-l3.html">Чины освящения церковной утвари, прочих предметов и молебные пения: виды и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q21-l3.html">L3</a><a class="quiet-button quiet-material" href="q21-l2.html">L2</a><a class="quiet-button quiet-material" href="q21-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q21"><p class="fos-number">Вопрос 21</p><p class="quiet-question-text"><a href="q21.html">Чины освящения церковной утвари, прочих предметов и молебные пения: виды и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q21-l3.html">L3</a><a class="quiet-button quiet-material" href="q21-l2.html">L2</a><a class="quiet-button quiet-material" href="q21-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q22"><p class="fos-number">Вопрос 22</p><p class="quiet-question-text"><a href="q22-l3.html">Погребение усопших: виды и порядок последований, содержание молитв, толкование чинов.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q22-l3.html">L3</a><a class="quiet-button quiet-material" href="q22-l2.html">L2</a><a class="quiet-button quiet-material" href="q22-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q22"><p class="fos-number">Вопрос 22</p><p class="quiet-question-text"><a href="q22.html">Погребение усопших: виды и порядок последований, содержание молитв, толкование чинов.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q22-l3.html">L3</a><a class="quiet-button quiet-material" href="q22-l2.html">L2</a><a class="quiet-button quiet-material" href="q22-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q23"><p class="fos-number">Вопрос 23</p><p class="quiet-question-text"><a href="q23-l3.html">Литургическая традиция Иерусалима: этапы развития и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q23-l3.html">L3</a><a class="quiet-button quiet-material" href="q23-l2.html">L2</a><a class="quiet-button quiet-material" href="q23-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q23"><p class="fos-number">Вопрос 23</p><p class="quiet-question-text"><a href="q23.html">Литургическая традиция Иерусалима: этапы развития и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q23-l3.html">L3</a><a class="quiet-button quiet-material" href="q23-l2.html">L2</a><a class="quiet-button quiet-material" href="q23-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q24"><p class="fos-number">Вопрос 24</p><p class="quiet-question-text"><a href="q24-l3.html">Литургическая традиция Константинополя: этапы развития и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q24-l3.html">L3</a><a class="quiet-button quiet-material" href="q24-l2.html">L2</a><a class="quiet-button quiet-material" href="q24-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q24"><p class="fos-number">Вопрос 24</p><p class="quiet-question-text"><a href="q24.html">Литургическая традиция Константинополя: этапы развития и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q24-l3.html">L3</a><a class="quiet-button quiet-material" href="q24-l2.html">L2</a><a class="quiet-button quiet-material" href="q24-l1.html">L1</a></div>
 
 
 
 </section>
 
-<section markdown="1" class="quiet-question" id="q25"><p class="fos-number">Вопрос 25</p><p class="quiet-question-text"><a href="q25-l3.html">Богослужение Русской Церкви: этапы развития и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q25-l3.html">L3</a><a class="quiet-button quiet-material" href="q25-l2.html">L2</a><a class="quiet-button quiet-material" href="q25-l1.html">L1</a></div>
+<section markdown="1" class="quiet-question" id="q25"><p class="fos-number">Вопрос 25</p><p class="quiet-question-text"><a href="q25.html">Богослужение Русской Церкви: этапы развития и их особенности.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q25-l3.html">L3</a><a class="quiet-button quiet-material" href="q25-l2.html">L2</a><a class="quiet-button quiet-material" href="q25-l1.html">L1</a></div>
 
 
 

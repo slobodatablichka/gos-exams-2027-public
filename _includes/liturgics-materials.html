@@ -1,0 +1,31 @@
+{% assign ls = include.stem %}
+{% assign ln = ls | remove_first: 'q' | plus: 0 %}
+{% assign lb = 'subjects/liturgics/2027/' | append: ls %}
+{% assign l3path = lb | append: '-l3.md' %}
+{% assign l3page = site.pages | where: 'path', l3path | first %}
+{% assign l4path = lb | append: '-l4.md' %}
+{% assign l4page = site.pages | where: 'path', l4path | first %}
+{% assign l4ready = false %}
+{% if l4page and l4page.published != false %}{% assign l4text = l4page.content | strip %}{% if l4text != '' %}{% assign l4ready = true %}{% endif %}{% endif %}
+{% assign l2show = true %}
+{% if ln <= 15 and l4ready and l3page.liturgics_reconstructed == true %}{% assign l2show = false %}{% endif %}
+{% assign ll = '4,3,2,1' | split: ',' %}
+{% if include.mode == 'answer' %}<nav class="levels exam-subject-nav" aria-label="Уровни ответа">{% endif %}
+{% for lev in ll %}
+  {% if lev == '4' and l4ready == false %}{% continue %}{% endif %}
+  {% if lev == '2' and l2show == false %}{% continue %}{% endif %}
+  {% assign lp = lb | append: '-l' | append: lev | append: '.md' %}
+  {% assign lvpage = site.pages | where: 'path', lp | first %}
+  {% if lvpage and lvpage.published != false %}
+    {% if include.mode == 'answer' %}<a class="control" href="{{ ls }}-l{{ lev }}.html"{% if include.current == lev %} aria-current="page"{% endif %}>L{{ lev }}</a>
+    {% else %}
+    {% case lev %}{% when '4' %}{% assign lbl = 'Смысловое изложение' %}{% when '3' %}{% assign lbl = 'Полное изложение' %}{% when '2' %}{% assign lbl = 'Устный ответ' %}{% when '1' %}{% assign lbl = 'Опорный план' %}{% endcase %}
+    {% assign pdf = 'pdf/' | append: ls | append: '-l' | append: lev | append: '.pdf' %}
+    {% assign pdfpath = '/subjects/liturgics/2027/' | append: pdf %}
+    {% assign pdfobj = site.static_files | where: 'path', pdfpath | first %}
+    {% if pdfobj == nil %}{% assign pdfrel = pdfpath | remove_first: '/' %}{% assign pdfobj = site.static_files | where: 'path', pdfrel | first %}{% endif %}
+    <div class="quiet-actions"><a class="quiet-button quiet-material" href="{{ ls }}-l{{ lev }}.html">L{{ lev }} — {{ lbl }}</a>{% if pdfobj %}<a class="quiet-button quiet-download" href="{{ pdf }}" aria-label="Скачать L{{ lev }} в PDF">PDF</a>{% endif %}</div>
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% if include.mode == 'answer' %}</nav>{% endif %}
