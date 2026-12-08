@@ -1,0 +1,25 @@
+name: Introduction original illustrations — live acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_includes/liturgics-introduction.html'
+      - 'assets/images/liturgics/introduction/**'
+      - 'assets/css/liturgics-introduction.css'
+      - 'subjects/liturgics/2027/introduction.md'
+      - 'subjects/liturgics/2027/practicum/lessons/01.md'
+      - 'tests/test-liturgics-intro-browser.py'
+      - '.github/workflows/liturgics-introduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install --quiet 'playwright>=1.55,<2'
+          if ! command -v google-chrome && ! command -v chromium; then python -m playwright install --with-deps chromium; fi
+      - run: python tests/test-liturgics-intro-browser.py

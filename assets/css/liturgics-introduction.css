@@ -1,0 +1,8 @@
+/* ZRP-06: original diagrams; independent of all other pages. */
+.kinovar-type main:has([data-introduction-version]){width:100%;max-width:1160px;box-sizing:border-box}
+.kinovar-type .liturgics-intro{min-width:0;max-width:100%}
+.kinovar-type .liturgics-intro>p,.kinovar-type .liturgics-intro>h2{max-width:78ch;margin-inline:auto}
+.kinovar-type .liturgics-intro .intro-figure{display:block;width:100%;max-width:min(100%,var(--original-width));margin:1.3rem auto 1.5rem;padding:0;box-sizing:border-box}
+.kinovar-type .liturgics-intro .intro-figure>a{display:block;width:100%;text-decoration:none}
+.kinovar-type .liturgics-intro .intro-figure img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;box-sizing:border-box;margin:0 auto}
+.kinovar-type .liturgics-intro .intro-figure figcaption{font:400 .9rem/1.45 "PT Sans",sans-serif;text-align:center;margin:.55rem auto 0;max-width:78ch;overflow-wrap:anywhere}

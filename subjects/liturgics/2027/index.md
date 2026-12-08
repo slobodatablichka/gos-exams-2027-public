@@ -21,7 +21,7 @@ kinovar_hero: "БЗ-06"
 
 ## Самостоятельная подготовка
 
-[Все 25 экзаменационных вопросов](#liturgics-fos) · [Библиотека](library/index.html) · [Изучение богослужебных последований](quiz/index.html) · [Песочница — Пирамида](trainers/index.html)
+[Введение в Литургику](introduction.html) · [Все 25 экзаменационных вопросов](#liturgics-fos) · [Библиотека](library/index.html) · [Изучение богослужебных последований](quiz/index.html) · [Песочница — Пирамида](trainers/index.html)
 
 </section>
 
