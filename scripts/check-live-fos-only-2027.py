@@ -62,6 +62,12 @@ def main():
             sequence_probe = request("subjects/liturgics/2027/trainers/sequence.html").decode("utf-8")
             if 'id="liturgicsSequenceManifest"' not in sequence_probe:
                 raise ValueError("Sequence entry has not yet been deployed")
+            course_probe = request("subjects/liturgics/2027/practicum/index.html").decode("utf-8")
+            if 'class="liturgics-course-list"' not in course_probe or "Один последовательный курс из десяти занятий" not in course_probe:
+                raise ValueError("Approved ten-lesson course has not yet been deployed")
+            trainer_probe = request("subjects/liturgics/2027/sandbox-pyramid/index.html").decode("utf-8")
+            if "Занятие №03" not in trainer_probe or "Все задания по вопросу №11" not in trainer_probe:
+                raise ValueError("New contextual practice navigation has not yet been deployed")
             break
         except (ValueError, HTTPError, URLError, TimeoutError, OSError) as exc:
             print(f"Pages deployment attempt {attempt}/{args.attempts}: {exc}", flush=True)
@@ -205,7 +211,7 @@ def main():
         path = base_game + file_name
         body = request(path).decode("utf-8", errors="replace")
         check_navigation(body, path, "liturgics")
-        if 'class="liturgics-trainer-nav"' not in body or "Все задания ФОС №" not in body:
+        if 'class="liturgics-trainer-nav"' not in body or "Все задания по вопросу №" not in body:
             raise ValueError("Contextual learning navigation missing on rendered Liturgics trainer: " + path)
         if heading not in body or 'id="sand"' not in body or 'id="pyramid"' not in body:
             raise ValueError("Incorrect Liturgics game: " + path)
@@ -255,7 +261,7 @@ def main():
         raise ValueError("Official Liturgics catalog must link to the ten-session course")
     if "practicum/index.html" not in request("practice/index.html").decode("utf-8"):
         raise ValueError("Practice entry must link to the ten-session course")
-    first_round = ((1,2,10),(3,4,7,8),(5,6,9,15),(11,12,13,14))
+    lesson_questions = ((1,), (1,2), (11,12,13,14), (3,4,7,2), (5,15,2), (6,9,2), (8,10), (16,17,18), (19,20,21,22), (23,24,25))
     for n in range(1, 11):
         relative = f"lessons/{n:02d}.html"
         if relative not in course_index:
@@ -265,13 +271,14 @@ def main():
         check_navigation(lesson, lesson_path, "liturgics")
         if f"Занятие №{n}" not in lesson:
             raise ValueError("Incorrect or missing lesson page: " + lesson_path)
-        if n <= 8:
-            for q in first_round[(n - 1) % 4]:
-                if f"q{q:02d}-l3.html" not in lesson:
-                    raise ValueError(f"Lesson {n}: missing theoretical/practical L3 for {q}")
-        elif "trainers/sequence.html" not in lesson:
-            raise ValueError("Control lesson lacks existing practical entry")
-    print("LIVE COURSE PASS: 10 lesson pages, all first-/second-round L3 references, and course navigation", flush=True)
+        for q in lesson_questions[n - 1]:
+            if f"q{q:02d}-l3.html" not in lesson:
+                raise ValueError(f"Lesson {n}: missing theoretical/practical L3 for {q}")
+        if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",lesson):
+            raise ValueError("Obsolete course wording on " + lesson_path)
+        if n == 10 and "trainers/sequence.html" not in lesson:
+            raise ValueError("Final practical lesson lacks existing independent practice entry")
+    print("LIVE COURSE PASS: 10 lesson pages, all approved question references, and course navigation", flush=True)
 
     # Sequential practice reuses the actual game URLs and must come from the same case registry.
     seq_path = "subjects/liturgics/2027/trainers/sequence.html"
