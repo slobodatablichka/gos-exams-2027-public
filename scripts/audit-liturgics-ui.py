@@ -137,9 +137,42 @@ def main():
         fail("Missing 15-question HTML audit attribute")
     if "practicum/index.html" not in home or "trainers/index.html" not in home:
         fail("Subject landing page lacks course or trainers")
+    # Approved 08.12.2026: one ascending course of ten lessons.
+    course=(BASE/"practicum/index.md").read_text(encoding="utf-8")
+    course_list=(ROOT/"_includes/liturgics-course-list.html").read_text(encoding="utf-8")
+    expected_lessons=[f"{n:02d}" for n in range(1,11)]
+    if re.findall(r"practicum/lessons/(\d{2})\.html",course_list)!=expected_lessons:
+        fail("Ten-lesson course list is incomplete or out of order")
+    if "{% include liturgics-course-list.html %}" not in home or "{% include liturgics-course-list.html %}" not in course:
+        fail("Shared course list missing from the subject or programme")
+    expected_questions=[["01"],["01","02"],["11","12","13","14"],["03","04","07","02"],["05","15","02"],["06","09","02"],["08","10"],["16","17","18"],["19","20","21","22"],["23","24","25"]]
+    for n,ids in zip(expected_lessons,expected_questions):
+        lesson=BASE/"practicum/lessons"/f"{n}.md"
+        if not lesson.is_file():
+            fail("Missing lesson "+n)
+            continue
+        content=lesson.read_text(encoding="utf-8")
+        if re.findall(r"\.\./\.\./index\.html#q(\d{2})",content)!=ids:
+            fail("Question mapping mismatch in lesson "+n)
+        for heading in ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить"):
+            if heading not in content:
+                fail("Missing "+heading+" in lesson "+n)
+        if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",content):
+            fail("Obsolete course wording in lesson "+n)
     for n in ("01","02","03","04"):
-        if not (BASE/"practicum/materials"/f"lesson-{n}.md").exists() or "lesson-{{ lesson_code }}.html" not in catalog:
-            fail("First-round materials not in catalogue: "+n)
+        if not (BASE/"practicum/materials"/f"lesson-{n}.md").exists() or f"materials/lesson-{n}.html" not in course:
+            fail("Existing thematic material not accessible: "+n)
+    lesson_groups={"02":["01","02"],"03":["11","12","13","14"],"04":["03","04","07"],"05":["05","15"],"06":["06","09"],"07":["08","10"]}
+    actual_groups={lesson:ids.split(",") for lesson,ids in re.findall(r"when '(\d{2})' %}{% assign selected_ids = '([\d,]+)'",catalog)}
+    if actual_groups!=lesson_groups:
+        fail("Trainer catalog does not follow the approved course")
+    nav=(ROOT/"_includes/liturgics-trainer-nav.html").read_text(encoding="utf-8")
+    nav_groups=dict(re.findall(r"when '(\d{2})' %}{% assign nav_lesson = '(\d{2})'",nav))
+    if nav_groups!={q:lesson for lesson,ids in lesson_groups.items() for q in ids}:
+        fail("Trainer contextual lesson routing mismatch")
+    for content in (home,course,catalog,nav):
+        if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг",content):
+            fail("Obsolete active course wording")
     if problems:
         print(f"FAILED: {len(problems)} issues; {scanned} text pages scanned.")
         for item in problems[:150]:

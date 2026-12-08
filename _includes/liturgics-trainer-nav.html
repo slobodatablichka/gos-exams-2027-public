@@ -8,28 +8,42 @@
   {% endfor %}
 {% endfor %}
 {% if nav_question and nav_case %}
-{% assign nav_lesson = '01' %}
-{% if nav_question.id == '03' or nav_question.id == '04' or nav_question.id == '07' or nav_question.id == '08' %}{% assign nav_lesson = '02' %}{% endif %}
-{% if nav_question.id == '05' or nav_question.id == '06' or nav_question.id == '09' or nav_question.id == '15' %}{% assign nav_lesson = '03' %}{% endif %}
-{% if nav_question.id == '11' or nav_question.id == '12' or nav_question.id == '13' or nav_question.id == '14' %}{% assign nav_lesson = '04' %}{% endif %}
+{% assign nav_lesson = '' %}
+{% case nav_question.id %}
+{% when '01' %}{% assign nav_lesson = '02' %}
+{% when '02' %}{% assign nav_lesson = '02' %}
+{% when '11' %}{% assign nav_lesson = '03' %}
+{% when '12' %}{% assign nav_lesson = '03' %}
+{% when '13' %}{% assign nav_lesson = '03' %}
+{% when '14' %}{% assign nav_lesson = '03' %}
+{% when '03' %}{% assign nav_lesson = '04' %}
+{% when '04' %}{% assign nav_lesson = '04' %}
+{% when '07' %}{% assign nav_lesson = '04' %}
+{% when '05' %}{% assign nav_lesson = '05' %}
+{% when '15' %}{% assign nav_lesson = '05' %}
+{% when '06' %}{% assign nav_lesson = '06' %}
+{% when '09' %}{% assign nav_lesson = '06' %}
+{% when '08' %}{% assign nav_lesson = '07' %}
+{% when '10' %}{% assign nav_lesson = '07' %}
+{% endcase %}
 {% assign nav_prefix = '/subjects/liturgics/2027/' %}
 {% assign nav_next_id = '' %}{% assign nav_prev_id = '' %}
 {% case nav_question.id %}
 {% when '01' %}{% assign nav_next_id = '02' %}
-{% when '02' %}{% assign nav_next_id = '10' %}{% assign nav_prev_id = '01' %}
-{% when '10' %}{% assign nav_next_id = '03' %}{% assign nav_prev_id = '02' %}
-{% when '03' %}{% assign nav_next_id = '04' %}{% assign nav_prev_id = '10' %}
-{% when '04' %}{% assign nav_next_id = '07' %}{% assign nav_prev_id = '03' %}
-{% when '07' %}{% assign nav_next_id = '08' %}{% assign nav_prev_id = '04' %}
-{% when '08' %}{% assign nav_next_id = '05' %}{% assign nav_prev_id = '07' %}
-{% when '05' %}{% assign nav_next_id = '06' %}{% assign nav_prev_id = '08' %}
-{% when '06' %}{% assign nav_next_id = '09' %}{% assign nav_prev_id = '05' %}
-{% when '09' %}{% assign nav_next_id = '15' %}{% assign nav_prev_id = '06' %}
-{% when '15' %}{% assign nav_next_id = '11' %}{% assign nav_prev_id = '09' %}
-{% when '11' %}{% assign nav_next_id = '12' %}{% assign nav_prev_id = '15' %}
+{% when '02' %}{% assign nav_next_id = '11' %}{% assign nav_prev_id = '01' %}
+{% when '11' %}{% assign nav_next_id = '12' %}{% assign nav_prev_id = '02' %}
 {% when '12' %}{% assign nav_next_id = '13' %}{% assign nav_prev_id = '11' %}
 {% when '13' %}{% assign nav_next_id = '14' %}{% assign nav_prev_id = '12' %}
-{% when '14' %}{% assign nav_prev_id = '13' %}
+{% when '14' %}{% assign nav_next_id = '03' %}{% assign nav_prev_id = '13' %}
+{% when '03' %}{% assign nav_next_id = '04' %}{% assign nav_prev_id = '14' %}
+{% when '04' %}{% assign nav_next_id = '07' %}{% assign nav_prev_id = '03' %}
+{% when '07' %}{% assign nav_next_id = '05' %}{% assign nav_prev_id = '04' %}
+{% when '05' %}{% assign nav_next_id = '15' %}{% assign nav_prev_id = '07' %}
+{% when '15' %}{% assign nav_next_id = '06' %}{% assign nav_prev_id = '05' %}
+{% when '06' %}{% assign nav_next_id = '09' %}{% assign nav_prev_id = '15' %}
+{% when '09' %}{% assign nav_next_id = '08' %}{% assign nav_prev_id = '06' %}
+{% when '08' %}{% assign nav_next_id = '10' %}{% assign nav_prev_id = '09' %}
+{% when '10' %}{% assign nav_prev_id = '08' %}
 {% endcase %}
 {% assign nav_next_question = site.data.liturgics_trainers_2027.questions | where: 'id', nav_next_id | first %}
 {% assign nav_prev_question = site.data.liturgics_trainers_2027.questions | where: 'id', nav_prev_id | first %}
@@ -66,7 +80,7 @@
  {% if nav_prev_case %}{% assign nav_prev_url = nav_prefix | append: nav_prev_case.path %}<a href="{{ nav_prev_url | relative_url }}">← Предыдущее задание</a>{% endif %}
  {% if nav_next_case %}{% assign nav_next_url = nav_prefix | append: nav_next_case.path %}<a href="{{ nav_next_url | relative_url }}">Следующее задание →</a>{% endif %}
  </p>
- <p><a href="{{ nav_prefix | append: 'practicum/index.html' | relative_url }}">Все десять занятий</a> · <a href="{{ nav_prefix | append: 'trainers/index.html' | relative_url }}">Каталог 61 тренажёра</a> · <a href="{{ nav_prefix | append: 'trainers/sequence.html' | relative_url }}">Последовательная самопроверка</a></p>
- <p class="liturgics-trainer-nav__note">Первый круг: основной и вариант А. Варианты Б и В уже доступны для самостоятельной работы, но программа занятий №5–10 уточняется только после итогов первого круга.</p>
+ <p><a href="{{ nav_prefix | append: 'practicum/index.html' | relative_url }}">Все десять занятий</a> · <a href="{{ nav_prefix | append: 'trainers/index.html' | relative_url }}">Каталог 61 практикума</a> · <a href="{{ nav_prefix | append: 'trainers/sequence.html' | relative_url }}">Последовательная самопроверка</a></p>
+ <p class="liturgics-trainer-nav__note">Выбирайте основной и дополнительные варианты по изученной теме. По мере освоения материала переходите к самостоятельному составлению и проверке последований.</p>
 </nav>
 {% endif %}
