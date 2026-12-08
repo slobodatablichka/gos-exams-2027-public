@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Exercise the published reader with the real library, not copied textbook text."""
 import concurrent.futures as cf
-import json,re,shutil,time
+import argparse,json,re,shutil,time
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit,urldefrag,unquote,urlencode
 from urllib.request import urlopen,Request
+from urllib.error import URLError,HTTPError
 from html.parser import HTMLParser
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ class Inspect(HTMLParser):
         for k,v in attrs:
             if k in ("id","name") and v:self.ids.add(v)
     def handle_data(self,d):self.text.append(d)
-def check_target(item):
+def check_target_once(item):
     book,section=item
     url=urljoin(book["index"],section);path,fragment=urldefrag(url)
     assert url.startswith(book["index"].rsplit("/",1)[0]+"/"),url
@@ -29,6 +30,14 @@ def check_target(item):
         assert len(" ".join(p.text).strip())>20,path
         if fragment:assert unquote(fragment) in p.ids,(path,fragment)
     return url
+def check_target(item):
+    for attempt in range(3):
+        try:return check_target_once(item)
+        except (URLError,TimeoutError,OSError) as exc:
+            if isinstance(exc,HTTPError) and exc.code not in (429,500,502,503,504):raise
+            print("SOURCE RETRY",item[0]["id"],item[1],type(exc).__name__,attempt+1,flush=True)
+            if attempt==2:raise
+            time.sleep(3*(attempt+1))
 def source_test():
     assert len(BOOKS)==18 and len({b["id"] for b in BOOKS})==18
     assert sum(len(b["sections"]) for b in BOOKS)==3556
@@ -38,7 +47,7 @@ def source_test():
         assert len({a[0] for a in s})==len(s),b["id"]
         assert all(len(a)==2 and a[1] for a in s),b["id"]
         for href in dict.fromkeys(["index.html",s[min(2,len(s)-1)][0],s[-1][0]]):items.append((b,href))
-    with cf.ThreadPoolExecutor(max_workers=5) as pool:
+    with cf.ThreadPoolExecutor(max_workers=2) as pool:
         for u in pool.map(check_target,items):print("SOURCE PASS",u,flush=True)
     print(f"PASS: 18 published indexes; {len(items)} sampled actual source URLs/anchors and frame headers",flush=True)
 def ready():
@@ -73,6 +82,7 @@ def browser_test():
         page.get_by_role("link",name="Типикон",exact=True).click()
         expect(page.locator(".library-book-title")).to_have_text("Типикон")
         expect(page.locator(".library-book-toc")).to_have_attribute("open","")
+        assert page.locator(".library-book-frame").bounding_box()["width"]>=550,"desktop reading pane too narrow"
         page.get_by_role("searchbox").fill("Глава 11.")
         matches=page.locator(".library-book-section:visible")
         assert matches.count()>=1
@@ -125,4 +135,8 @@ def browser_test():
         browser.close()
     print("PASS: live catalog, split XHTML, flat HTML fragment, direct URL reload, two independent instances, mobile TOC and navigation",flush=True)
 if __name__=="__main__":
-    source_test();browser_test()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--mode",choices=("source","browser","both"),default="both")
+    args=parser.parse_args()
+    if args.mode in ("source","both"):source_test()
+    if args.mode in ("browser","both"):browser_test()
