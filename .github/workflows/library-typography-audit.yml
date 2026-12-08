@@ -1,0 +1,14 @@
+name: Library typography — read-only source audit
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/audit-library-typography.py','.github/workflows/library-typography-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/audit-library-typography.py
