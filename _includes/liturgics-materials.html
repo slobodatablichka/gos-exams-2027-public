@@ -18,13 +18,14 @@
   {% assign lvpage = site.pages | where: 'path', lp | first %}
   {% if lvpage and lvpage.published != false %}
     {% if include.mode == 'answer' %}<a class="control" href="{{ ls }}-l{{ lev }}.html"{% if include.current == lev %} aria-current="page"{% endif %}>L{{ lev }}</a>
+    {% elsif include.mode == 'catalog' %}<a class="quiet-button quiet-material" href="{{ ls }}-l{{ lev }}.html">L{{ lev }}</a>
     {% else %}
     {% case lev %}{% when '4' %}{% assign lbl = 'Смысловое изложение' %}{% when '3' %}{% assign lbl = 'Полное изложение' %}{% when '2' %}{% assign lbl = 'Устный ответ' %}{% when '1' %}{% assign lbl = 'Опорный план' %}{% endcase %}
     {% assign pdf = 'pdf/' | append: ls | append: '-l' | append: lev | append: '.pdf' %}
     {% assign pdfpath = '/subjects/liturgics/2027/' | append: pdf %}
     {% assign pdfobj = site.static_files | where: 'path', pdfpath | first %}
     {% if pdfobj == nil %}{% assign pdfrel = pdfpath | remove_first: '/' %}{% assign pdfobj = site.static_files | where: 'path', pdfrel | first %}{% endif %}
-    <div class="quiet-actions"><a class="quiet-button quiet-material" href="{{ ls }}-l{{ lev }}.html">L{{ lev }} — {{ lbl }}</a>{% if pdfobj %}<a class="quiet-button quiet-download" href="{{ pdf }}" aria-label="Скачать L{{ lev }} в PDF">PDF</a>{% endif %}</div>
+    {% if include.mode == 'downloads' %}{% if pdfobj %}<a class="quiet-button quiet-download" href="{{ pdf }}">Вопрос-{{ ln }}_L{{ lev }}.pdf</a>{% endif %}{% else %}<div class="quiet-actions"><a class="quiet-button quiet-material" href="{{ ls }}-l{{ lev }}.html">L{{ lev }} — {{ lbl }}</a>{% if pdfobj %}<a class="quiet-button quiet-download" href="{{ pdf }}" aria-label="Скачать L{{ lev }} в PDF">PDF</a>{% endif %}</div>{% endif %}
     {% endif %}
   {% endif %}
 {% endfor %}

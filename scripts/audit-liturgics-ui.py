@@ -152,7 +152,7 @@ def main():
             fail("Missing lesson "+n)
             continue
         content=lesson.read_text(encoding="utf-8")
-        if re.findall(r"\.\./\.\./index\.html#q(\d{2})",content)!=ids:
+        if re.findall(r"\.\./\.\./q(\d{2})\.html",content)!=ids:
             fail("Question mapping mismatch in lesson "+n)
         for heading in ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить"):
             if heading not in content:
