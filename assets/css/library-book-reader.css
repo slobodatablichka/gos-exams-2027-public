@@ -22,3 +22,5 @@
 .kinovar-type .library-shelf-list a{width:100%;box-sizing:border-box}
 .kinovar-type [data-bpds-library] [hidden]{display:none!important}
 @media(max-width:700px){.kinovar-type .library-book-body,.kinovar-type .library-shelf-list{grid-template-columns:minmax(0,1fr)}.kinovar-type .library-book-sections{max-height:36vh}.kinovar-type .library-book-frame{height:64vh}.kinovar-type .library-book-tools{gap:.3rem}.kinovar-type .library-book-window{padding:.45rem}}
+
+.kinovar-type .library-book-body:has(.library-book-toc:not([open])){grid-template-columns:minmax(0,1fr)}
