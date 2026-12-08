@@ -27,7 +27,7 @@ function create(root,options){
   const list=make("ol","library-book-sections"), empty=make("p","library-book-empty","Разделы не найдены");empty.hidden=true;
   const reading=make("div","library-book-reading"), sectionTitle=make("h3","library-book-section-title");
   const frame=make("iframe","library-book-frame");frame.title=book.title;frame.setAttribute("sandbox","allow-same-origin");frame.referrerPolicy="no-referrer";
-  reading.append(sectionTitle,frame);toc.append(list,empty);body.append(toc,reading);shell.append(header,body);root.replaceChildren(shell);
+  const help=make('p','library-book-note','Если текст не открылся, воспользуйтесь ссылкой «Открыть в библиотеке».');reading.append(sectionTitle,frame,help);toc.append(list,empty);body.append(toc,reading);shell.append(header,body);root.replaceChildren(shell);
   let current=0;const controls=sections.map((entry,i)=>{
     const row=make("li"), button=make("button","library-book-section",entry[1]);button.type="button";button.addEventListener("click",()=>choose(i,true));row.append(button);list.append(row);return {row,button,label:entry[1].toLocaleLowerCase("ru")};
   });

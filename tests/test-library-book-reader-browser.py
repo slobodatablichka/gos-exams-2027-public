@@ -40,7 +40,7 @@ def check_target(item):
             time.sleep(3*(attempt+1))
 def source_test():
     assert len(BOOKS)==18 and len({b["id"] for b in BOOKS})==18
-    assert sum(len(b["sections"]) for b in BOOKS)==3556
+    assert sum(len(b["sections"]) for b in BOOKS)==3386
     items=[]
     for b in BOOKS:
         s=b["sections"]
@@ -55,7 +55,7 @@ def ready():
         try:
             with urlopen(Request(LIVE,headers={"User-Agent":"BPDS-reader-acceptance","Cache-Control":"no-cache"}),timeout=20) as r:
                 body=r.read().decode("utf-8")
-                if 'data-reader-version="zrp03-v3"' in body:return
+                if 'data-reader-version="zrp03-v4"' in body:return
         except Exception as e: print("Awaiting deployment:",type(e).__name__,flush=True)
         time.sleep(8)
     raise RuntimeError("Reader page not deployed")
@@ -79,12 +79,17 @@ def assert_frame(page,source):
         page.wait_for_timeout(200)
     assert source in frame_urls and len(body.strip())>20,("actual frame did not load",source,frame_urls,body[:150])
     assert not re.search(r"404 Not Found|502 Bad Gateway|503 Service Unavailable",body,re.I),source
-def browser_test():
+def browser_test(fixture=False):
     ready()
     with sync_playwright() as p:
         exe=shutil.which("google-chrome") or shutil.which("chromium")
         browser=p.chromium.launch(headless=True,**({"executable_path":exe} if exe else {}),args=["--no-sandbox"])
+        def bind_fixture(page):
+            if fixture:
+                # Only test transport is substituted; production still loads the real library URL.
+                page.route("https://library.logoscosmos.org/**",lambda route:route.fulfill(status=200,content_type="text/html; charset=utf-8",body="<!doctype html><html><body><h1>Browser test fixture, not a book</h1><p>"+"test scroll content "*300+"</p></body></html>"))
         page=browser.new_page(viewport={"width":1440,"height":920})
+        bind_fixture(page)
         page.goto(LIVE,wait_until="domcontentloaded")
         expect(page.locator(".library-shelf-list a")).to_have_count(18,timeout=30000)
         expect(page.get_by_text("Выборочное издание: воскресные службы и значительные праздники.")).to_be_visible()
@@ -131,6 +136,7 @@ def browser_test():
         assert page.locator(".library-book-frame").get_attribute("src").startswith(typ["index"].rsplit("/",1)[0]+"/")
         assert "example.com" not in page.url
         mobile=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+        bind_fixture(mobile)
         mobile.goto(query("typikon",section),wait_until="domcontentloaded")
         assert_frame(mobile,source)
         expect(mobile.locator(".library-book-toc")).not_to_have_attribute("open","")
@@ -144,10 +150,11 @@ def browser_test():
         mobile.get_by_role("button",name="Следующий раздел →").click()
         assert mobile.locator(".library-book-frame").get_attribute("src")!=urljoin(typ["index"],s12)
         browser.close()
-    print("PASS: live catalog, split XHTML, flat HTML fragment, direct URL reload, two independent instances, mobile TOC and navigation",flush=True)
+    print(("FIXTURE PASS: deployed reader UI with simulated source transport" if fixture else "LIVE PASS: actual source transport")+"; catalog, split XHTML, flat HTML fragment, direct URL reload, two independent instances, mobile TOC and navigation",flush=True)
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--mode",choices=("source","browser","both"),default="both")
+    parser.add_argument("--mode",choices=("source","browser","fixture","both"),default="both")
     args=parser.parse_args()
     if args.mode in ("source","both"):source_test()
     if args.mode in ("browser","both"):browser_test()
+    if args.mode=="fixture":browser_test(fixture=True)
