@@ -5,14 +5,16 @@ kinovar_type: P03
 kinovar_hero: "БЗ-06"
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/library-book-reader.css' | relative_url }}?v=zrp03-v4">
-<link rel="stylesheet" href="{{ '/assets/css/liturgics-book-desk.css' | relative_url }}?v=zrp04-v1">
-<script defer src="{{ '/assets/js/library-book-reader.js' | relative_url }}?v=zrp03-v4"></script>
-<script defer src="{{ '/assets/js/liturgics-book-desk.js' | relative_url }}?v=zrp04-v1"></script>
-<div data-liturgics-desk data-desk-version="zrp04-v1" data-manifest="{{ '/assets/library/liturgics-books.json' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/library-book-reader.css' | relative_url }}?v=zrp05-v1">
+<link rel="stylesheet" href="{{ '/assets/css/liturgics-book-desk.css' | relative_url }}?v=zrp05-v1">
+<script defer src="{{ '/assets/js/library-book-reader.js' | relative_url }}?v=zrp05-v1"></script>
+<script defer src="{{ '/assets/js/liturgics-book-hints.js' | relative_url }}?v=zrp05-v1"></script>
+<script defer src="{{ '/assets/js/liturgics-book-desk.js' | relative_url }}?v=zrp05-v1"></script>
+<div data-liturgics-desk data-desk-version="zrp04-v1" data-hint-version="zrp05-v1" data-hints="{{ '/assets/library/liturgics-search-hints.json' | relative_url }}" data-manifest="{{ '/assets/library/liturgics-books.json' | relative_url }}">
 <p><a data-desk-return href="../index.html#liturgics-fos">Все экзаменационные вопросы</a></p>
 <p data-desk-status role="status">Открывается рабочий стол.</p>
 <div data-desk-controls hidden>
+<section class="desk-hints" data-desk-hints hidden aria-label="Поиск по книгам"></section>
 <div class="desk-toolbar">
 <label class="desk-book-choice">Книга <select data-desk-book aria-label="Выберите книгу"><option value="">Выберите книгу</option></select></label>
 <button type="button" class="quiet-button quiet-entry" data-desk-add disabled>Добавить книгу</button>

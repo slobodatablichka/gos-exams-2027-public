@@ -1,0 +1,39 @@
+name: Liturgics hints — live and fixture acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/js/liturgics-book-hints.js'
+      - 'assets/library/liturgics-search-hints.json'
+      - 'assets/js/library-book-reader.js'
+      - 'assets/js/liturgics-book-desk.js'
+      - 'subjects/liturgics/2027/library/**'
+      - 'tests/test-liturgics-book-hints-browser.py'
+      - '.github/workflows/liturgics-book-hints.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [live, fixture]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check assets/js/library-book-reader.js
+          node --check assets/js/liturgics-book-desk.js
+          node --check assets/js/liturgics-book-hints.js
+          python -m pip install --quiet 'playwright>=1.55,<2'
+          if ! command -v google-chrome && ! command -v chromium; then
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Verify published hints
+        run: |
+          if [ "${{ matrix.mode }}" = fixture ]; then
+            python tests/test-liturgics-book-hints-browser.py --fixture
+          else
+            python tests/test-liturgics-book-hints-browser.py
+          fi

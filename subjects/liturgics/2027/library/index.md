@@ -5,8 +5,8 @@ kinovar_type: P03
 kinovar_hero: "БЗ-06"
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/library-book-reader.css' | relative_url }}?v=zrp03-v4">
-<script defer src="{{ '/assets/js/library-book-reader.js' | relative_url }}?v=zrp03-v4"></script>
+<link rel="stylesheet" href="{{ '/assets/css/library-book-reader.css' | relative_url }}?v=zrp05-v1">
+<script defer src="{{ '/assets/js/library-book-reader.js' | relative_url }}?v=zrp05-v1"></script>
 <div data-bpds-library data-reader-version="zrp03-v4" data-manifest="{{ '/assets/library/liturgics-books.json' | relative_url }}">
 <p><a href="../index.html">Литургика</a> · <a href="https://library.logoscosmos.org/bpds/gos-exams-2027/">Все книги библиотеки БПДС</a></p>
 <p data-book-return hidden><a href="index.html">Все книги Литургики</a></p>

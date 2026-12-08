@@ -36,7 +36,8 @@ async function boot(){
   refresh();
   if(mobile.matches&&active!==null)windows.find(v=>v.id===active).tab.focus();else add.focus();
  }
- function open(book){
+ function open(book,section="index.html"){
+  if(!window.BPDSBookReader.resolveAddress(book,section))return;
   const id=++serial;
   const panel=make("section","desk-panel");panel.id="desk-panel-"+id;panel.dataset.window=String(id);panel.dataset.book=book.id;
   const titleId="desk-title-"+id;
@@ -57,7 +58,7 @@ async function boot(){
   grid.append(panel);tabs.append(tab);
   try{
    // Begin at the edition's own contents, never at an inferred answer.
-   const reader=window.BPDSBookReader.create(target,{book,section:"index.html"});
+   const reader=window.BPDSBookReader.create(target,{book,section});
    const toc=target.querySelector(".library-book-toc");if(toc)toc.open=false;
    windows.push({id,panel,tab,reader,titleId});active=id;refresh();
   }catch(error){panel.remove();tab.remove();status.hidden=false;status.textContent="Не удалось открыть выбранное издание. Выберите другую книгу.";}
@@ -75,6 +76,7 @@ async function boot(){
    select.append(choices);
   }
   status.hidden=true;controls.hidden=false;setColumns(2);refresh();
+  if(window.BPDSBookHints)window.BPDSBookHints.mount(host,{question,books,open});
  }catch(error){status.textContent="Каталог временно недоступен. Вернитесь к вопросу и откройте библиотеку.";}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
