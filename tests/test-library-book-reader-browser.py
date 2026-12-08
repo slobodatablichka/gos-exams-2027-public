@@ -66,8 +66,18 @@ def assert_frame(page,source):
     expect(frame).to_have_attribute("src",source)
     doc=page.frame_locator(".library-book-frame").first.locator("body")
     expect(doc).to_be_visible(timeout=30000)
-    body=doc.inner_text(timeout=30000)
-    assert len(body.strip())>20,("empty actual iframe",source)
+    # A visible about:blank body is not proof of navigation. Await the actual frame URL and text.
+    deadline=time.monotonic()+45
+    body=""
+    frame_urls=[]
+    while time.monotonic()<deadline:
+        frame_urls=[f.url for f in page.frames]
+        if source in frame_urls:
+            try:body=doc.inner_text(timeout=2000)
+            except Exception:body=""
+            if len(body.strip())>20:break
+        page.wait_for_timeout(200)
+    assert source in frame_urls and len(body.strip())>20,("actual frame did not load",source,frame_urls,body[:150])
     assert not re.search(r"404 Not Found|502 Bad Gateway|503 Service Unavailable",body,re.I),source
 def browser_test():
     ready()

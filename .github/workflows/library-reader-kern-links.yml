@@ -1,0 +1,16 @@
+name: Library book reader — Kern actual section availability
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-kern-reader-links.py'
+      - '.github/workflows/library-reader-kern-links.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/audit-kern-reader-links.py
