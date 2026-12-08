@@ -66,7 +66,10 @@ def check_liturgics_question_hubs(root):
         stem=f"q{n:02}"
         path=base+stem+".html"
         body=(root/path).read_text(encoding="utf-8")
-        links={route(x,path) for x in check_navigation(body,path,"liturgics").links}
+        raw_links=check_navigation(body,path,"liturgics").links
+        assert f'library/desk.html?question={stem}' in raw_links, (stem,"desk entry")
+        assert re.search(r'<a[^>]*href="library/desk\.html\?question='+stem+r'"[^>]*target="_blank"',body), (stem,"desk new tab")
+        links={route(x,path) for x in raw_links}
         for level in (1,3):
             assert base+f"{stem}-l{level}.html" in links, (stem,level,"answer")
             assert base+f"pdf/{stem}-l{level}.pdf" in links, (stem,level,"PDF")
@@ -85,7 +88,10 @@ def check_liturgics_question_hubs(root):
         for link in links:
             if link is not None and link.startswith(base):
                 assert (root/link).is_file(), (stem,link)
-    print("PASS: 25 question hubs, existing levels/PDF, 61 registered cases, exact wording and local targets")
+    for p in (base+"index.html",base+"library/index.html"):
+        assert "library/desk.html" not in (root/p).read_text(encoding="utf-8"),p
+    assert (root/(base+"library/desk.html")).is_file()
+    print("PASS: 25 question hubs, existing levels/PDF, 61 registered cases, exact wording, desk entries only from questions and local targets")
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--built-site",required=True,type=Path);args=p.parse_args();root=args.built_site

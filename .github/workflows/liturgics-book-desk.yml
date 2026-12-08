@@ -1,0 +1,38 @@
+name: Liturgics desk — live browser acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/js/liturgics-book-desk.js'
+      - 'assets/css/liturgics-book-desk.css'
+      - 'subjects/liturgics/2027/library/desk.md'
+      - '_includes/liturgics-question.html'
+      - 'assets/js/library-book-reader.js'
+      - 'assets/library/liturgics-books.json'
+      - 'tests/test-liturgics-book-desk-browser.py'
+      - '.github/workflows/liturgics-book-desk.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [live, fixture]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check assets/js/liturgics-book-desk.js
+      - run: python -m pip install --quiet 'playwright>=1.55,<2'
+      - run: |
+          if ! command -v google-chrome && ! command -v chromium; then
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Verify the deployed desk
+        run: |
+          if [ "${{ matrix.mode }}" = fixture ]; then
+            python tests/test-liturgics-book-desk-browser.py --fixture
+          else
+            python tests/test-liturgics-book-desk-browser.py
+          fi

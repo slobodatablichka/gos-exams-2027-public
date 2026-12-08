@@ -1,0 +1,81 @@
+/* ZRP-04: independent instances of the existing BPDSBookReader. */
+(function(){
+"use strict";
+const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+async function boot(){
+ const host=document.querySelector("[data-liturgics-desk]");if(!host)return;
+ const status=host.querySelector("[data-desk-status]"),back=host.querySelector("[data-desk-return]");
+ const question=new URL(location.href).searchParams.get("question");
+ if(!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){status.textContent="Откройте рабочий стол со страницы экзаменационного вопроса.";return;}
+ back.href="../"+question+".html";back.textContent="К вопросу №"+Number(question.slice(1));
+ host.closest("main")?.classList.add("wide");
+ const controls=host.querySelector("[data-desk-controls]"),select=host.querySelector("[data-desk-book]"),add=host.querySelector("[data-desk-add]");
+ const grid=host.querySelector("[data-desk-windows]"),tabs=host.querySelector("[data-desk-tabs]"),empty=host.querySelector("[data-desk-empty]");
+ const mobile=matchMedia("(max-width: 700px)");
+ let books=[],windows=[],serial=0,active=null;
+ const colButtons=[...host.querySelectorAll("[data-cols]")];
+ function setColumns(value){grid.dataset.columns=String(value);for(const button of colButtons)button.setAttribute("aria-pressed",String(button.dataset.cols===String(value)));}
+ for(const button of colButtons)button.addEventListener("click",()=>setColumns(button.dataset.cols));
+ function refresh(){
+  empty.hidden=windows.length>0;
+  for(const w of windows){
+   const selected=w.id===active;
+   w.tab.setAttribute("aria-selected",String(selected));w.tab.tabIndex=selected?0:-1;
+   // Hide only the other mobile panels. Never recreate the reader/iframe.
+   w.panel.hidden=mobile.matches&&!selected;
+   w.panel.setAttribute("role",mobile.matches?"tabpanel":"region");
+   w.panel.setAttribute("aria-labelledby",mobile.matches?w.tab.id:w.titleId);
+  }
+  tabs.hidden=!mobile.matches||windows.length===0;
+ }
+ function activate(id,focus=false){if(!windows.some(w=>w.id===id))return;active=id;refresh();if(focus)windows.find(w=>w.id===id).tab.focus();}
+ function close(id){
+  const i=windows.findIndex(w=>w.id===id);if(i<0)return;
+  const w=windows[i];w.reader.destroy();w.panel.remove();w.tab.remove();windows.splice(i,1);
+  if(active===id)active=windows[Math.min(i,windows.length-1)]?.id??null;
+  refresh();
+  if(mobile.matches&&active!==null)windows.find(v=>v.id===active).tab.focus();else add.focus();
+ }
+ function open(book){
+  const id=++serial;
+  const panel=make("section","desk-panel");panel.id="desk-panel-"+id;panel.dataset.window=String(id);panel.dataset.book=book.id;
+  const titleId="desk-title-"+id;
+  const top=make("div","desk-panel-top"),label=make("span","desk-panel-label",book.title+" · "+id);label.id=titleId;
+  const remove=make("button","quiet-button desk-close","Закрыть");remove.type="button";remove.setAttribute("aria-label","Закрыть "+book.title+" · "+id);remove.addEventListener("click",()=>close(id));top.append(label,remove);
+  const target=make("div","desk-reader");panel.append(top,target);
+  const tab=make("button","desk-tab",book.title+" · "+id);tab.id="desk-tab-"+id;tab.type="button";tab.setAttribute("role","tab");tab.setAttribute("aria-controls",panel.id);tab.addEventListener("click",()=>activate(id));
+  tab.addEventListener("keydown",event=>{
+   const i=windows.findIndex(w=>w.id===id);if(i<0)return;
+   let next=i;
+   if(event.key==="ArrowRight")next=(i+1)%windows.length;
+   else if(event.key==="ArrowLeft")next=(i+windows.length-1)%windows.length;
+   else if(event.key==="Home")next=0;
+   else if(event.key==="End")next=windows.length-1;
+   else return;
+   event.preventDefault();activate(windows[next].id,true);
+  });
+  grid.append(panel);tabs.append(tab);
+  try{
+   // Begin at the edition's own contents, never at an inferred answer.
+   const reader=window.BPDSBookReader.create(target,{book,section:"index.html"});
+   const toc=target.querySelector(".library-book-toc");if(toc)toc.open=false;
+   windows.push({id,panel,tab,reader,titleId});active=id;refresh();
+  }catch(error){panel.remove();tab.remove();status.hidden=false;status.textContent="Не удалось открыть выбранное издание. Выберите другую книгу.";}
+ }
+ mobile.addEventListener("change",refresh);
+ select.addEventListener("change",()=>{add.disabled=!books.some(b=>b.id===select.value);});
+ add.addEventListener("click",()=>{const book=books.find(b=>b.id===select.value);if(book)open(book);});
+ try{
+  const response=await fetch(host.dataset.manifest,{credentials:"same-origin"});if(!response.ok)throw Error("catalog unavailable");
+  const manifest=await response.json();if(manifest.schema!==1||!Array.isArray(manifest.books)||!window.BPDSBookReader)throw Error("reader unavailable");
+  books=manifest.books;
+  for(const [group,title] of [["service","Богослужебные книги"],["study","Учебные пособия и исследования"]]){
+   const choices=make("optgroup");choices.label=title;
+   for(const book of books.filter(b=>b.group===group)){const option=make("option",null,book.title);option.value=book.id;choices.append(option);}
+   select.append(choices);
+  }
+  status.hidden=true;controls.hidden=false;setColumns(2);refresh();
+ }catch(error){status.textContent="Каталог временно недоступен. Вернитесь к вопросу и откройте библиотеку.";}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();

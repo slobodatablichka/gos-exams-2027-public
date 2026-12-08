@@ -68,6 +68,9 @@ def main():
             trainer_probe = request("subjects/liturgics/2027/sandbox-pyramid/index.html").decode("utf-8")
             if "Занятие №03" not in trainer_probe or "Все задания по вопросу №11" not in trainer_probe:
                 raise ValueError("New contextual practice navigation has not yet been deployed")
+            desk_probe = request("subjects/liturgics/2027/library/desk.html").decode("utf-8")
+            if 'data-desk-version="zrp04-v1"' not in desk_probe:
+                raise ValueError("Liturgist desk not yet deployed")
             hub_probe = request("subjects/liturgics/2027/q01.html").decode("utf-8")
             if 'id="question-text"' not in hub_probe or 'href="q01-l3.html"' not in hub_probe:
                 raise ValueError("Universal question page has not yet been deployed")
@@ -133,7 +136,12 @@ def main():
                 raise ValueError("Missing answer or PDF on "+path)
         if 'id="question-text"' not in body:
             raise ValueError("Missing official wording on "+path)
-    print("LIVE PASS: 25 question hubs",flush=True)
+        if f'href="library/desk.html?question={stem}"' not in body:
+            raise ValueError("Missing desk entry: "+path)
+    desk=request("subjects/liturgics/2027/library/desk.html").decode("utf-8")
+    if 'data-desk-version="zrp04-v1"' not in desk:
+        raise ValueError("Missing published liturgist desk")
+    print("LIVE PASS: 25 question hubs and liturgist desk entries",flush=True)
 
     # Exercise pages are generated separately from L1/L2/L3 answers.
     for slug, route in (("liturgics", "practice/q01.html"),
