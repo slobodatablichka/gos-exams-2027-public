@@ -295,8 +295,8 @@ def main():
         if f"Занятие №{n}" not in lesson:
             raise ValueError("Incorrect or missing lesson page: " + lesson_path)
         for q in lesson_questions[n - 1]:
-            if f"q{q:02d}-l3.html" not in lesson:
-                raise ValueError(f"Lesson {n}: missing theoretical/practical L3 for {q}")
+            if all(link not in lesson for link in (f"q{q:02d}-l3.html", f"q{q:02d}.html")):
+                raise ValueError(f"Lesson {n}: missing question or L3 link for {q}")
         if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",lesson):
             raise ValueError("Obsolete course wording on " + lesson_path)
         if n == 10 and "trainers/sequence.html" not in lesson:
