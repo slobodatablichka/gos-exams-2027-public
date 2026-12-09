@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check the introduction and first lesson on the deployed site."""
-import hashlib,shutil,time
+import hashlib,re,shutil,time
 from urllib.request import urlopen,Request
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright,expect
@@ -13,7 +13,9 @@ def get(url):return urlopen(Request(url,headers={"Cache-Control":"no-cache","Use
 def ready():
     for _ in range(35):
         try:
-            if PRACTICE_LINK.encode() in get(PAGE) and b'id="lesson-01-practice"' in get(LESSON):
+            if PRACTICE_LINK.encode() in get(PAGE) and re.search(
+                rb'</h2>\s*<section id="lesson-01-practice"', get(LESSON)
+            ):
                 return
         except Exception:pass
         time.sleep(8)
@@ -23,7 +25,7 @@ def ready():
 def check_practice(page, width):
     assert page.url == f"{LESSON}#lesson-01-practice", page.url
     practice = page.locator("#lesson-01-practice")
-    expect(practice.get_by_role("heading", name="Практическая работа", exact=True)).to_be_visible()
+    expect(page.get_by_role("heading", name="Практическая работа", exact=True)).to_be_visible()
     expect(practice.get_by_role("textbox")).to_have_count(11)
     expect(practice).not_to_contain_text("в среду вечером")
     expect(practice).not_to_contain_text("Иоаким и Анна")
