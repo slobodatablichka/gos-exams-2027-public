@@ -1,0 +1,46 @@
+.lesson-practice__resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+
+.lesson-practice__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0 1rem;
+}
+
+.lesson-practice__field {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+  margin-block: .6rem;
+}
+
+.lesson-practice__field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .5rem .65rem;
+  border: 1px solid #82756b;
+  border-radius: .25rem;
+  background: #fffaf1;
+  color: inherit;
+  font: inherit;
+  font-size: max(1rem, 16px);
+  resize: vertical;
+}
+
+.lesson-practice details {
+  margin-block: .8rem 1.2rem;
+}
+
+.lesson-practice summary {
+  padding-block: .625rem;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.lesson-practice :is(textarea, summary):focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
