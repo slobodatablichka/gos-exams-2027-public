@@ -6,3 +6,5 @@
 .kinovar-type .liturgics-intro .intro-figure>a{display:block;width:100%;text-decoration:none}
 .kinovar-type .liturgics-intro .intro-figure img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;box-sizing:border-box;margin:0 auto}
 .kinovar-type .liturgics-intro .intro-figure figcaption{font:400 .9rem/1.45 "PT Sans",sans-serif;text-align:center;margin:.55rem auto 0;max-width:78ch;overflow-wrap:anywhere}
+
+.kinovar-type .liturgics-intro table{display:block;max-width:100%;overflow-x:auto}
