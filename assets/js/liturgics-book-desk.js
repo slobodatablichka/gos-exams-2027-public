@@ -5,9 +5,20 @@ const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.class
 async function boot(){
  const host=document.querySelector("[data-liturgics-desk]");if(!host)return;
  const status=host.querySelector("[data-desk-status]"),back=host.querySelector("[data-desk-return]");
- const question=new URL(location.href).searchParams.get("question");
- if(!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){status.textContent="Откройте рабочий стол со страницы экзаменационного вопроса.";return;}
- back.href="../"+question+".html";back.textContent="К вопросу №"+Number(question.slice(1));
+ const params=new URL(location.href).searchParams;
+ const question=params.get("question");
+ const fromIntroduction=question===null&&params.get("from")==="introduction";
+ if(!fromIntroduction&&!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){
+  status.textContent="Откройте рабочий стол со страницы экзаменационного вопроса.";
+  return;
+ }
+ if(fromIntroduction){
+  back.href="../introduction.html#books";
+  back.textContent="К книгам во Введении";
+ }else{
+  back.href="../"+question+".html";
+  back.textContent="К вопросу №"+Number(question.slice(1));
+ }
  host.closest("main")?.classList.add("wide");
  const controls=host.querySelector("[data-desk-controls]"),select=host.querySelector("[data-desk-book]"),add=host.querySelector("[data-desk-add]");
  const grid=host.querySelector("[data-desk-windows]"),tabs=host.querySelector("[data-desk-tabs]"),empty=host.querySelector("[data-desk-empty]");
@@ -76,8 +87,20 @@ async function boot(){
    select.append(choices);
   }
   status.hidden=true;controls.hidden=false;setColumns(2);refresh();
-  if(window.BPDSBookHints)window.BPDSBookHints.mount(host,{question,books,open});
- }catch(error){status.textContent="Каталог временно недоступен. Вернитесь к вопросу и откройте библиотеку.";}
+  if(fromIntroduction){
+   for(const [id,section] of [["typikon","index_split_050.xhtml"],["horologion","index_split_006.xhtml"]]){
+    const book=books.find(item=>item.id===id);
+    if(book)open(book,section);
+   }
+   if(windows.length)activate(windows[0].id);
+  }else if(window.BPDSBookHints){
+   window.BPDSBookHints.mount(host,{question,books,open});
+  }
+ }catch(error){
+  status.textContent=fromIntroduction
+   ?"Каталог временно недоступен. Вернитесь во Введение и откройте библиотеку."
+   :"Каталог временно недоступен. Вернитесь к вопросу и откройте библиотеку.";
+ }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();

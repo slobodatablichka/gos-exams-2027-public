@@ -33,13 +33,15 @@ STYLE = """
   }
 }
 * {box-sizing: border-box;}
-body {font: 11pt/1.48 "DejaVu Serif", serif; color: #24221f; margin: 0;}
-h1, h2, h3 {line-height: 1.28; break-after: avoid; color: #762820;}
+body {font: 11pt/1.44 "DejaVu Serif", serif; color: #24221f; margin: 0;}
+h1, h2, h3, h4 {line-height: 1.28; break-after: avoid; color: #762820;}
 h1 {font-size: 24pt; margin: 0 0 0.6em;}
 h2 {font-size: 16pt; margin: 1.2em 0 0.35em;}
 h3 {font-size: 13pt; margin: 0.9em 0 0.35em;}
-p {margin: 0.28em 0 0.7em; widows: 3; orphans: 3;}
+h4 {font-size: 11pt; margin: 0.75em 0 0.3em;}
+p {margin: 0.28em 0 0.58em; widows: 3; orphans: 3;}
 ul {margin: 0.2em 0 0.8em; padding-inline-start: 1.5em;}
+#источники + ul {break-inside: avoid;}
 a {color: #6d2119; text-decoration: underline; text-underline-offset: 0.13em;}
 .intro-route {font: 9.5pt/1.5 "DejaVu Sans", sans-serif; margin: 1em 0 1.2em;}
 .intro-note-links {font: 9pt/1.5 "DejaVu Sans", sans-serif; color: #5b5148;}
@@ -47,7 +49,7 @@ a {color: #6d2119; text-decoration: underline; text-underline-offset: 0.13em;}
 .intro-reference {
   color: #3b352f;
   font-size: 10pt;
-  margin: 0.7em 0 1.25em;
+  margin: 0.65em 0 1em;
   padding-inline-start: 4mm;
   border-inline-start: 1pt solid #d5c3b4;
 }
