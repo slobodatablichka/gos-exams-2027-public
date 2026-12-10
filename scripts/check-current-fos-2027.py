@@ -27,15 +27,17 @@ def main():
         for n,(ident,links) in enumerate(q.rows,1):
             required={f"q{n:02}-l{l}.html" for l in (1,2,3)}
             if slug == "liturgics":
-                assert f"q{n:02}.html" in links, (slug,ident,"question hub")
-                assert f'{{% include liturgics-materials.html stem="q{n:02}" mode="catalog" %}}' in text, (slug,ident,"shared levels")
-                assert f'{{% include liturgics-materials.html stem="q{n:02}" mode="downloads" %}}' in text, (slug,ident,"shared PDF")
+                assert links == [f"q{n:02}-l3.html"], (slug,ident,"direct full answer")
                 assert (folder/f"q{n:02}.md").is_file()
             else:
                 assert required<=set(links),f"{slug} {ident}: missing levels"
             for l in (1,2,3):assert (folder/f"q{n:02}-l{l}.md").is_file()
         aliastext=alias.read_text(encoding="utf-8")
-        assert "quiet-question" not in aliastext and not re.search(r"\*\*\[№\d+\.",aliastext) and re.search(r"\]\(index\.html\)",aliastext),str(alias)
+        assert "quiet-question" not in aliastext and not re.search(r"\*\*\[№\d+\.",aliastext),str(alias)
+        if slug == "liturgics":
+            assert 'destination: "/subjects/liturgics/2027/index.html"' in aliastext and 'destination_fragment: "#liturgics-fos"' in aliastext,str(alias)
+        else:
+            assert re.search(r"\]\(index\.html\)",aliastext),str(alias)
         # Keep the no-archive-link requirement for markdown and HTML, not a
         # formatting rewrite of the approved text.
         for f in folder.rglob("*.md"):
