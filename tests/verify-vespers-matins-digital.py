@@ -55,15 +55,17 @@ mid = (assets / "service-signs" / "bdennaya-srednego-svyatogo.svg").read_text(en
 assert 'M12 32 A20 20 0 0 0 52 32' in mid, "Expected exact lower semicircle"
 js = (assets / "vespers-matins-digital.js").read_text(encoding="utf-8")
 page = (ROOT / "subjects/liturgics/2027/vespers-matins.md").read_text(encoding="utf-8")
-assert "res.json()" in js
-assert "layout.merged_regions" in js
-assert "node.colSpan=m.colspan" in js
-assert "rr.source_bands?.length" in js
+fragment = (ROOT / "_includes/liturgics-composition-table.html").read_text(encoding="utf-8")
+assert "response.json()" in js
+assert "source_layout.merged_regions" in js
+assert "node.colSpan = width" in js
+assert "row.source_bands?.find" in js
 assert "vm-inner-line" in js
-assert "rr.source_label!==undefined" in js
-assert 'cell.kind==="span"' in js
-assert "vespers-matins-data.json" in page
-assert "vespers-matins-digital.js" in page
+assert "row.source_label ??" in js
+assert 'cell.kind === "span"' in js
+assert "{% include liturgics-composition-table.html %}" in page
+assert "vespers-matins-data.json" in fragment
+assert "vespers-matins-digital.js" in fragment
 assert (ROOT / "subjects/liturgics/2027/vespers-matins-scan.md").is_file()
 assert data["source_layout"]["reviewed_rows"] == [f"r{i:02d}" for i in range(1,24)]
 assert all(c.get("verified_from_source") is True for r in data["rows"][:8] for c in r["cells"])
@@ -80,6 +82,8 @@ assert all(c.get("verified_from_source") is True for r in data["rows"][:15] for 
 assert all(c.get("kind") in {"empty","symbol","text","span"} for r in data["rows"][:15] for c in r["cells"])
 assert [b["source_band"] for b in data["rows"][9]["source_bands"]] == [12,13]
 assert all(len(b["texts"]) == 17 for b in data["rows"][9]["source_bands"])
+assert data["rows"][9]["source_bands"][0]["texts"][12] == "Минея"
+assert data["rows"][9]["cells"][12]["text"] == "Минея\n3 прил. по гл. славы"
 assert data["rows"][11]["cells"][10]["span_anchor"] == "c10"
 assert data["rows"][12]["cells"][8]["span_anchor"] == "c07"
 assert data["rows"][13]["cells"][16]["span_anchor"] == "c15"

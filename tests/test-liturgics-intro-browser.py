@@ -22,6 +22,7 @@ def ready():
             source = get(LESSON)
             if (b'data-introduction-version="lesson01-v6"' in source
                     and all(name.encode() in source for name, _, _, _ in FIGURES)
+                    and b'id="vm-digital"' in source
                     and b'href="01-practice.html"' in source):
                 return
         except Exception:pass
@@ -125,6 +126,14 @@ def main():
             course.get_by_role("link", name="Введение в Литургику", exact=True).click()
             expect(page).to_have_url(LESSON)
             expect(page.get_by_role("heading",name="Занятие №1. Введение в Литургику")).to_be_visible(timeout=30000)
+            composition=page.locator("#vm-digital")
+            expect(composition).to_have_attribute("data-full-display", "fit" if width>600 else "series")
+            expect(composition.locator("#vm-table thead th[data-column]")).to_have_count(17)
+            shown=composition.locator(".vm-series-table") if width<600 else composition.locator("#vm-table")
+            expect(shown.first).to_be_visible()
+            scan=page.locator(".intro-composition-source")
+            expect(scan).not_to_have_attribute("open", "")
+            scan.locator("summary").click()
             imgs=page.locator(".liturgics-intro figure img");expect(imgs).to_have_count(len(FIGURES))
             for i,(name,w,h,digest) in enumerate(FIGURES):
                 im=imgs.nth(i);im.scroll_into_view_if_needed();page.wait_for_function("(e)=>e.complete&&e.naturalWidth>0",arg=im.element_handle(),timeout=30000)

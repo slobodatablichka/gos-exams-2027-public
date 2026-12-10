@@ -1,0 +1,69 @@
+<link rel="stylesheet" href="{{ '/assets/liturgics/vespers-matins-digital.css' | relative_url }}?v=fit-1">
+<div class="vm-tool" id="vm-digital"
+     data-source="{{ '/assets/liturgics/vespers-matins-data.json' | relative_url }}?v=fit-1"
+     data-icons="{{ '/assets/liturgics/service-signs/' | relative_url }}">
+  <div class="vm-controls">
+    <div class="vm-button-group" role="group" aria-label="Способ просмотра">
+      <button type="button" data-vm-view="full" aria-controls="vm-full" aria-pressed="true">Вся таблица</button>
+      <button type="button" data-vm-view="service" aria-controls="vm-one" aria-pressed="false">Одна служба</button>
+      <button type="button" data-vm-view="selected" aria-controls="vm-selected" aria-pressed="false">Выбранные службы</button>
+      <button type="button" data-vm-view="compare" aria-controls="vm-compare" aria-pressed="false">Сравнение по строке</button>
+    </div>
+    <label id="vm-service-control" hidden>Вид службы
+      <select id="vm-service" aria-label="Выберите вид службы"></select>
+    </label>
+    <label id="vm-row-control" hidden>Элемент последования
+      <select id="vm-row" aria-label="Выберите элемент последования"></select>
+    </label>
+    <label id="vm-scale-control" hidden>Размер текста
+      <select id="vm-scale">
+        <option value="12">12 px</option>
+        <option value="14" selected>14 px</option>
+        <option value="17">17 px</option>
+        <option value="20">20 px</option>
+      </select>
+    </label>
+  </div>
+  <p id="vm-status" class="vm-status" role="status">Загрузка таблицы…</p>
+  <section id="vm-full" aria-label="Вся таблица">
+    <div class="vm-button-group vm-magnification" role="group" aria-label="Масштаб таблицы">
+      <button type="button" id="vm-fit" aria-controls="vm-full-scroller vm-series" aria-pressed="true">Целиком</button>
+      <button type="button" id="vm-zoom" aria-controls="vm-full-scroller" aria-pressed="false">Увеличить</button>
+    </div>
+    <div id="vm-full-scroller" class="vm-scroller" role="region" aria-label="Состав службы">
+      <table id="vm-table" class="vm-source-table" aria-label="Вечерня, утреня и часы. Состав службы"></table>
+    </div>
+    <div id="vm-series" hidden></div>
+  </section>
+  <section id="vm-one" hidden aria-label="Одна служба"></section>
+  <section id="vm-selected" hidden aria-label="Выбранные службы">
+    <div class="vm-selected-controls">
+      <details id="vm-selected-picker" open>
+        <summary>Выбрать службы (<span id="vm-selected-count">0</span> из 17)</summary>
+        <div id="vm-selected-options" class="vm-checkgrid" role="group" aria-label="Виды служб"></div>
+        <div class="vm-button-group">
+          <button type="button" id="vm-select-all">Выбрать все</button>
+          <button type="button" id="vm-select-none">Очистить выбор</button>
+        </div>
+      </details>
+      <label>Часть службы
+        <select id="vm-selected-part">
+          <option value="all">Все части</option>
+          <option value="Вечерня">Вечерня</option>
+          <option value="Утреня">Утреня</option>
+          <option value="Часы">Часы</option>
+        </select>
+      </label>
+      <div>
+        <strong>Порядок столбцов</strong>
+        <div id="vm-selected-order" class="vm-order" aria-label="Порядок выбранных служб"></div>
+      </div>
+    </div>
+    <div class="vm-scroller" id="vm-selected-scroller" tabindex="0" role="region" aria-label="Таблица выбранных служб">
+      <table id="vm-selected-table" aria-label="Таблица выбранных служб"></table>
+    </div>
+    <p id="vm-selected-empty" hidden>Выберите хотя бы одну службу, чтобы открыть таблицу.</p>
+  </section>
+  <section id="vm-compare" hidden aria-label="Сравнение по строке"></section>
+</div>
+<script src="{{ '/assets/liturgics/vespers-matins-digital.js' | relative_url }}?v=fit-1" defer></script>

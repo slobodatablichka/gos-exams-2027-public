@@ -5,6 +5,7 @@ on:
     paths:
       - 'assets/liturgics/vespers-matins-data.json'
       - 'assets/liturgics/vespers-matins-digital.js'
+      - '_includes/liturgics-composition-table.html'
       - 'assets/liturgics/service-signs/**'
       - 'subjects/liturgics/2027/vespers-matins.md'
       - 'subjects/liturgics/2027/vespers-matins-scan.md'

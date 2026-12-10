@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Browser acceptance: original table and four digital views, including multiselect and persistence."""
-import contextlib
 import functools
 import http.server
 import json
@@ -13,23 +12,86 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "assets/liturgics/vespers-matins-data.json").read_text(encoding="utf-8"))
-SOURCE = (ROOT / "subjects/liturgics/2027/vespers-matins.md").read_text(encoding="utf-8")
-ASSET_REF = "{{ '/assets/liturgics/vespers-matins-data.json' | relative_url }}"
-ICON_REF = "{{ '/assets/liturgics/service-signs/' | relative_url }}"
-
-assert ASSET_REF in SOURCE and ICON_REF in SOURCE
-style = re.search(r"<style>[\s\S]*?</style>", SOURCE)
-assert style, "Missing published table stylesheet"
-start = SOURCE.index('<div class="vm-tool"')
-end = SOURCE.index("<script src=", start)
-fragment = SOURCE[start:end]
-fragment = fragment.replace(ASSET_REF, "/assets/liturgics/vespers-matins-data.json")
-fragment = fragment.replace(ICON_REF, "/assets/liturgics/service-signs/")
+SOURCE = (ROOT / "_includes/liturgics-composition-table.html").read_text(encoding="utf-8")
+fragment = re.sub(r"\{\{ '([^']+)' \| relative_url \}\}", r"\1", SOURCE)
 page_html = ('<!doctype html><html lang="ru"><head><meta charset="UTF-8">'
              '<meta name="viewport" content="width=device-width, initial-scale=1">'
-             + style.group() + '</head><body>' + fragment +
-             '<script defer src="/assets/liturgics/vespers-matins-digital.js"></script>'
-             '</body></html>')
+             '</head><body>' + fragment + '</body></html>')
+
+EXPAND_GRID = r"""table => {
+    const grid = [];
+    for (const [row, line] of Array.from(table.tBodies[0].rows).entries()) {
+        grid[row] ||= [];
+        let column = 0;
+        for (const cell of line.cells) {
+            while (grid[row][column] !== undefined) column++;
+            const value = cell.textContent.replace(/\s+/g, " ").trim();
+            for (let r = row; r < row + cell.rowSpan; r++) {
+                grid[r] ||= [];
+                for (let c = column; c < column + cell.colSpan; c++) grid[r][c] = value;
+            }
+            column += cell.colSpan;
+        }
+    }
+    return grid;
+}"""
+
+
+def verify_layout(page, width):
+    root = page.locator("#vm-digital")
+    page.wait_for_function(
+        "width => document.querySelector('#vm-digital').dataset.fullDisplay === (width < 580 ? 'series' : 'fit')",
+        arg=width,
+    )
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    if width >= 580:
+        assert page.locator("#vm-table").is_visible()
+        assert page.locator("#vm-series").is_hidden()
+        font = page.locator("#vm-table").evaluate("t => parseFloat(getComputedStyle(t).fontSize)")
+        if width == 600:
+            assert 7 <= font < 8, font
+        if width == 720:
+            assert 8 <= font < 9, font
+    else:
+        assert page.locator("#vm-table").is_hidden()
+        full = page.locator("#vm-table").evaluate(EXPAND_GRID)
+        position = 1
+        for table in page.locator(".vm-series-table").all():
+            columns = int(table.get_attribute("data-service-count"))
+            assert columns <= (1 if width == 320 else 2)
+            assert table.evaluate(EXPAND_GRID) == [[row[0], *row[position:position + columns]] for row in full]
+            assert table.locator("thead th[data-column]").count() == columns
+            position += columns
+        assert position == 18
+        arrows = page.locator("#vm-series a.vm-arrow")
+        assert arrows.count() == 5
+        for link in arrows.all():
+            target = page.locator(link.get_attribute("href"))
+            assert target.count() == 1
+        cross = page.locator('#vm-series [data-source-cell="c09"] a.vm-arrow')
+        assert cross.count() == 1
+        assert page.locator(cross.get_attribute("href")).get_attribute("data-source-cell") == "c08"
+
+    page.locator("#vm-zoom").click()
+    assert root.get_attribute("data-full-display") == "zoom"
+    assert page.locator("#vm-table").is_visible()
+    scroll = page.locator("#vm-full-scroller").evaluate("""async s => {
+        s.scrollTo(225, 180);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const bounds = s.getBoundingClientRect();
+        return {
+            x: s.scrollLeft,
+            y: s.scrollTop,
+            head: s.querySelector("thead").getBoundingClientRect().top - bounds.top - s.clientTop,
+            left: s.querySelector("tbody th").getBoundingClientRect().left - bounds.left - s.clientLeft
+        };
+    }""")
+    assert scroll["x"] > 0 and scroll["y"] > 0, scroll
+    assert abs(scroll["head"]) < 2 and abs(scroll["left"]) < 2, scroll
+    page.locator("#vm-scale").select_option("20")
+    assert page.locator("#vm-table").evaluate("t => getComputedStyle(t).fontSize") == "20px"
+    page.locator("#vm-fit").click()
+    assert root.get_attribute("data-full-display") == ("fit" if width >= 580 else "series")
 
 with tempfile.TemporaryDirectory() as directory:
     tmp = pathlib.Path(directory)
@@ -48,7 +110,7 @@ with tempfile.TemporaryDirectory() as directory:
                 launch_args["executable_path"] = chrome
             browser = playwright.chromium.launch(**launch_args)
             try:
-                for width,height in [(1440,900),(390,844),(320,700)]:
+                for width,height in [(1440,900),(720,900),(600,900),(390,844),(320,700)]:
                     pg = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1)
                     errors = []
                     pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -66,6 +128,11 @@ with tempfile.TemporaryDirectory() as directory:
                     imgs = pg.locator("#vm-table thead .vm-icon")
                     assert imgs.count() >= 7
                     assert all(imgs.nth(i).evaluate("(img) => img.complete && img.naturalWidth > 0") for i in range(imgs.count()))
+                    verify_layout(pg, width)
+                    if width in (720,600):
+                        print(f"PASS: compact fit and anchored zoom at {width}px", flush=True)
+                        pg.close()
+                        continue
                     pg.locator('[data-vm-view="service"]').click()
                     pg.locator("#vm-service").select_option("c17")
                     assert pg.locator("#vm-one").is_visible()
@@ -84,7 +151,9 @@ with tempfile.TemporaryDirectory() as directory:
                     pg.locator('#vm-selected-options input[value="c17"]').check()
                     assert pg.locator("#vm-selected-count").inner_text() == "4"
                     assert pg.locator("#vm-selected-table thead th").count() == 5
-                    pg.get_by_role("button", name="Переместить влево: Богородичный двунадесятый").click()
+                    assert "В седмичный день" in pg.locator('#vm-selected-options input[value="c16"]').locator("..").inner_text()
+                    assert "В неделю" in pg.locator('#vm-selected-options input[value="c17"]').locator("..").inner_text()
+                    pg.get_by_role("button", name="Переместить влево: Богородичный двунадесятый праздник — В неделю", exact=True).click()
                     assert "Богородичный" in pg.locator("#vm-selected-table thead th").nth(3).inner_text()
                     pg.locator("#vm-selected-part").select_option("Часы")
                     assert pg.locator("#vm-selected-table tbody tr").count() == 3
@@ -95,7 +164,9 @@ with tempfile.TemporaryDirectory() as directory:
                     assert pg.locator("#vm-selected-count").inner_text() == "4"
                     assert pg.locator("#vm-selected-part").input_value() == "Часы"
                     assert "Богородичный" in pg.locator("#vm-selected-table thead th").nth(3).inner_text()
-                    pg.locator('#vm-selected-table .vm-remove-col[aria-label="Убрать службу: Богородичный двунадесятый"]').click()
+                    pg.locator("#vm-selected-table").get_by_role(
+                        "button", name="Убрать службу: Богородичный двунадесятый праздник — В неделю", exact=True
+                    ).click()
                     assert pg.locator("#vm-selected-count").inner_text() == "3"
                     pg.locator("#vm-select-none").click()
                     assert pg.locator("#vm-selected-empty").is_visible()

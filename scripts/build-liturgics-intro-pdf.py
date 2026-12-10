@@ -81,6 +81,12 @@ td img {width: 6mm; height: 6mm; vertical-align: middle; margin-right: 1mm;}
 def arrange_print_sections(soup):
     article = soup.select_one("article.liturgics-intro")
     table_figure = article.select_one('img[src$="/service-composition.png"]').find_parent("figure")
+    interactive = article.select_one(".intro-composition-table")
+    if interactive:
+        interactive.decompose()
+    scan = table_figure.find_parent("details", class_="intro-composition-source")
+    if scan:
+        scan.replace_with(table_figure.extract())
 
     table_page = soup.new_tag("section", attrs={"class": "intro-appendix intro-composition"})
     table_heading = soup.new_tag("h2", id="pdf-composition")
