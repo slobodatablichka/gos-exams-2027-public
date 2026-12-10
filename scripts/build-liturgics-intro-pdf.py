@@ -17,7 +17,7 @@ PAGE_URL = "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/less
 ASSETS = "assets/images/liturgics/introduction"
 FIGURES = [
     ("godovoy-bogosluzhebny-krug-kinovar.svg", 1650, 1128, "205bdf02c745ffb31de0bcd68eda61641ef44eeadf1bd404a5a5964c278ca9fd"),
-    ("weekly.webp", 960, 720, "e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),
+    ("nedelny-krug-kinovar.svg", 1350, 1170, "acd87b5878683c9b652e3d4a206aa267b1c6d0035873bfb2b5d71add530e7a4f"),
     ("daily.webp", 768, 771, "6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),
     ("intersection.webp", 640, 496, "eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),
     ("service-composition.png", 1419, 2048, "f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4"),
@@ -169,9 +169,11 @@ def build(root, output, proof):
     with fitz.open(output) as pdf:
         dimensions = []
         text = []
-        vector_name, vector_width, vector_height, _ = FIGURES[0]
-        vector_url = urljoin(PAGE_URL, f"/{ASSETS}/{vector_name}")
-        vector_pages = []
+        vector_figures = {
+            urljoin(PAGE_URL, f"/{ASSETS}/{name}"): (width, height)
+            for name, width, height, _ in FIGURES if name.endswith(".svg")
+        }
+        printed_vectors = []
         if proof:
             proof.mkdir(parents=True, exist_ok=True)
         for index, page in enumerate(pdf, start=1):
@@ -182,17 +184,19 @@ def build(root, output, proof):
                 dimensions.append((info["width"], info["height"]))
                 assert page.rect.contains(fitz.Rect(info["bbox"])), (index, info["bbox"])
             for link in page.get_links():
-                if link.get("uri") != vector_url or link["from"].is_empty:
+                uri = link.get("uri")
+                if uri not in vector_figures or link["from"].is_empty:
                     continue
                 bounds = link["from"]
+                vector_width, vector_height = vector_figures[uri]
                 assert page.rect.contains(bounds)
                 assert abs(bounds.height / bounds.width - vector_height / vector_width) < .01
                 paths = [path for path in page.get_drawings() if bounds.contains(path["rect"])]
-                assert len(paths) > 100, "The annual circle must be drawn as a vector figure"
-                vector_pages.append(index)
+                assert len(paths) > 100, ("The circle must be drawn as a vector figure", uri)
+                printed_vectors.append(uri)
             if proof:
                 page.get_pixmap(matrix=fitz.Matrix(1, 1), alpha=False).save(proof / f"page-{index:02d}.png")
-        assert len(vector_pages) == 1, vector_pages
+        assert printed_vectors == list(vector_figures), printed_vectors
         assert dimensions == [(width, height) for name, width, height, _ in FIGURES if not name.endswith(".svg")], dimensions
         assert "Введение в Литургику" in text[0]
         if soup.select_one(".intro-reference"):
@@ -200,7 +204,7 @@ def build(root, output, proof):
             assert printed.index("Рождество Богородицы в четверг") < printed.index("Справочные материалы")
             assert "восемь исполнений стихир из Минеи" in printed
         print(
-            "PDF PASS:", len(pdf), "pages; vector annual circle, four original raster figures; no image clipping;",
+            "PDF PASS:", len(pdf), "pages; vector annual and weekly circles, three original raster figures; no image clipping;",
             output.stat().st_size, "bytes; SHA256", hashlib.sha256(output.read_bytes()).hexdigest(),
         )
 

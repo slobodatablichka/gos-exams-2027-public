@@ -10,7 +10,7 @@ LESSON=SUBJECT+"practicum/lessons/01.html"
 PRACTICE_LINK = "01-practice.html"
 FIGURES = [
     ("godovoy-bogosluzhebny-krug-kinovar.svg", 1650, 1128, "205bdf02c745ffb31de0bcd68eda61641ef44eeadf1bd404a5a5964c278ca9fd"),
-    ("weekly.webp", 960, 720, "e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),
+    ("nedelny-krug-kinovar.svg", 1350, 1170, "acd87b5878683c9b652e3d4a206aa267b1c6d0035873bfb2b5d71add530e7a4f"),
     ("daily.webp", 768, 771, "6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),
     ("intersection.webp", 640, 496, "eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),
     ("service-composition.png", 1419, 2048, "f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4"),
@@ -20,7 +20,9 @@ def ready():
     for _ in range(35):
         try:
             source = get(LESSON)
-            if b'data-introduction-version="lesson01-v6"' in source and FIGURES[0][0].encode() in source and b'href="01-practice.html"' in source:
+            if (b'data-introduction-version="lesson01-v6"' in source
+                    and all(name.encode() in source for name, _, _, _ in FIGURES)
+                    and b'href="01-practice.html"' in source):
                 return
         except Exception:pass
         time.sleep(8)
