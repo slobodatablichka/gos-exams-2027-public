@@ -62,9 +62,9 @@ def main():
             sequence_probe = request("subjects/liturgics/2027/trainers/sequence.html").decode("utf-8")
             if 'id="liturgicsSequenceManifest"' not in sequence_probe:
                 raise ValueError("Sequence entry has not yet been deployed")
-            course_probe = request("subjects/liturgics/2027/practicum/index.html").decode("utf-8")
-            if 'class="liturgics-course-list"' not in course_probe or "Один последовательный курс из десяти занятий" not in course_probe:
-                raise ValueError("Approved ten-lesson course has not yet been deployed")
+            course_probe = request("subjects/liturgics/2027/index.html").decode("utf-8")
+            if not all(token in course_probe for token in ('class="liturgics-course-list"', 'aria-label="Литургика"', 'href="q25-l3.html"')):
+                raise ValueError("Direct course and answer routes have not yet been deployed")
             trainer_probe = request("subjects/liturgics/2027/sandbox-pyramid/index.html").decode("utf-8")
             if "Занятие №03" not in trainer_probe or "Все задания по вопросу №11" not in trainer_probe:
                 raise ValueError("New contextual practice navigation has not yet been deployed")
@@ -273,22 +273,24 @@ def main():
             if f"sandbox-pyramid/q{n:02d}-assembly.html" not in content:
                 raise ValueError("Missing main game on teacher page: " + page)
 
-    # The ten-session Bogosluzhebny practicum is a real public section, not
-    # a repository-only proposal. All lesson pages must be reachable over HTTPS.
-    course_root = "subjects/liturgics/2027/practicum/"
-    course_index = request(course_root + "index.html").decode("utf-8", errors="replace")
-    check_navigation(course_index, course_root + "index.html", "liturgics")
-    if "Богослужебный практикум" not in course_index or "61" not in course_index:
-        raise ValueError("Course plan is missing or not deployed")
-    if "practicum/index.html" not in request("subjects/liturgics/2027/index.html").decode("utf-8"):
-        raise ValueError("Official Liturgics catalog must link to the ten-session course")
-    if "practicum/index.html" not in request("practice/index.html").decode("utf-8"):
-        raise ValueError("Practice entry must link to the ten-session course")
+    liturgics = "subjects/liturgics/2027/"
+    course_root = liturgics + "practicum/"
+    course_index = request(liturgics + "index.html").decode("utf-8")
+    check_navigation(course_index, liturgics + "index.html", "liturgics")
+    course_links = re.findall(r'href="[^"#]*practicum/lessons/(\d{2})\.html"', course_index)
+    answer_links = re.findall(r'href="q(\d{2})-l3\.html"', course_index)
+    if course_links != [f"{n:02d}" for n in range(1,11)] or answer_links != [f"{n:02d}" for n in range(1,26)]:
+        raise ValueError("Liturgics landing page must lead directly to the ten lessons and 25 answers")
+    practice_index = request("practice/index.html").decode("utf-8")
+    if any(liturgics + "index.html#liturgics-" + part not in practice_index for part in ("course", "fos")):
+        raise ValueError("Practice must use the same two Liturgics routes")
+    for path in _navigation.LITURGICS_REDIRECTS:
+        redirect_html = request(path).decode("utf-8")
+        if f'href="/{_navigation.LITURGICS_REDIRECTS[path]}"' not in redirect_html:
+            raise ValueError(f"Legacy route does not forward: {path}")
     lesson_questions = ((1,), (1,2), (11,12,13,14), (3,4,7,2), (5,15,2), (6,9,2), (8,10), (16,17,18), (19,20,21,22), (23,24,25))
     for n in range(1, 11):
         relative = f"lessons/{n:02d}.html"
-        if relative not in course_index:
-            raise ValueError("Course table missing lesson " + relative)
         lesson_path = course_root + relative
         lesson = request(lesson_path).decode("utf-8", errors="replace")
         check_navigation(lesson, lesson_path, "liturgics")
@@ -299,6 +301,8 @@ def main():
                 raise ValueError(f"Lesson {n}: missing question or L3 link for {q}")
         if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",lesson):
             raise ValueError("Obsolete course wording on " + lesson_path)
+        if n == 1 and not all(f'id="{id_}"' in lesson for id_ in ("annual", "prayers", "lesson-01-practice", "lesson-01-quiz")):
+            raise ValueError("First lesson must contain the lecture, worksheet and quiz")
         if n == 10 and "trainers/sequence.html" not in lesson:
             raise ValueError("Final practical lesson lacks existing independent practice entry")
     print("LIVE COURSE PASS: 10 lesson pages, all approved question references, and course navigation", flush=True)

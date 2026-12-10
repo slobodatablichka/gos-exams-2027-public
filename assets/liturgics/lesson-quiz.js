@@ -17,8 +17,11 @@
   function sourceLink(source) {
     const link = element("a", source.label);
     link.href = source.href;
-    link.target = "_blank";
-    link.rel = "noopener";
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) {
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
     return link;
   }
 

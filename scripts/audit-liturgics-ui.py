@@ -135,16 +135,24 @@ def main():
     home=(BASE/"index.md").read_text(encoding="utf-8")
     if 'data-question="{{ question.id }}"' not in catalog:
         fail("Missing 15-question HTML audit attribute")
-    if "practicum/index.html" not in home or "trainers/index.html" not in home:
-        fail("Subject landing page lacks course or trainers")
-    # Approved 08.12.2026: one ascending course of ten lessons.
+    home_nav = re.search(r'<nav[^>]*aria-label="Литургика"[^>]*>(.*?)</nav>', home, re.S)
+    if not home_nav or HTML_LINK.findall(home_nav[1]) != ["#liturgics-course", "#liturgics-fos"]:
+        fail("The subject must offer the course and the examination answers")
+    if re.findall(r'href="q(\d{2})-l3\.html"', home) != [f"{n:02d}" for n in range(1,26)]:
+        fail("The subject must link directly to all 25 answers in order")
+    for path in ("practicum/index.html", "introduction.html", "trainers/index.html"):
+        if path in home:
+            fail("Extra entry on the subject landing page: " + path)
     course=(BASE/"practicum/index.md").read_text(encoding="utf-8")
+    intro=(BASE/"introduction.md").read_text(encoding="utf-8")
     course_list=(ROOT/"_includes/liturgics-course-list.html").read_text(encoding="utf-8")
     expected_lessons=[f"{n:02d}" for n in range(1,11)]
     if re.findall(r"practicum/lessons/(\d{2})\.html",course_list)!=expected_lessons:
         fail("Ten-lesson course list is incomplete or out of order")
-    if "{% include liturgics-course-list.html %}" not in home or "{% include liturgics-course-list.html %}" not in course:
-        fail("Shared course list missing from the subject or programme")
+    if "{% include liturgics-course-list.html %}" not in home or 'destination_fragment: "#liturgics-course"' not in course:
+        fail("Course list is missing from the subject or the old URL does not forward to it")
+    if 'destination: "/subjects/liturgics/2027/practicum/lessons/01.html"' not in intro or "preserve_fragment: true" not in intro:
+        fail("The former introduction URL must forward to lesson 1 with its fragment")
     expected_questions=[["01"],["01","02"],["11","12","13","14"],["03","04","07","02"],["05","15","02"],["06","09","02"],["08","10"],["16","17","18"],["19","20","21","22"],["23","24","25"]]
     for n,ids in zip(expected_lessons,expected_questions):
         lesson=BASE/"practicum/lessons"/f"{n}.md"
@@ -152,16 +160,22 @@ def main():
             fail("Missing lesson "+n)
             continue
         content=lesson.read_text(encoding="utf-8")
-        if re.findall(r"\.\./\.\./q(\d{2})\.html",content)!=ids:
+        if re.findall(r"\.\./\.\./q(\d{2})-l3\.html",content)!=ids:
             fail("Question mapping mismatch in lesson "+n)
-        for heading in ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить"):
+        if "../../index.html#liturgics-course" not in content:
+            fail("Missing direct return to the course in lesson "+n)
+        if n == "01":
+            required = ('{% include liturgics-introduction.html %}', 'id="lesson-01-practice"', 'id="lesson-01-quiz"')
+        else:
+            required = ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить")
+        for heading in required:
             if heading not in content:
                 fail("Missing "+heading+" in lesson "+n)
         if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",content):
             fail("Obsolete course wording in lesson "+n)
     for n in ("01","02","03","04"):
-        if not (BASE/"practicum/materials"/f"lesson-{n}.md").exists() or f"materials/lesson-{n}.html" not in course:
-            fail("Existing thematic material not accessible: "+n)
+        if not (BASE/"practicum/materials"/f"lesson-{n}.md").exists():
+            fail("Missing existing thematic material: "+n)
     lesson_groups={"02":["01","02"],"03":["11","12","13","14"],"04":["03","04","07"],"05":["05","15"],"06":["06","09"],"07":["08","10"]}
     actual_groups={lesson:ids.split(",") for lesson,ids in re.findall(r"when '(\d{2})' %}{% assign selected_ids = '([\d,]+)'",catalog)}
     if actual_groups!=lesson_groups:

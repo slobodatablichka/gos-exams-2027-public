@@ -1,10 +1,7 @@
 ---
-layout: default
-title: Вопросы №1–25
+layout: liturgics-redirect
+title: "Экзаменационные вопросы по Литургике"
+destination: "/subjects/liturgics/2027/index.html"
+destination_label: "Открыть экзаменационные вопросы"
+destination_fragment: "#liturgics-fos"
 ---
-
-# Вопросы №1–25
-
-**[Открыть единый перечень вопросов](index.html)**
-
-На странице предмета находятся все 25 вопросов в порядке официальных номеров.

@@ -5,21 +5,22 @@ from urllib.request import urlopen,Request
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright,expect
 BASE="https://exams.logoscosmos.org/"
-PAGE=BASE+"subjects/liturgics/2027/introduction.html"
-LESSON=BASE+"subjects/liturgics/2027/practicum/lessons/01.html"
-PRACTICE_LINK = "practicum/lessons/01.html#lesson-01-practice"
+SUBJECT=BASE+"subjects/liturgics/2027/"
+LESSON=SUBJECT+"practicum/lessons/01.html"
+PRACTICE_LINK = "#lesson-01-practice"
 FIGURES=[("annual.jpg",1280,827,"1090de07eabcae999d7ef409858dc0ed8b9bbb49bdd591d669557e4d6d5da571"),("weekly.webp",960,720,"e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),("daily.webp",768,771,"6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),("intersection.webp",640,496,"eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),("service-composition.png",1419,2048,"f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4")]
 def get(url):return urlopen(Request(url,headers={"Cache-Control":"no-cache","User-Agent":"BPDS-ZRP06"}),timeout=15).read()
 def ready():
     for _ in range(35):
         try:
-            if PRACTICE_LINK.encode() in get(PAGE) and re.search(
-                rb'</h2>\s*<section id="lesson-01-practice"', get(LESSON)
+            source = get(LESSON)
+            if b'data-introduction-version="lesson01-v5"' in source and re.search(
+                rb'</h2>\s*<section id="lesson-01-practice"', source
             ):
                 return
         except Exception:pass
         time.sleep(8)
-    raise RuntimeError("Introduction or lesson worksheet has not deployed")
+    raise RuntimeError("The updated first lesson has not deployed")
 
 
 def check_practice(page, width):
@@ -32,7 +33,6 @@ def check_practice(page, width):
 
     links = set(practice.locator("a[target='_blank']").evaluate_all("(links) => links.map(link => link.href)"))
     expected_links = {
-        BASE + "subjects/liturgics/2027/introduction.html#intersection",
         BASE + "subjects/liturgics/2027/vespers-matins.html",
         BASE + "subjects/liturgics/2027/library/index.html",
         BASE + "subjects/liturgics/2027/library/index.html?book=typikon&section=index_split_050.xhtml",
@@ -40,6 +40,7 @@ def check_practice(page, width):
         "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/mineja-sentjabr/8",
     }
     assert links == expected_links, links
+    expect(practice.locator('a[href="#intersection"]')).to_be_visible()
     expect(practice.get_by_role("link", name="Сентябрьская Минея на 8 сентября")).to_be_visible()
 
     annual = practice.get_by_role("textbox", name="Годовой круг", exact=True)
@@ -75,7 +76,13 @@ def main():
         browser=p.chromium.launch(headless=True,**({"executable_path":exe} if exe else {}),args=["--no-sandbox"])
         for width,height in [(1440,1000),(390,844)]:
             page=browser.new_page(viewport={"width":width,"height":height}, has_touch=width==390, is_mobile=width==390)
-            page.goto(PAGE,wait_until="domcontentloaded")
+            page.goto(SUBJECT+"index.html#liturgics-course",wait_until="domcontentloaded")
+            course = page.locator("#liturgics-course")
+            expect(course.locator("ol li")).to_have_count(10)
+            expect(page.locator('#liturgics-fos a[href$="-l3.html"]')).to_have_count(25)
+            course.get_by_role("link", name="Введение в Литургику", exact=True).click()
+            expect(page).to_have_url(LESSON)
+            expect(page.get_by_role("heading",name="Занятие №1. Введение в Литургику")).to_be_visible(timeout=30000)
             imgs=page.locator(".liturgics-intro figure img");expect(imgs).to_have_count(len(FIGURES))
             for i,(name,w,h,digest) in enumerate(FIGURES):
                 im=imgs.nth(i);im.scroll_into_view_if_needed();page.wait_for_function("(e)=>e.complete&&e.naturalWidth>0",arg=im.element_handle(),timeout=30000)
@@ -85,11 +92,12 @@ def main():
                 assert im.locator("..").get_attribute("href").endswith(name)
                 print("IMAGE PASS",width,name,round(b["width"]),round(b["height"]),flush=True)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
-            expect(page.locator('a[href="practicum/lessons/01.html"]').first).to_be_visible()
-            page.locator(f'a[href="{PRACTICE_LINK}"]').click()
-            expect(page.get_by_role("heading",name="Занятие №1. Введение в Литургику")).to_be_visible(timeout=30000)
+            page.locator(f'a[href="{PRACTICE_LINK}"]').first.click()
             check_practice(page, width)
-            expect(page.locator('a[href="../../introduction.html"]').first).to_be_visible()
+            expect(page.locator('#lesson-01-quiz summary')).to_be_visible()
+            expect(page.get_by_role("link", name="Занятие №2 →")).to_be_visible()
+            page.goto(SUBJECT+"introduction.html#books",wait_until="domcontentloaded")
+            expect(page).to_have_url(LESSON+"#books")
             page.close()
         browser.close()
     print("LIVE PASS: five original images, no upscale/crop/overflow, desktop/mobile, lesson navigation",flush=True)

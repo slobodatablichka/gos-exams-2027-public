@@ -68,7 +68,7 @@
   Сейчас: {% if nav_case.variant %}<strong>вариант {{ nav_case.variant }}</strong>{% elsif nav_case.mode == 'diagnostic' %}<strong>дополнительная диагностика</strong>{% else %}<strong>основной тренажёр</strong>{% endif %}
   · {% if nav_case.mode == 'diagnostic' %}Проверка и исправление последования{% else %}Составление богослужебного последования{% endif %}
  </p>
- <p><a href="{{ nav_prefix | append: 'practicum/lessons/' | append: nav_lesson | append: '.html' | relative_url }}">Материалы занятия №{{ nav_lesson }}</a> · <a href="{{ nav_prefix | append: 'trainers/index.html#fos-' | append: nav_question.id | relative_url }}">Все задания по вопросу №{{ nav_question.number }}</a> · <a href="{{ nav_prefix | append: 'q' | append: nav_question.id | append: '-l3.html' | relative_url }}">Ответ L3</a> · <a href="{{ nav_prefix | append: 'q' | append: nav_question.id | append: '.html' | relative_url }}">Материалы вопроса</a> · <a href="{{ nav_prefix | append: 'examples/q' | append: nav_question.id | append: '.html' | relative_url }}">Разбор преподавателя</a>{% if nav_question.number <= 10 %} · <a href="{{ nav_prefix | append: 'examples/full/q' | append: nav_question.id | append: '.html' | relative_url }}">Подробный образец</a>{% endif %}</p>
+ <p><a href="{{ nav_prefix | append: 'practicum/lessons/' | append: nav_lesson | append: '.html' | relative_url }}">Материалы занятия №{{ nav_lesson }}</a> · <a href="{{ nav_prefix | append: 'q' | append: nav_question.id | append: '.html#practice' | relative_url }}">Все задания по вопросу №{{ nav_question.number }}</a> · <a href="{{ nav_prefix | append: 'q' | append: nav_question.id | append: '-l3.html' | relative_url }}">Ответ L3</a> · <a href="{{ nav_prefix | append: 'q' | append: nav_question.id | append: '.html' | relative_url }}">Материалы вопроса</a> · <a href="{{ nav_prefix | append: 'examples/q' | append: nav_question.id | append: '.html' | relative_url }}">Разбор преподавателя</a>{% if nav_question.number <= 10 %} · <a href="{{ nav_prefix | append: 'examples/full/q' | append: nav_question.id | append: '.html' | relative_url }}">Подробный образец</a>{% endif %}</p>
  <p><strong>Варианты этого вопроса:</strong>
  {% for nav_option in nav_question.cases %}
   {% assign nav_option_url = nav_prefix | append: nav_option.path %}
@@ -80,7 +80,7 @@
  {% if nav_prev_case %}{% assign nav_prev_url = nav_prefix | append: nav_prev_case.path %}<a href="{{ nav_prev_url | relative_url }}">← Предыдущее задание</a>{% endif %}
  {% if nav_next_case %}{% assign nav_next_url = nav_prefix | append: nav_next_case.path %}<a href="{{ nav_next_url | relative_url }}">Следующее задание →</a>{% endif %}
  </p>
- <p><a href="{{ nav_prefix | append: 'practicum/index.html' | relative_url }}">Все десять занятий</a> · <a href="{{ nav_prefix | append: 'trainers/index.html' | relative_url }}">Каталог 61 практикума</a> · <a href="{{ nav_prefix | append: 'trainers/sequence.html' | relative_url }}">Последовательная самопроверка</a></p>
+ <p><a href="{{ nav_prefix | append: 'index.html#liturgics-course' | relative_url }}">Все занятия</a> · <a href="{{ nav_prefix | append: 'index.html#liturgics-fos' | relative_url }}">Все ответы</a> · <a href="{{ nav_prefix | append: 'trainers/sequence.html' | relative_url }}">Последовательная самопроверка</a></p>
  <p class="liturgics-trainer-nav__note">Выбирайте основной и дополнительные варианты по изученной теме. По мере освоения материала переходите к самостоятельному составлению и проверке последований.</p>
 </nav>
 {% endif %}

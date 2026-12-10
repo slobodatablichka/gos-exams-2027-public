@@ -13,8 +13,8 @@ async function boot(){
   return;
  }
  if(fromIntroduction){
-  back.href="../introduction.html#books";
-  back.textContent="К книгам во Введении";
+  back.href="../practicum/lessons/01.html#books";
+  back.textContent="К книгам занятия 1";
  }else{
   back.href="../"+question+".html";
   back.textContent="К вопросу №"+Number(question.slice(1));
@@ -98,7 +98,7 @@ async function boot(){
   }
  }catch(error){
   status.textContent=fromIntroduction
-   ?"Каталог временно недоступен. Вернитесь во Введение и откройте библиотеку."
+   ?"Каталог временно недоступен. Вернитесь к занятию и откройте библиотеку."
    :"Каталог временно недоступен. Вернитесь к вопросу и откройте библиотеку.";
  }
 }

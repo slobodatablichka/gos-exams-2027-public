@@ -13,6 +13,5 @@
 {% endif %}
 <a href="{{ trainer_link | relative_url }}">{{ trainer_label }}</a>{% unless forloop.last %} · {% endunless %}
 {% endfor %}
-· <a href="{{ trainer_prefix | append: 'trainers/index.html#fos-' | append: trainer_question.id | relative_url }}">Все задания и материалы вопроса</a>
 </p>
 {% endif %}

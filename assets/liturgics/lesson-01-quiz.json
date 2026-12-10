@@ -2,15 +2,15 @@
   "sources": {
     "annual": {
       "label": "Лекция. Годовой круг",
-      "href": "../../introduction.html#annual"
+      "href": "#annual"
     },
     "weekly": {
       "label": "Лекция. Седмичный круг",
-      "href": "../../introduction.html#weekly"
+      "href": "#weekly"
     },
     "daily": {
       "label": "Лекция. Суточный круг",
-      "href": "../../introduction.html#daily"
+      "href": "#daily"
     },
     "comparison": {
       "label": "Цифровая таблица служб",
@@ -22,11 +22,11 @@
     },
     "books": {
       "label": "Лекция. Богослужебные книги",
-      "href": "../../introduction.html#books"
+      "href": "#books"
     },
     "table": {
       "label": "Лекция. Разбор строки таблицы",
-      "href": "../../introduction.html#service-table"
+      "href": "#service-table"
     },
     "menaion": {
       "label": "Сентябрьская Минея на 8 сентября",

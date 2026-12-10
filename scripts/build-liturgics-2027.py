@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build distinct 2027 Liturgics content without overwriting old material."""
 import argparse, json, re, posixpath, sys, tempfile
+from html import escape
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 BASE=Path("subjects/liturgics/2027")
@@ -31,8 +32,23 @@ def write(rel,title,text,nav=""):
     path=dest.relative_to(ROOT)
     base_link=posixpath.relpath(str(BASE/"index.html"),str(path.parent))
     dest.write_text(pre(title)+"[Литургика — экзамен 2027]("+base_link+")\n\n"+nav+convert(text,path)+"\n",encoding="utf-8")
+
+
+def update_question_titles(index_path, docs):
+    source = index_path.read_text(encoding="utf-8")
+    answer_link = re.compile(r'<a href="q(\d{2})-l3\.html">[^<]*</a>')
+    if answer_link.findall(source) != [f"{n:02d}" for n in range(1, 26)]:
+        raise ValueError(f"Expected 25 ordered answer links in {index_path}")
+
+    def update(match):
+        number = match[1]
+        question = escape(docs[int(number)]["question"], quote=False)
+        return f'<a href="q{number}-l3.html">{question}</a>'
+
+    index_path.write_text(answer_link.sub(update, source), encoding="utf-8")
+
+
 def main():
-    from kinovar_catalog import update_kinovar_catalog
     import subject_pdf
     from reportlab import rl_config
     rl_config.invariant=1  # reproducible PDF IDs and creation metadata
@@ -76,47 +92,9 @@ def main():
         src=private/"materials/liturgics/2027/practice"/name
         if not src.is_file():raise ValueError("Missing "+str(src))
         write(f"practice/methodology-{s}.md",f"Литургика — методика {s}",src.read_text(encoding="utf-8"))
-    # Canonical official FOS list, keeping the curated course/trainer introduction.
-    # A future source release must not overwrite the approved learning navigation.
+    # Keep the curated navigation and refresh the official question titles from the source.
     dest = ROOT / BASE
-    index_path = dest / "index.md"
-    curated_intro = ""
-    if index_path.exists():
-        existing = index_path.read_text(encoding="utf-8")
-        if "## Вопросы №1–25" in existing:
-            curated_intro = existing.split("## Вопросы №1–25", 1)[0]
-            curated_intro = re.sub(r"\A---\n.*?\n---\n", "", curated_intro, flags=re.S).strip()
-    if not curated_intro:
-        curated_intro = (
-            "# Литургика — официальный экзамен 2027\n\n"
-            "**Новый перечень ФОС: 25 вопросов, 15 практических и 10 теоретических.**\n\n"
-            "[Богослужебный практикум — занятия №1–10](practicum/index.html) · "
-            "[Каталог 61 электронного тренажёра](trainers/index.html) · "
-            "[Последовательная самопроверка](trainers/sequence.html)\n\n"
-            "[Методика составления служб](practice/methodology-a.html) · "
-            "[Методика литургических чинов](practice/methodology-b.html)\n\n"
-        )
-    catalog = [
-        pre("Литургика — новый экзамен 2027"), curated_intro.rstrip(),
-        "\n\n## Вопросы №1–25\n{: #liturgics-fos }\n\n### Практические вопросы №1–15\n\n",
-    ]
-    for n in range(1, 26):
-        if n == 16:
-            catalog.append("### Теоретические вопросы №16–25\n\n")
-        entry = f'<div id="q{n:02d}"></div>\n\n**[№{n}. {docs[n]["question"]}](q{n:02d}-l3.html)**\n\n'
-        entry += " · ".join(f"[{v.upper()}](q{n:02d}-{v}.html) · [PDF](pdf/q{n:02d}-{v}.pdf)" for v in LEVELS)
-        if n <= 15:
-            entry += f" · [Практика](practice/q{n:02d}.html) · [Упражнения](examples/q{n:02d}.html)"
-            entry += f'\n\n{{% include liturgics-game-links.html id="{n:02d}" %}}'
-        catalog.append(entry + "\n\n")
-    index_path.write_text(update_kinovar_catalog(index_path, "".join(catalog).rstrip() + "\n"), encoding="utf-8")
-    (dest/"numbers.md").write_text(
-        pre("Вопросы №1–25") +
-        "# Вопросы №1–25\n\n"
-        "**[Открыть единый перечень вопросов](index.html)**\n\n"
-        "На странице предмета находятся все 25 вопросов в порядке официальных номеров.\n",
-        encoding="utf-8",
-    )
+    update_question_titles(dest / "index.md", docs)
     # Existing PDF renderer + searchable A4 text, Cyrillic, bookmarks and TOC.
     subject_pdf._external_article_link=lambda r,l,slug:f"https://exams.logoscosmos.org/subjects/liturgics/2027/q{r['official_number']:02d}-{l}.html"
     manifest={"source_sha":a.source_sha,"pdfs":[]}

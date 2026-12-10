@@ -6,6 +6,12 @@ import argparse
 from urllib.parse import urljoin,urlsplit
 
 SUBJECTS=("nt","ot","oi","rpc","dogmatics","liturgics")
+LITURGICS = "subjects/liturgics/2027/"
+LITURGICS_REDIRECTS = {
+    LITURGICS + "introduction.html": LITURGICS + "practicum/lessons/01.html",
+    LITURGICS + "practicum/index.html": LITURGICS + "index.html#liturgics-course",
+    LITURGICS + "numbers.html": LITURGICS + "index.html#liturgics-fos",
+}
 class NavLinks(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -58,7 +64,7 @@ def check_navigation(html,path,slug=None):
 def check_liturgics_question_hubs(root):
     import json,re
     from html import unescape
-    base = "subjects/liturgics/2027/"
+    base = LITURGICS
     catalog = (root/(base+"index.html")).read_text(encoding="utf-8")
     registry = json.loads((Path(__file__).resolve().parents[1]/"_data/liturgics_trainers_2027.json").read_text(encoding="utf-8"))
     case_map = {q["number"]:q["cases"] for q in registry["questions"]}
@@ -75,13 +81,14 @@ def check_liturgics_question_hubs(root):
             assert base+f"pdf/{stem}-l{level}.pdf" in links, (stem,level,"PDF")
         for level in (1,2,3):
             old=(root/(base+f"{stem}-l{level}.html")).read_text(encoding="utf-8")
-            assert f'href="{stem}.html"' in old, (stem,level,"return")
+            assert f'href="{stem}.html#books"' in old, (stem,level,"books")
+            assert 'href="index.html#liturgics-fos"' in old, (stem,level,"all answers")
         if not (root/(base+stem+"-l4.html")).is_file():
             assert base+stem+"-l4.html" not in links
             assert base+stem+"-l2.html" in links
             assert base+f"pdf/{stem}-l2.pdf" in links
         official=re.search(r'<h2[^>]*id="question-text"[^>]*>(.*?)</h2>',body,re.S)
-        original=re.search(r'<a href="'+stem+r'\.html">(.*?)</a>',catalog,re.S)
+        original=re.search(r'<a href="'+stem+r'-l3\.html">(.*?)</a>',catalog,re.S)
         assert official and original and unescape(official.group(1)).strip()==unescape(original.group(1)).strip(), (stem,"official question")
         for c in case_map.get(n,[]):
             assert base+c["path"] in links,(stem,c["case_id"])
@@ -101,7 +108,13 @@ def main():
         files=sorted(folder.rglob("*.html"))
         assert len(files)>=77,slug
         paths.extend((x.relative_to(root).as_posix(),slug) for x in files)
-    for path,slug in paths:check_navigation((root/path).read_text(encoding="utf-8"),path,slug)
+    for path,slug in paths:
+        html = (root/path).read_text(encoding="utf-8")
+        if path in LITURGICS_REDIRECTS:
+            target = "/" + LITURGICS_REDIRECTS[path]
+            assert 'name="robots" content="noindex"' in html and f'href="{target}"' in html, (path, target)
+        else:
+            check_navigation(html,path,slug)
     check_liturgics_question_hubs(root)
     print(f"PASS: two global navigation bars on {len(paths)} rendered pages; exact answer/trainer returns")
 if __name__=="__main__":main()

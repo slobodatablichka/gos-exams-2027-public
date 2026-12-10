@@ -4,7 +4,7 @@
 import argparse
 import hashlib
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import fitz
 from bs4 import BeautifulSoup
@@ -12,7 +12,7 @@ from PIL import Image
 from weasyprint import CSS, HTML
 
 
-PAGE_URL = "https://exams.logoscosmos.org/subjects/liturgics/2027/introduction.html"
+PAGE_URL = "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html"
 ASSETS = "assets/images/liturgics/introduction"
 FIGURES = [
     ("annual.jpg", 1280, 827, "1090de07eabcae999d7ef409858dc0ed8b9bbb49bdd591d669557e4d6d5da571"),
@@ -133,9 +133,20 @@ def build(root, output, proof):
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
         with Image.open(path) as original:
             assert original.size == (width, height)
+    heading = soup.new_tag("h2", id="practice")
+    heading.string = "Практическая работа"
+    paragraph = soup.new_tag("p")
+    worksheet = soup.new_tag("a", href=PAGE_URL + "#lesson-01-practice")
+    worksheet.string = "Открыть рабочий лист первого занятия"
+    paragraph.append(worksheet)
+    sources = soup.select_one("#источники")
+    source_list = sources.find_next_sibling("ul")
+    sources.insert_before(heading, paragraph)
     arrange_print_sections(soup)
+    soup.article.append(sources.extract())
+    soup.article.append(source_list.extract())
     for image in soup.select("img[src]"):
-        path = root / image["src"].removeprefix("../../../")
+        path = root / urlsplit(urljoin(PAGE_URL, image["src"])).path.lstrip("/")
         image["src"] = path.resolve().as_uri()
         image.attrs.pop("loading", None)
     for link in soup.select("a[href]"):
