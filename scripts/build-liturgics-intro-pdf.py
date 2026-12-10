@@ -1,51 +1,183 @@
 #!/usr/bin/env python3
-"""Build the introduction PDF from the same source and original figures as the website."""
-import argparse, hashlib
+"""Build the introduction PDF from the same lecture and figures as the website."""
+
+import argparse
+import hashlib
 from pathlib import Path
+from urllib.parse import urljoin
+
+import fitz
 from bs4 import BeautifulSoup
 from PIL import Image
-from weasyprint import HTML, CSS
-import fitz
+from weasyprint import CSS, HTML
 
-BASE='https://exams.logoscosmos.org/'
-ASSETS='assets/images/liturgics/introduction/'
-FIGURES=[
- ('annual.jpg',1280,827,'1090de07eabcae999d7ef409858dc0ed8b9bbb49bdd591d669557e4d6d5da571'),
- ('weekly.webp',960,720,'e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0'),
- ('daily.webp',768,771,'6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244'),
- ('intersection.webp',640,496,'eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5'),
- ('service-composition.png',1419,2048,'f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4')]
-STYLE='''@page {size:A4; margin:16mm 18mm 17mm; @bottom-center {content:counter(page);font:10pt "DejaVu Sans";color:#62554a}} body {font:10.8pt/1.45 "DejaVu Serif",serif;color:#2b2926;} h1,h2 {color:#8e3025;line-height:1.24;break-after:avoid;} h1 {font-size:23pt;margin:0 0 7mm;border-bottom:1pt solid #8e3025;padding-bottom:4mm;} h2 {font-size:15.5pt;margin:6mm 0 2.5mm;} p {margin:0 0 3mm;orphans:3;widows:3;} .eyebrow {font:9pt "DejaVu Sans";letter-spacing:1pt;color:#776758;} figure {margin:4mm auto 5mm;break-inside:avoid;text-align:center;} figure a {display:block;} figure img {display:block;max-width:100%;width:auto;height:auto;max-height:155mm;margin:0 auto;} figcaption {font:9.4pt/1.35 "DejaVu Sans",sans-serif;color:#51483e;margin-top:2mm;text-align:left;} table {width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:4mm;} th,td {border:.35pt solid #aca198;padding:1.2mm;text-align:left;overflow-wrap:anywhere;} tr {break-inside:avoid;} a {color:#7d2c22;text-decoration:none;}'''
 
-def build(root,output,proof):
-    body=(root/'_includes/liturgics-introduction.html').read_text(encoding='utf-8')
-    soup=BeautifulSoup(body,'html.parser')
-    images=soup.select('figure img'); assert len(images)==len(FIGURES)
-    for im,(name,w,h,digest) in zip(images,FIGURES):
-        path=root/ASSETS/name
-        assert Path(im['src']).name==name
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==digest
-        with Image.open(path) as original: assert original.size==(w,h)
-        im['src']=path.resolve().as_uri(); im.attrs.pop('loading',None)
-    for a in soup.find_all('a'):
-        href=a['href']; a['href']=BASE+href.removeprefix('../../../') if href.startswith('../../../') else href if href.startswith(('https://','http://','#')) else BASE+'subjects/liturgics/2027/'+href
-    html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Введение в Литургику</title></head><body><header><p class="eyebrow">БОГОСЛУЖЕБНЫЙ ПРАКТИКУМ · БПДС</p><h1>Введение в Литургику</h1></header>'+str(soup)+'</body></html>'
-    output.parent.mkdir(parents=True,exist_ok=True)
-    HTML(string=html,base_url=str(root)).write_pdf(str(output),stylesheets=[CSS(string=STYLE)],optimize_images=True)
+PAGE_URL = "https://exams.logoscosmos.org/subjects/liturgics/2027/introduction.html"
+ASSETS = "assets/images/liturgics/introduction"
+FIGURES = [
+    ("annual.jpg", 1280, 827, "1090de07eabcae999d7ef409858dc0ed8b9bbb49bdd591d669557e4d6d5da571"),
+    ("weekly.webp", 960, 720, "e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),
+    ("daily.webp", 768, 771, "6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),
+    ("intersection.webp", 640, 496, "eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),
+    ("service-composition.png", 1419, 2048, "f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4"),
+]
+
+STYLE = """
+@page {
+  size: A4;
+  margin: 16mm 18mm 17mm;
+  @bottom-center {
+    content: counter(page);
+    color: #5b5148;
+    font: 9pt "DejaVu Sans", sans-serif;
+  }
+}
+* {box-sizing: border-box;}
+body {font: 11pt/1.48 "DejaVu Serif", serif; color: #24221f; margin: 0;}
+h1, h2, h3 {line-height: 1.28; break-after: avoid; color: #762820;}
+h1 {font-size: 24pt; margin: 0 0 0.6em;}
+h2 {font-size: 16pt; margin: 1.2em 0 0.35em;}
+h3 {font-size: 13pt; margin: 0.9em 0 0.35em;}
+p {margin: 0.28em 0 0.7em; widows: 3; orphans: 3;}
+ul {margin: 0.2em 0 0.8em; padding-inline-start: 1.5em;}
+a {color: #6d2119; text-decoration: underline; text-underline-offset: 0.13em;}
+.intro-route {font: 9.5pt/1.5 "DejaVu Sans", sans-serif; margin: 1em 0 1.2em;}
+.intro-note-links {font: 9pt/1.5 "DejaVu Sans", sans-serif; color: #5b5148;}
+.intro-appendix {break-before: page;}
+.intro-reference {
+  color: #3b352f;
+  font-size: 10pt;
+  margin: 0.7em 0 1.25em;
+  padding-inline-start: 4mm;
+  border-inline-start: 1pt solid #d5c3b4;
+}
+.intro-reference h3 {font: 600 10pt/1.35 "DejaVu Sans", sans-serif; margin: 0 0 0.35em;}
+figure {text-align: center; margin: 0.8em 0; break-inside: avoid;}
+figure img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 196mm;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.intro-composition img {max-height: 185mm;}
+figcaption {font: 9pt/1.4 "DejaVu Sans", sans-serif; color: #5b5148; margin: 0.6em 0;}
+table {border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 0.5em 0 0.9em;}
+th, td {padding: 0.42em 0.55em; border-bottom: 0.6pt solid #ddd2c9; vertical-align: top; text-align: left;}
+thead {background: #f0e7dc; display: table-header-group;}
+tr {break-inside: avoid;}
+.intro-table-example {break-inside: avoid;}
+p:has(+ .intro-table-example) {break-after: avoid;}
+.intro-table-example thead th:first-child {width: 34%;}
+td img {width: 6mm; height: 6mm; vertical-align: middle; margin-right: 1mm;}
+"""
+
+
+def arrange_print_sections(soup):
+    article = soup.select_one("article.liturgics-intro")
+    table_figure = article.select_one('img[src$="/service-composition.png"]').find_parent("figure")
+
+    table_page = soup.new_tag("section", attrs={"class": "intro-appendix intro-composition"})
+    table_heading = soup.new_tag("h2", id="pdf-composition")
+    table_heading.string = "Таблица «Состав службы»"
+    table_page.append(table_heading)
+    link_line = soup.new_tag("p", attrs={"class": "intro-note-links"})
+    link = soup.new_tag("a", href="#pdf-composition")
+    link.string = "Полная таблица «Состав службы»"
+    link_line.append(link)
+    table_figure.insert_before(link_line)
+    table_page.append(table_figure.extract())
+    article.append(table_page)
+
+    references = article.find_all("details", class_="intro-reference", recursive=False)
+    if not references:
+        return
+    appendix = soup.new_tag("section", attrs={"class": "intro-appendix"})
+    heading = soup.new_tag("h2")
+    heading.string = "Справочные материалы"
+    appendix.append(heading)
+    for index, note in enumerate(references, start=1):
+        note_id = note.get("id", f"reference-{index}")
+        title = note.summary.get_text()
+        previous = note.find_previous_sibling()
+        if previous is not None and "intro-note-links" in previous.get("class", []):
+            links = previous
+            links.append(" · ")
+        else:
+            links = soup.new_tag("p", attrs={"class": "intro-note-links"})
+            links.append("Справка. ")
+            note.insert_before(links)
+        link = soup.new_tag("a", href=f"#{note_id}")
+        link.string = title
+        links.append(link)
+
+        note["id"] = note_id
+        note.summary.name = "h3"
+        note.name = "aside"
+        appendix.append(note.extract())
+    article.append(appendix)
+
+
+def build(root, output, proof):
+    body = (root / "_includes/liturgics-introduction.html").read_text(encoding="utf-8")
+    soup = BeautifulSoup(body, "html.parser")
+    images = soup.select("figure img")
+    assert len(images) == len(FIGURES)
+    for image, (name, width, height, digest) in zip(images, FIGURES):
+        path = root / ASSETS / name
+        assert Path(image["src"]).name == name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+        with Image.open(path) as original:
+            assert original.size == (width, height)
+    arrange_print_sections(soup)
+    for image in soup.select("img[src]"):
+        path = root / image["src"].removeprefix("../../../")
+        image["src"] = path.resolve().as_uri()
+        image.attrs.pop("loading", None)
+    for link in soup.select("a[href]"):
+        if not link["href"].startswith("#"):
+            link["href"] = urljoin(PAGE_URL, link["href"])
+
+    html = (
+        '<!doctype html><html lang="ru"><head><meta charset="utf-8">'
+        '<title>Введение в Литургику</title></head>'
+        f'<body><main><h1>Введение в Литургику</h1>{soup}</main></body></html>'
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    HTML(string=html).write_pdf(output, stylesheets=[CSS(string=STYLE)], pdf_tags=True)
+
     with fitz.open(output) as pdf:
-        dims=[]; text=[]
-        if proof: proof.mkdir(parents=True,exist_ok=True)
-        for i,page in enumerate(pdf):
-            assert len(page.get_text().strip())>20,(i+1,'empty text page')
-            text.append(page.get_text())
+        dimensions = []
+        text = []
+        if proof:
+            proof.mkdir(parents=True, exist_ok=True)
+        for index, page in enumerate(pdf, start=1):
+            page_text = page.get_text()
+            assert len(page_text.strip()) > 20, (index, "empty text page")
+            text.append(page_text)
             for info in page.get_image_info():
-                dims.append((info['width'],info['height']))
-                assert page.rect.contains(fitz.Rect(info['bbox'])),(i+1,info['bbox'])
-            if proof:page.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False).save(proof/f'page-{i+1:02d}.png')
-        assert dims==[(w,h) for _,w,h,_ in FIGURES],dims
-        assert 'Введение в Литургику' in text[0]
-        print('PDF PASS:',len(pdf),'pages; five original pixel sizes and order; no image clipping;',output.stat().st_size,'bytes; SHA256',hashlib.sha256(output.read_bytes()).hexdigest())
+                dimensions.append((info["width"], info["height"]))
+                assert page.rect.contains(fitz.Rect(info["bbox"])), (index, info["bbox"])
+            if proof:
+                page.get_pixmap(matrix=fitz.Matrix(1, 1), alpha=False).save(proof / f"page-{index:02d}.png")
+        assert dimensions == [(width, height) for _, width, height, _ in FIGURES], dimensions
+        assert "Введение в Литургику" in text[0]
+        if soup.select_one(".intro-reference"):
+            printed = " ".join(" ".join(text).split())
+            assert printed.index("Рождество Богородицы в четверг") < printed.index("Справочные материалы")
+            assert "восемь исполнений стихир из Минеи" in printed
+        print(
+            "PDF PASS:", len(pdf), "pages; five original pixel sizes and order; no image clipping;",
+            output.stat().st_size, "bytes; SHA256", hashlib.sha256(output.read_bytes()).hexdigest(),
+        )
 
-if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument('--output',type=Path);parser.add_argument('--proof',type=Path);args=parser.parse_args()
-    build(args.root,args.output or args.root/'subjects/liturgics/2027/pdf/introduction.pdf',args.proof)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--proof", type=Path)
+    args = parser.parse_args()
+    build(args.root, args.output or args.root / "subjects/liturgics/2027/pdf/introduction.pdf", args.proof)
