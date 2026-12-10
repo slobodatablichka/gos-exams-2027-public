@@ -12,7 +12,7 @@ FIGURES = [
     ("godovoy-bogosluzhebny-krug-kinovar.svg", 1650, 1128, "205bdf02c745ffb31de0bcd68eda61641ef44eeadf1bd404a5a5964c278ca9fd"),
     ("nedelny-krug-kinovar.svg", 1350, 1170, "acd87b5878683c9b652e3d4a206aa267b1c6d0035873bfb2b5d71add530e7a4f"),
     ("sutochny-krug-kinovar.svg", 1384, 1252, "c69e5181ad5b1e4fb33a08fcd022727220cf34d57f249a64a78c329805bb4384"),
-    ("intersection.webp", 640, 496, "eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),
+    ("soedinenie-krugov-kinovar.svg", 1600, 1300, "97b15a48c828858ad416a987956f6d9c36e03c198893419ead926fe7d25b41fe"),
     ("service-composition.png", 1419, 2048, "f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4"),
 ]
 def get(url):return urlopen(Request(url,headers={"Cache-Control":"no-cache","User-Agent":"BPDS-ZRP06"}),timeout=15).read()
