@@ -1,0 +1,142 @@
+.lesson-quiz {
+  margin-block: 0.8rem 1rem;
+  border: 1px solid #c7b9aa;
+  border-radius: 0.35rem;
+  background: #fffbf3;
+}
+
+.lesson-quiz [hidden] {
+  display: none !important;
+}
+
+.lesson-quiz > summary {
+  min-block-size: 44px;
+  padding: 0.65rem 0.9rem;
+  box-sizing: border-box;
+  color: var(--red, #832a24);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lesson-quiz [data-quiz-body] {
+  min-inline-size: 0;
+  padding: 0.2rem clamp(0.75rem, 3vw, 1.25rem) 1rem;
+}
+
+.lesson-quiz h3 {
+  margin-block: 0.35rem;
+}
+
+.lesson-quiz .lesson-quiz__progress {
+  margin-block: 0.3rem 0.7rem;
+  color: #5c5148;
+  font-size: 0.9em;
+}
+
+.lesson-quiz fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lesson-quiz legend {
+  max-inline-size: 100%;
+  margin-block-end: 0.4rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.lesson-quiz .lesson-quiz__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-block-size: 44px;
+  margin-block: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  box-sizing: border-box;
+  border: 1px solid #bfb1a2;
+  border-radius: 0.25rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.lesson-quiz .lesson-quiz__option span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.lesson-quiz .lesson-quiz__option input {
+  flex: none;
+  margin: 0.3em 0 0;
+  accent-color: var(--red, #832a24);
+}
+
+.lesson-quiz .lesson-quiz__option:has(input:checked) {
+  border-color: #9e6e45;
+  background: #f5e9d8;
+}
+
+.lesson-quiz .lesson-quiz__option:has(input:focus-visible) {
+  outline: 2px solid var(--red, #832a24);
+  outline-offset: 2px;
+}
+
+.lesson-quiz .lesson-quiz__hint {
+  margin-block: 0.55rem;
+}
+
+.lesson-quiz .lesson-quiz__hint summary {
+  display: list-item;
+  min-block-size: 44px;
+  padding-block: 0.65rem;
+  box-sizing: border-box;
+  color: var(--red, #832a24);
+  cursor: pointer;
+}
+
+.lesson-quiz .lesson-quiz__hint p,
+.lesson-quiz .lesson-quiz__feedback p {
+  margin-block: 0 0.3rem;
+}
+
+.lesson-quiz .lesson-quiz__feedback {
+  margin-block: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 3px solid #9a552e;
+  background: #f8eee0;
+}
+
+.lesson-quiz .lesson-quiz__feedback.is-correct {
+  border-inline-start-color: #496447;
+  background: #edf2e8;
+}
+
+.lesson-quiz .lesson-quiz__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lesson-quiz button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #9e715f;
+  border-radius: 0.25rem;
+  background: #f5e9d8;
+  color: #46261c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lesson-quiz button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+
+.lesson-quiz :is(button, summary, legend, a, [role="status"]):focus-visible {
+  outline: 2px solid var(--red, #832a24);
+  outline-offset: 3px;
+}
