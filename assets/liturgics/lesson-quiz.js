@@ -8,9 +8,9 @@
     return node;
   }
 
-  function button(text, type = "button") {
+  function button(text) {
     const node = element("button", text);
-    node.type = type;
+    node.type = "button";
     return node;
   }
 
@@ -47,9 +47,11 @@
     return { blocks: data.blocks, sources };
   }
 
-  function startQuiz(body, quiz) {
+  function startQuiz(body, quiz, practiceHref) {
     let blockIndex = 0;
     let questionIndex = 0;
+    let completed = 0;
+    const total = quiz.blocks.reduce((sum, block) => sum + block.questions.length, 0);
 
     function renderCompletion() {
       const heading = element("h3", "Самопроверка завершена");
@@ -58,9 +60,18 @@
       restart.addEventListener("click", () => {
         blockIndex = 0;
         questionIndex = 0;
+        completed = 0;
         renderQuestion(true);
       });
-      body.replaceChildren(heading, restart);
+      body.replaceChildren(heading);
+      if (practiceHref) {
+        const practice = element("p");
+        const link = element("a", "Собрать бдение в тренажёре");
+        link.href = practiceHref;
+        practice.append(link);
+        body.append(practice);
+      }
+      body.append(restart);
       heading.focus();
     }
 
@@ -71,24 +82,20 @@
       const heading = element("h3", block.title);
       const progress = element(
         "p",
-        "Вопрос " + (questionIndex + 1) + " из " + block.questions.length,
+        "Вопрос " + (completed + 1) + " из " + total,
         "lesson-quiz__progress"
       );
-      const form = element("form");
       const group = element("fieldset");
       const prompt = element("legend", question.prompt);
       prompt.tabIndex = -1;
       group.append(prompt);
 
-      question.options.forEach((option, index) => {
-        const label = element("label", "", "lesson-quiz__option");
-        const input = element("input");
-        input.type = "radio";
-        input.name = "answer";
-        input.value = String(index);
-        label.append(input, element("span", option.text));
-        group.append(label);
+      const options = question.options.map(option => {
+        const choice = button(option.text);
+        choice.className = "lesson-quiz__option";
+        return choice;
       });
+      group.append(...options);
 
       const hint = element("details", "", "lesson-quiz__hint");
       hint.append(element("summary", "Подсказка"), element("p", question.hint), sourceLink(source));
@@ -99,26 +106,14 @@
       feedback.hidden = true;
 
       const actions = element("div", "", "lesson-quiz__actions");
-      const check = button("Проверить ответ", "submit");
-      check.disabled = true;
-      const retry = button("Попробовать ещё раз");
-      retry.hidden = true;
       const lastInBlock = questionIndex === block.questions.length - 1;
       const lastInQuiz = lastInBlock && blockIndex === quiz.blocks.length - 1;
       const next = button(lastInQuiz ? "Завершить" : lastInBlock ? "Следующий блок" : "Следующий вопрос");
       next.hidden = true;
-      actions.append(check, retry, next);
-      form.append(group, hint, feedback, actions);
+      actions.append(next);
 
-      group.addEventListener("change", () => {
-        check.disabled = false;
-      });
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        const selected = group.querySelector("input:checked");
-        if (!selected || group.disabled) return;
-
-        const index = Number(selected.value);
+      options.forEach((choice, index) => choice.addEventListener("click", () => {
+        if (choice.getAttribute("aria-disabled") === "true") return;
         const correct = index === question.correct;
         const verdict = element("strong", correct ? "Верно." : "Пока неверно.");
         const explanation = correct ? question.explanation : question.options[index].feedback;
@@ -127,18 +122,18 @@
         feedback.replaceChildren(message, sourceLink(source));
         feedback.classList.toggle("is-correct", correct);
         feedback.hidden = false;
-        group.disabled = true;
-        check.hidden = true;
-        retry.hidden = correct;
-        next.hidden = !correct;
-        feedback.focus();
-      });
-      retry.addEventListener("click", () => renderQuestion(true));
+        choice.setAttribute("aria-disabled", "true");
+        if (correct) {
+          options.forEach(option => option.setAttribute("aria-disabled", "true"));
+          next.hidden = false;
+        }
+      }));
       next.addEventListener("click", () => {
         if (lastInQuiz) {
           renderCompletion();
           return;
         }
+        completed += 1;
         if (lastInBlock) {
           blockIndex += 1;
           questionIndex = 0;
@@ -148,7 +143,7 @@
         renderQuestion(true);
       });
 
-      body.replaceChildren(heading, progress, form);
+      body.replaceChildren(heading, progress, group, hint, feedback, actions);
       if (focusPrompt) prompt.focus();
     }
 
@@ -169,7 +164,7 @@
       try {
         const response = await fetch(panel.dataset.lessonQuiz);
         if (!response.ok) throw new Error("Quiz HTTP " + response.status);
-        startQuiz(body, readQuiz(await response.json()));
+        startQuiz(body, readQuiz(await response.json()), panel.dataset.quizPractice);
         started = true;
       } catch {
         const error = element("p", "Не удалось открыть вопросы.");

@@ -136,7 +136,7 @@ def build(root, output, proof):
     heading = soup.new_tag("h2", id="practice")
     heading.string = "Практическая работа"
     paragraph = soup.new_tag("p")
-    worksheet = soup.new_tag("a", href=PAGE_URL + "#lesson-01-practice")
+    worksheet = soup.new_tag("a", href=urljoin(PAGE_URL, "01-practice.html"))
     worksheet.string = "Открыть рабочий лист первого занятия"
     paragraph.append(worksheet)
     sources = soup.select_one("#источники")

@@ -165,7 +165,10 @@ def main():
         if "../../index.html#liturgics-course" not in content:
             fail("Missing direct return to the course in lesson "+n)
         if n == "01":
-            required = ('{% include liturgics-introduction.html %}', 'id="lesson-01-practice"', 'id="lesson-01-quiz"')
+            required = ('{% include liturgics-introduction.html %}', 'href="01-practice.html"', 'id="lesson-01-quiz"', 'href="01-assembly.html"')
+            worksheet = lesson.with_name("01-practice.md").read_text(encoding="utf-8")
+            if '<textarea' in content or '<section id="lesson-01-practice"' not in worksheet:
+                fail("First lesson worksheet must be on its own page")
         else:
             required = ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить")
         for heading in required:

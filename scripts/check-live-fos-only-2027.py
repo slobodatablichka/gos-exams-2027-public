@@ -305,8 +305,14 @@ def main():
                 raise ValueError(f"Lesson {n}: missing question or L3 link for {q}")
         if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",lesson):
             raise ValueError("Obsolete course wording on " + lesson_path)
-        if n == 1 and not all(f'id="{id_}"' in lesson for id_ in ("annual", "prayers", "lesson-01-practice", "lesson-01-quiz")):
-            raise ValueError("First lesson must contain the lecture, worksheet and quiz")
+        if n == 1:
+            if not all(token in lesson for token in ('id="annual"', 'id="prayers"', 'id="lesson-01-quiz"', 'href="01-practice.html"', 'href="01-assembly.html"')) or '<textarea' in lesson:
+                raise ValueError("First lesson must contain the lecture and quiz, and link to both exercises")
+            practice_path = course_root + "lessons/01-practice.html"
+            practice = request(practice_path).decode("utf-8")
+            check_navigation(practice, practice_path,"liturgics")
+            if practice.count("<textarea") != 11:
+                raise ValueError("The first worksheet must have its eleven answer fields")
         if n == 10 and "trainers/sequence.html" not in lesson:
             raise ValueError("Final practical lesson lacks existing independent practice entry")
     print("LIVE COURSE PASS: 10 lesson pages, all approved question references, and course navigation", flush=True)

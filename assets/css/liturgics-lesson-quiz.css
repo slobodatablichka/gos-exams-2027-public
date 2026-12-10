@@ -47,10 +47,9 @@
   font-weight: 600;
 }
 
-.lesson-quiz .lesson-quiz__option {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
+.lesson-quiz button.lesson-quiz__option {
+  display: block;
+  inline-size: 100%;
   min-block-size: 44px;
   margin-block: 0.35rem;
   padding: 0.55rem 0.65rem;
@@ -58,28 +57,15 @@
   border: 1px solid #bfb1a2;
   border-radius: 0.25rem;
   line-height: 1.45;
+  text-align: start;
+  overflow-wrap: anywhere;
+  background: #fffbf3;
   cursor: pointer;
 }
 
-.lesson-quiz .lesson-quiz__option span {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-.lesson-quiz .lesson-quiz__option input {
-  flex: none;
-  margin: 0.3em 0 0;
-  accent-color: var(--red, #832a24);
-}
-
-.lesson-quiz .lesson-quiz__option:has(input:checked) {
-  border-color: #9e6e45;
-  background: #f5e9d8;
-}
-
-.lesson-quiz .lesson-quiz__option:has(input:focus-visible) {
-  outline: 2px solid var(--red, #832a24);
-  outline-offset: 2px;
+.lesson-quiz button.lesson-quiz__option[aria-disabled="true"] {
+  background: #f1eae0;
+  cursor: default;
 }
 
 .lesson-quiz .lesson-quiz__hint {

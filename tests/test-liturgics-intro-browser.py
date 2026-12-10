@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
 """Check the introduction and first lesson on the deployed site."""
-import hashlib,re,shutil,time
+import hashlib,json,shutil,time
 from urllib.request import urlopen,Request
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright,expect
 BASE="https://exams.logoscosmos.org/"
 SUBJECT=BASE+"subjects/liturgics/2027/"
 LESSON=SUBJECT+"practicum/lessons/01.html"
-PRACTICE_LINK = "#lesson-01-practice"
+PRACTICE_LINK = "01-practice.html"
 FIGURES=[("annual.jpg",1280,827,"1090de07eabcae999d7ef409858dc0ed8b9bbb49bdd591d669557e4d6d5da571"),("weekly.webp",960,720,"e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),("daily.webp",768,771,"6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),("intersection.webp",640,496,"eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),("service-composition.png",1419,2048,"f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4")]
 def get(url):return urlopen(Request(url,headers={"Cache-Control":"no-cache","User-Agent":"BPDS-ZRP06"}),timeout=15).read()
 def ready():
     for _ in range(35):
         try:
             source = get(LESSON)
-            if b'data-introduction-version="lesson01-v5"' in source and re.search(
-                rb'</h2>\s*<section id="lesson-01-practice"', source
-            ):
+            if b'data-introduction-version="lesson01-v6"' in source and b'href="01-practice.html"' in source:
                 return
         except Exception:pass
         time.sleep(8)
@@ -24,15 +22,16 @@ def ready():
 
 
 def check_practice(page, width):
-    assert page.url == f"{LESSON}#lesson-01-practice", page.url
+    expect(page).to_have_url(urljoin(LESSON,PRACTICE_LINK))
     practice = page.locator("#lesson-01-practice")
-    expect(page.get_by_role("heading", name="Практическая работа", exact=True)).to_be_visible()
+    expect(page.get_by_role("heading", name="Рабочий лист", exact=True)).to_be_visible()
     expect(practice.get_by_role("textbox")).to_have_count(11)
     expect(practice).not_to_contain_text("в среду вечером")
     expect(practice).not_to_contain_text("Иоаким и Анна")
 
     links = set(practice.locator("a[target='_blank']").evaluate_all("(links) => links.map(link => link.href)"))
     expected_links = {
+        LESSON + "#intersection",
         BASE + "subjects/liturgics/2027/vespers-matins.html",
         BASE + "subjects/liturgics/2027/library/index.html",
         BASE + "subjects/liturgics/2027/library/index.html?book=typikon&section=index_split_050.xhtml",
@@ -40,7 +39,7 @@ def check_practice(page, width):
         "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/mineja-sentjabr/8",
     }
     assert links == expected_links, links
-    expect(practice.locator('a[href="#intersection"]')).to_be_visible()
+    expect(practice.locator('a[href="01.html#intersection"]')).to_be_visible()
     expect(practice.get_by_role("link", name="Сентябрьская Минея на 8 сентября")).to_be_visible()
 
     annual = practice.get_by_role("textbox", name="Годовой круг", exact=True)
@@ -67,10 +66,45 @@ def check_practice(page, width):
     print("LIVE LESSON PRACTICE PASS", width, "11 labelled answers, 2 keyboard hints, books in new tab, answers retained", flush=True)
 
 
+def check_quiz_and_assembly(page, width, quiz_data):
+    panel = page.locator("[data-lesson-quiz]")
+    panel.locator("summary").first.click()
+    questions = [question for block in quiz_data["blocks"] for question in block["questions"]]
+    assert 22 <= len(questions) <= 33
+    for i, question in enumerate(questions, 1):
+        expect(panel.locator("legend")).to_have_text(question["prompt"])
+        expect(panel.locator(".lesson-quiz__progress")).to_have_text(f"Вопрос {i} из {len(questions)}")
+        choices = panel.locator("button.lesson-quiz__option")
+        wrong_index = (question["correct"] + 1) % len(question["options"])
+        choices.nth(wrong_index).press("Enter")
+        expect(panel.get_by_text("Пока неверно.", exact=True)).to_be_visible()
+        choices.nth(question["correct"]).click()
+        expect(panel.get_by_text("Верно.", exact=True)).to_be_visible()
+        panel.locator(".lesson-quiz__actions button").click()
+    expect(panel.get_by_role("heading", name="Самопроверка завершена")).to_be_visible()
+    panel.get_by_role("link", name="Собрать бдение в тренажёре").click()
+    expect(page).to_have_url(urljoin(LESSON,"01-assembly.html"))
+    expect(page.locator("#sand .brick")).to_have_count(15)
+    expect(page.locator("#pyramidCount")).to_contain_text("из 12")
+    initial = page.locator('#sand [data-id="v01"]')
+    initial.press("Enter")
+    expect(page.get_by_role("dialog")).to_contain_text("103-й псалом")
+    page.keyboard.press("Escape")
+    for n in range(1, 13):
+        brick = page.locator(f'#sand [data-id="v{n:02d}"]')
+        brick.press("Space")
+        page.keyboard.press("Enter")
+    page.get_by_role("button", name="Проверить", exact=True).click()
+    expect(page.locator("#report")).to_contain_text("Вы восстановили ход")
+    expect(page.locator("#sand .brick")).to_have_count(3)
+    print("QUIZ AND ASSEMBLY PASS", width, len(questions), "questions and 12 cards in order", flush=True)
+
+
 def main():
     ready()
     for name,w,h,digest in FIGURES:
         assert hashlib.sha256(get(BASE+"assets/images/liturgics/introduction/"+name)).hexdigest()==digest,name
+    quiz_data=json.loads(get(BASE+"assets/liturgics/lesson-01-quiz.json?v=lesson01-v6"))
     with sync_playwright() as p:
         exe=shutil.which("google-chrome") or shutil.which("chromium")
         browser=p.chromium.launch(headless=True,**({"executable_path":exe} if exe else {}),args=["--no-sandbox"])
@@ -92,10 +126,13 @@ def main():
                 assert im.locator("..").get_attribute("href").endswith(name)
                 print("IMAGE PASS",width,name,round(b["width"]),round(b["height"]),flush=True)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
-            page.locator(f'a[href="{PRACTICE_LINK}"]').first.click()
-            check_practice(page, width)
+            expect(page.locator('textarea')).to_have_count(0)
             expect(page.locator('#lesson-01-quiz summary')).to_be_visible()
             expect(page.get_by_role("link", name="Занятие №2 →")).to_be_visible()
+            page.locator(f'a[href="{PRACTICE_LINK}"]').first.click()
+            check_practice(page, width)
+            page.get_by_role("link",name="К самопроверке").click()
+            check_quiz_and_assembly(page, width, quiz_data)
             page.goto(SUBJECT+"introduction.html#books",wait_until="domcontentloaded")
             expect(page).to_have_url(LESSON+"#books")
             page.close()
