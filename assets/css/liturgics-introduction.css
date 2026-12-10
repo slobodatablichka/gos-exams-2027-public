@@ -8,3 +8,32 @@
 .kinovar-type .liturgics-intro .intro-figure figcaption{font:400 .9rem/1.45 "PT Sans",sans-serif;text-align:center;margin:.55rem auto 0;max-width:78ch;overflow-wrap:anywhere}
 
 .kinovar-type .liturgics-intro table{display:block;max-width:100%;overflow-x:auto}
+
+
+.kinovar-type .liturgics-intro .intro-route {
+  line-height: 1.65;
+}
+
+.kinovar-type .liturgics-intro .intro-reference {
+  max-width: 78ch;
+  margin: 0.8rem auto 1.2rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1px solid currentColor;
+}
+
+.kinovar-type .liturgics-intro .intro-reference summary {
+  padding-block: 0.45rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.kinovar-type .liturgics-intro .intro-table-example {
+  width: auto;
+  margin-block: 0.65rem;
+  margin-inline: auto;
+}
+
+.kinovar-type .liturgics-intro .intro-table-example th {
+  overflow-wrap: normal;
+  word-break: normal;
+}
