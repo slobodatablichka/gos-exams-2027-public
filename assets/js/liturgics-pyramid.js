@@ -1,14 +1,36 @@
 "use strict";
 /* Единый браузерный движок двух режимов Литургики. Данные случаев загружаются из JSON. */
+function chooseServiceCase(root, bundle) {
+ const links=[...root.querySelectorAll("[data-training-case]")];
+ const requested=new URLSearchParams(location.search).get("case");
+ const link=links.find(item=>item.dataset.trainingCase===requested)||links[0];
+ const entry=bundle.cases?.[link?.dataset.trainingCase];
+ if(bundle.schema!==1||!entry||!bundle.cards||!Array.isArray(entry.order)||!Array.isArray(entry.extra))throw new Error("Случай не найден");
+ const required=new Set(entry.order);
+ const items=[...entry.order,...entry.extra].map(id=>{
+  const service=bundle.cards[id];
+  if(!service?.name||!Array.isArray(service.parts)||!service.parts.length)throw new Error("Для службы не найден состав");
+  return {...service,id,extra:!required.has(id)};
+ });
+ link.setAttribute("aria-current","page");
+ root.querySelector("[data-training-title]").textContent=entry.title;
+ root.querySelector("[data-training-condition]").textContent=entry.condition;
+ const comparison=root.querySelector("[data-training-comparison]");
+ if(comparison)comparison.hidden=!["wednesday","tuesday"].includes(link.dataset.trainingCase);
+ return {...entry,items,schema:1,mode:"assembly"};
+}
+
 async function initLiturgicsTrainer(){
  const root=document.querySelector("main.wrap[data-case]");
  if(!root)return;
+ const serviceMode=root.hasAttribute("data-service-assembly");
  const reportEl=document.getElementById("report");
  let game;
  try{
   const response=await fetch(root.getAttribute("data-case"),{cache:"no-cache"});
   if(!response.ok)throw new Error("HTTP "+response.status);
-  game=await response.json();
+  const payload=await response.json();
+  game=serviceMode?chooseServiceCase(root,payload):payload;
   if(!game||game.schema!==1||!Array.isArray(game.items)||!game.items.length)throw new Error("Неверный паспорт задания");
   if(!["assembly","diagnostic"].includes(game.mode))throw new Error("Неизвестный режим");
   const ids=game.items.map(x=>x.id);
@@ -35,20 +57,107 @@ function markChecked(correct){try{if(correct)localStorage.setItem(checkedKey,JSO
 const sandNode=document.getElementById("sand"), pyramidNode=document.getElementById("pyramid");
 const report=document.getElementById("report"), modalHost=document.getElementById("modalHost");
 let sand=[],pyramid=[],modalOpen=false,dragging=false,hintState={signature:"",level:0},keyboardPick=null,animationInProgress=false,activeTouch=false,layoutSwapped=false;
+const partLabels={common:"Постоянное",day:"По дню",action:"Действие"};
+
+function serviceParts(parts, preview=false){
+ const list=document.createElement("ol");list.className="service-parts";
+ parts.forEach(part=>{
+  const row=document.createElement("li");row.dataset.kind=part.kind;
+  const title=document.createElement("span");title.textContent=part.name;
+  if(preview){row.append(title);list.append(row);return}
+  const trigger=document.createElement("button");trigger.type="button";trigger.className="service-part-button";
+  trigger.setAttribute("aria-expanded","false");
+  const badge=document.createElement("small");badge.textContent=partLabels[part.kind]||partLabels.common;
+  trigger.append(title,badge);
+  const info=document.createElement("div");info.className="service-part-info";info.hidden=true;
+  info.textContent=part.explanation;
+  if(part.when){
+   const detail=document.createElement("p");detail.textContent="Когда бывает: "+part.when;info.append(detail);
+  }
+  if(part.source){
+   const link=document.createElement("a");link.href=part.source;link.target="_blank";link.rel="noopener";
+   link.textContent="Открыть в книге";info.append(document.createTextNode(" "),link);
+  }
+  let pinned=false;
+  function show(value){info.hidden=!value;trigger.setAttribute("aria-expanded",String(value))}
+  trigger.addEventListener("click",()=>{pinned=!pinned;show(pinned)});
+  row.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse")show(true)});
+  row.addEventListener("pointerleave",event=>{if(event.pointerType==="mouse"&&!pinned&&!trigger.matches(":focus-visible")&&!info.contains(document.activeElement))show(false)});
+  trigger.addEventListener("focus",()=>{if(trigger.matches(":focus-visible"))show(true)});
+  row.addEventListener("focusout",event=>{if(!pinned&&!row.contains(event.relatedTarget)&&!row.matches(":hover"))show(false)});
+  row.addEventListener("keydown",event=>{if(event.key==="Escape"&&!info.hidden){event.preventDefault();pinned=false;trigger.focus();show(false)}});
+  row.append(trigger,info);list.append(row);
+ });
+ return list;
+}
+
+function attachMove(handle){
+ handle.addEventListener("pointerdown",pointerStart);
+ handle.addEventListener("touchstart",touchStart,{passive:true});
+ handle.addEventListener("keydown",keyboardStart);
+}
+
+function renderServiceCard(brick,item,zone){
+ brick.classList.add("service-brick");
+ const bar=document.createElement("div");bar.className="service-card-bar";
+ const handle=document.createElement("button");handle.type="button";handle.className="service-handle";
+ handle.textContent=item.name;handle.setAttribute("aria-label",item.name+". Открыть или выбрать для переноса");
+ attachMove(handle);
+ const transfer=document.createElement("button");transfer.type="button";transfer.className="service-transfer";
+ transfer.textContent=zone==="sand"?"В Пирамиду":"Вернуть";
+ transfer.setAttribute("aria-label",transfer.textContent+": "+item.name);
+ transfer.addEventListener("click",()=>{
+  const target=zone==="sand"?"pyramid":"sand";
+  moveItem(item.id,target,target==="pyramid"?pyramid.length:sand.length);
+  focusService(item.id);
+ });
+ bar.append(handle,transfer);
+ brick.append(bar,serviceParts(item.parts));
+}
+
+function focusService(id){
+ const card=[...root.querySelectorAll(".service-brick")].find(node=>node.dataset.id===id);
+ card?.querySelector(".service-handle")?.focus({preventScroll:true});
+}
+
+function makeGhost(id,brick){
+ const item=dataById.get(id);
+ const ghost=document.createElement("div");ghost.className="ghost";ghost.setAttribute("aria-hidden","true");ghost.inert=true;
+ if(serviceMode){
+  ghost.classList.add("service-ghost");
+  const title=document.createElement("strong");title.textContent=item.name;
+  ghost.append(title,serviceParts(item.parts,true));
+  ghost.style.width=Math.min(window.innerWidth-14,Math.max(216,brick.getBoundingClientRect().width))+"px";
+ }else{
+  ghost.textContent=item.name;ghost.style.width=brick.getBoundingClientRect().width+"px";
+ }
+ document.body.append(ghost);
+ return ghost;
+}
+
+function positionGhost(ghost,x,y){
+ const left=x-ghost.offsetWidth/2, top=y-15;
+ ghost.style.left=(serviceMode?Math.max(7,Math.min(left,innerWidth-ghost.offsetWidth-7)):left)+"px";
+ ghost.style.top=(serviceMode?Math.max(7,Math.min(top,innerHeight-ghost.offsetHeight-7)):top)+"px";
+}
+
 function shuffled(values){let a=[...values];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function validSaved(s){return !!s&&Array.isArray(s.sand)&&Array.isArray(s.pyramid)&&[...s.sand,...s.pyramid].length===DATA.length&&new Set([...s.sand,...s.pyramid]).size===DATA.length&&[...s.sand,...s.pyramid].every(x=>dataById.has(x))}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify({sand,pyramid,layoutSwapped}));document.getElementById("saveStatus").textContent="Сохранено на этом устройстве"}catch(e){document.getElementById("saveStatus").textContent="Сохранение недоступно"}}
 function init(){let restored;try{restored=JSON.parse(localStorage.getItem(storageKey))}catch(e){}if(validSaved(restored)){sand=restored.sand;pyramid=restored.pyramid;layoutSwapped=restored.layoutSwapped===true}else{pyramid=isDiagnostic?[...START_PYRAMID]:[];sand=shuffled(DATA.map(x=>x.id).filter(id=>!pyramid.includes(id)));markChecked(false);persist()}applyLayout();render()}
 function render(keepScroll=true){const leftScroll=sandNode.scrollTop,rightScroll=pyramidNode.scrollTop;sandNode.replaceChildren();pyramidNode.replaceChildren();
  for(const [node,arr,zone] of [[sandNode,sand,"sand"],[pyramidNode,pyramid,"pyramid"]]){
-  if(!arr.length){let e=document.createElement("div");e.className="placeholder";e.textContent=zone==="sand"?(isDiagnostic?"Запасные кирпичики использованы":"Все кирпичики перенесены"):(isDiagnostic?"Пирамида пуста":"Перенесите кирпичик сюда");node.append(e)}
-  arr.forEach(id=>{const item=dataById.get(id),brick=document.createElement("div");brick.className="brick";brick.dataset.id=id;brick.dataset.zone=zone;brick.tabIndex=0;brick.setAttribute("role","button");brick.setAttribute("aria-label",item.name+", открыть или удержать для переноса");brick.title=item.name;
-   const label=document.createElement("span");label.textContent=item.name;brick.append(label);
-   brick.addEventListener("pointerdown",pointerStart);brick.addEventListener("touchstart",touchStart,{passive:true});brick.addEventListener("keydown",keyboardStart);
+  if(!arr.length){let e=document.createElement("div");e.className="placeholder";e.textContent=serviceMode?(zone==="sand"?"Все карточки перенесены":"Перенесите карточку службы сюда"):zone==="sand"?(isDiagnostic?"Запасные кирпичики использованы":"Все кирпичики перенесены"):(isDiagnostic?"Пирамида пуста":"Перенесите кирпичик сюда");node.append(e)}
+  arr.forEach(id=>{const item=dataById.get(id),brick=document.createElement("div");brick.className="brick";brick.dataset.id=id;brick.dataset.zone=zone;
+   if(serviceMode)renderServiceCard(brick,item,zone);
+   else{
+    brick.tabIndex=0;brick.setAttribute("role","button");brick.setAttribute("aria-label",item.name+", открыть или удержать для переноса");brick.title=item.name;
+    const label=document.createElement("span");label.textContent=item.name;brick.append(label);attachMove(brick);
+   }
    node.append(brick)
   })
  }
- document.getElementById("sandCount").textContent=sand.length+" кирпичиков";
+ document.getElementById("sandCount").textContent=serviceMode?"Карточек: "+sand.length:sand.length+" кирпичиков";
  document.getElementById("pyramidCount").textContent=isDiagnostic?pyramid.length+" кирпичиков":pyramid.length+" из "+required.length+" основных";
  if(keepScroll){sandNode.scrollTop=leftScroll;pyramidNode.scrollTop=rightScroll}
 }
@@ -70,13 +179,27 @@ function showReport(title,lines,type=""){report.className="report "+type;report.
 function modalFor(id){const item=dataById.get(id);if(!item)return;modalOpen=true;const previous=document.activeElement;const shade=document.createElement("div");shade.className="shade";shade.setAttribute("role","presentation");const card=document.createElement("section");card.className="detail";card.tabIndex=-1;card.setAttribute("role","dialog");card.setAttribute("aria-modal","true");card.setAttribute("aria-label",item.name);
  const h=document.createElement("h2");h.textContent=item.name;card.append(h);
  const p=document.createElement("p");p.textContent=item.detail;card.append(p);
+ if(serviceMode){
+  const closeButton=document.createElement("button");closeButton.type="button";closeButton.className="smallbtn";closeButton.textContent="Закрыть";
+  closeButton.addEventListener("click",close);card.append(closeButton);
+  card.append(serviceParts(item.parts));
+ }
  if(item.why){const h3=document.createElement("h3");h3.textContent="Место в последовательности";card.append(h3);const q=document.createElement("p");q.textContent=item.why;card.append(q)}
  const h3=document.createElement("h3");h3.textContent="Учебные материалы";card.append(h3);
  const links=document.createElement("p");const a=document.createElement("a");a.href=SOURCE;a.textContent="Образец преподавателя";a.target="_blank";a.rel="noopener";links.append(a,document.createTextNode(" · "));const l=document.createElement("a");l.href=L3;l.textContent="Подробный ответ L3";l.target="_blank";l.rel="noopener";links.append(l);card.append(links);
  const fine=document.createElement("p");fine.className="muted";fine.textContent="Прокрутите содержимое, если оно длинное. Для закрытия нажмите вне карточки.";card.append(fine);
  shade.append(card);modalHost.append(shade);card.focus();
  function close(){shade.remove();modalOpen=false;document.removeEventListener("keydown",onKey);if(previous&&previous.isConnected)previous.focus({preventScroll:true})}
- function onKey(e){if(e.key==="Escape"){e.preventDefault();close()}else if(e.key==="Tab"){e.preventDefault();card.focus()}}
+ function onKey(e){
+  if(e.key==="Escape"){e.preventDefault();close()}
+  else if(e.key==="Tab"){
+   if(!serviceMode){e.preventDefault();card.focus();return}
+   const items=[...card.querySelectorAll("button,a[href]")].filter(node=>!node.closest("[hidden]"));
+   const first=items[0],last=items[items.length-1],active=document.activeElement;
+   if(e.shiftKey&&(active===first||active===card)){e.preventDefault();last?.focus()}
+   if(!e.shiftKey&&active===last){e.preventDefault();first?.focus()}
+  }
+ }
  shade.addEventListener("pointerdown",e=>{if(e.target===shade)close()});document.addEventListener("keydown",onKey)
 }
 function moveItem(id,targetZone,index,fromDrag=false){clearButtonFeedback();const from=sand.includes(id)?sand:pyramid;const to=targetZone==="sand"?sand:pyramid;let at=from.indexOf(id);if(at<0)return;from.splice(at,1);if(to===from&&!fromDrag&&index>at)index--;index=Math.max(0,Math.min(index,to.length));to.splice(index,0,id);markChecked(false);hintState={signature:"",level:0};persist();render();document.getElementById("saveStatus").textContent="Сборка сохранена"}
@@ -84,16 +207,15 @@ function closestInsertion(node,y,ignoreId){const bricks=[...node.querySelectorAl
 function touchStart(e){
  if(modalOpen||dragging||activeTouch||e.touches.length!==1)return;
  activeTouch=true;
- const brick=e.currentTarget,id=brick.dataset.id,first=e.touches[0],finger=first.identifier;
+ const brick=e.currentTarget.closest(".brick"),id=brick.dataset.id,first=e.touches[0],finger=first.identifier;
  const downX=first.clientX,downY=first.clientY;
  let held=false,aborted=false,ghost=null,lastX=downX,lastY=downY,scrollFrame=0;
- let timer=window.setTimeout(()=>{if(aborted||!brick.isConnected)return;held=true;dragging=true;brick.classList.add("drag-source");ghost=document.createElement("div");ghost.className="ghost";ghost.textContent=dataById.get(id).name;ghost.style.width=brick.getBoundingClientRect().width+"px";document.body.append(ghost);position(lastX,lastY);scrollFrame=requestAnimationFrame(scrollNearEdge)},245);
- function position(x,y){if(!ghost)return;ghost.style.left=(x-ghost.offsetWidth/2)+"px";ghost.style.top=(y-15)+"px"}
+ let timer=window.setTimeout(()=>{if(aborted||!brick.isConnected)return;held=true;dragging=true;brick.classList.add("drag-source");ghost=makeGhost(id,brick);positionGhost(ghost,lastX,lastY);scrollFrame=requestAnimationFrame(scrollNearEdge)},245);
  function fingerIn(list){for(let i=0;i<list.length;i++)if(list[i].identifier===finger)return list[i];return null}
  function targetAt(x){const l=sandNode.getBoundingClientRect(),r=pyramidNode.getBoundingClientRect();if(x>=l.left&&x<=l.right)return sandNode;if(x>=r.left&&x<=r.right)return pyramidNode;return null}
  function scrollNearEdge(){scrollFrame=0;if(!held)return;const node=targetAt(lastX);if(node){const r=node.getBoundingClientRect();if(lastY<r.top+40&&lastY>=r.top-20)node.scrollTop-=9;else if(lastY>r.bottom-40&&lastY<=r.bottom+20)node.scrollTop+=9}scrollFrame=requestAnimationFrame(scrollNearEdge)}
  function cleanup(){window.clearTimeout(timer);if(scrollFrame)cancelAnimationFrame(scrollFrame);document.removeEventListener("touchmove",move);document.removeEventListener("touchend",end);document.removeEventListener("touchcancel",cancel);if(ghost)ghost.remove();brick.classList.remove("drag-source");dragging=false;activeTouch=false}
- function move(ev){if(ev.touches.length!==1){cleanup();return}const t=fingerIn(ev.touches);if(!t)return;lastX=t.clientX;lastY=t.clientY;if(!held){if(Math.hypot(lastX-downX,lastY-downY)>9){aborted=true;window.clearTimeout(timer)}return}if(ev.cancelable)ev.preventDefault();position(lastX,lastY)}
+ function move(ev){if(ev.touches.length!==1){cleanup();return}const t=fingerIn(ev.touches);if(!t)return;lastX=t.clientX;lastY=t.clientY;if(!held){if(Math.hypot(lastX-downX,lastY-downY)>9){aborted=true;window.clearTimeout(timer)}return}if(ev.cancelable)ev.preventDefault();positionGhost(ghost,lastX,lastY)}
  function end(ev){const t=fingerIn(ev.changedTouches);if(!t)return;const active=held,x=t.clientX,y=t.clientY;cleanup();if(!active){if(!aborted){if(ev.cancelable)ev.preventDefault();modalFor(id)}return}if(ev.cancelable)ev.preventDefault();const node=targetAt(x);if(!node)return;moveItem(id,node===sandNode?"sand":"pyramid",closestInsertion(node,y,id),true)}
  function cancel(ev){if(fingerIn(ev.changedTouches))cleanup()}
  document.addEventListener("touchmove",move,{passive:false});document.addEventListener("touchend",end,{passive:false});document.addEventListener("touchcancel",cancel,{passive:true});
@@ -101,16 +223,15 @@ function touchStart(e){
 function zoneAtX(x){const a=sandNode.getBoundingClientRect(),b=pyramidNode.getBoundingClientRect();if(x>=a.left&&x<=a.right)return "sand";if(x>=b.left&&x<=b.right)return "pyramid";return null}
 function applyLayout(){document.getElementById("gameBoard").classList.toggle("swapped",layoutSwapped);document.getElementById("swapBtn").setAttribute("aria-pressed",String(layoutSwapped))}
 document.getElementById("swapBtn").addEventListener("click",()=>{layoutSwapped=!layoutSwapped;applyLayout();persist()});
-function pointerStart(e){if(e.pointerType==="touch"&&"ontouchstart" in window)return;if(modalOpen||dragging||e.button!==0)return;const brick=e.currentTarget;const id=brick.dataset.id;const downX=e.clientX,downY=e.clientY;let held=false,aborted=false,ghost=null,lastX=downX,lastY=downY;let timer=window.setTimeout(()=>{if(aborted)return;held=true;dragging=true;brick.classList.add("drag-source");ghost=document.createElement("div");ghost.className="ghost";ghost.textContent=dataById.get(id).name;ghost.style.width=brick.getBoundingClientRect().width+"px";document.body.append(ghost);position(lastX,lastY);},245);
- function position(x,y){if(!ghost)return;ghost.style.left=(x-ghost.offsetWidth/2)+"px";ghost.style.top=(y-15)+"px"}
+function pointerStart(e){if(e.pointerType==="touch"&&"ontouchstart" in window)return;if(modalOpen||dragging||e.button!==0)return;const brick=e.currentTarget.closest(".brick");const id=brick.dataset.id;const downX=e.clientX,downY=e.clientY;let held=false,aborted=false,ghost=null,lastX=downX,lastY=downY;let timer=window.setTimeout(()=>{if(aborted||!brick.isConnected)return;held=true;dragging=true;brick.classList.add("drag-source");ghost=makeGhost(id,brick);positionGhost(ghost,lastX,lastY);},245);
  function cleanup(){window.clearTimeout(timer);document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",cancel);if(ghost)ghost.remove();brick.classList.remove("drag-source");dragging=false}
- function move(ev){lastX=ev.clientX;lastY=ev.clientY;if(!held&&Math.hypot(lastX-downX,lastY-downY)>9){aborted=true;clearTimeout(timer);return}if(!held)return;ev.preventDefault();position(lastX,lastY);const target=zoneAtX(lastX);if(!target)return;const node=target==="sand"?sandNode:pyramidNode;if(ev.clientY<node.getBoundingClientRect().top+35)node.scrollTop-=10;if(ev.clientY>node.getBoundingClientRect().bottom-35)node.scrollTop+=10}
+ function move(ev){lastX=ev.clientX;lastY=ev.clientY;if(!held&&Math.hypot(lastX-downX,lastY-downY)>9){aborted=true;clearTimeout(timer);return}if(!held)return;ev.preventDefault();positionGhost(ghost,lastX,lastY);const target=zoneAtX(lastX);if(!target)return;const node=target==="sand"?sandNode:pyramidNode;if(ev.clientY<node.getBoundingClientRect().top+35)node.scrollTop-=10;if(ev.clientY>node.getBoundingClientRect().bottom-35)node.scrollTop+=10}
  function end(ev){const active=held,x=ev.clientX,y=ev.clientY;cleanup();if(!active){if(!aborted)modalFor(id);return}const l=sandNode.getBoundingClientRect(),r=pyramidNode.getBoundingClientRect();let zone=(x>r.left&&x<r.right)?"pyramid":(x>l.left&&x<l.right)?"sand":null;if(!zone)return;const node=zone==="sand"?sandNode:pyramidNode;moveItem(id,zone,closestInsertion(node,y,id),true)}
  function cancel(){cleanup()}
  document.addEventListener("pointermove",move,{passive:false});document.addEventListener("pointerup",end);document.addEventListener("pointercancel",cancel);
 }
-function keyboardStart(e){const id=e.currentTarget.dataset.id;if(e.key==="Enter"&&!keyboardPick){e.preventDefault();modalFor(id);return}if(e.key===" "){e.preventDefault();keyboardPick={id,zone:"pyramid",index:pyramid.length};showReport("Клавиатурный перенос",["Нажмите стрелки вверх/вниз для выбора места, стрелки влево/вправо для столбца, Enter для вставки, Esc для отмены."])}}
-document.addEventListener("keydown",e=>{if(!keyboardPick||modalOpen)return;const k=keyboardPick;if(e.key==="Escape"){keyboardPick=null;showReport("Перенос отменён",["Кирпичики остались на своих местах."]);return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Enter"].includes(e.key)){e.preventDefault();if(e.key==="ArrowLeft")k.zone="sand";if(e.key==="ArrowRight")k.zone="pyramid";if(e.key==="ArrowUp")k.index=Math.max(0,k.index-1);if(e.key==="ArrowDown")k.index=Math.min((k.zone==="sand"?sand:pyramid).length,k.index+1);if(e.key==="Enter"){moveItem(k.id,k.zone,k.index);keyboardPick=null;showReport("Кирпичик перемещён",["Проверьте порядок или продолжайте сборку."])}else showReport("Место вставки",["Столбец: "+(k.zone==="sand"?"Песочница":"Пирамида")+", позиция: "+(k.index+1)])}});
+function keyboardStart(e){const id=e.currentTarget.closest(".brick").dataset.id;if(e.key==="Enter"&&!keyboardPick){e.preventDefault();modalFor(id);return}if(e.key===" "){e.preventDefault();keyboardPick={id,zone:"pyramid",index:pyramid.length};showReport("Клавиатурный перенос",["Нажмите стрелки вверх/вниз для выбора места, стрелки влево/вправо для столбца, Enter для вставки, Esc для отмены."])}}
+document.addEventListener("keydown",e=>{if(!keyboardPick||modalOpen)return;const k=keyboardPick;if(e.key==="Escape"){keyboardPick=null;showReport("Перенос отменён",["Карточки остались на своих местах."]);return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Enter"].includes(e.key)){e.preventDefault();if(e.key==="ArrowLeft")k.zone=serviceMode&&layoutSwapped?"pyramid":"sand";if(e.key==="ArrowRight")k.zone=serviceMode&&layoutSwapped?"sand":"pyramid";if(e.key==="ArrowUp")k.index=Math.max(0,k.index-1);if(e.key==="ArrowDown")k.index=Math.min((k.zone==="sand"?sand:pyramid).length,k.index+1);if(e.key==="Enter"){moveItem(k.id,k.zone,k.index);keyboardPick=null;if(serviceMode)focusService(k.id);showReport(serviceMode?"Карточка перемещена":"Кирпичик перемещён",["Проверьте порядок или продолжайте сборку."])}else showReport("Место вставки",["Столбец: "+(k.zone==="sand"?"Песочница":"Пирамида")+", позиция: "+(k.index+1)])}});
 function diagnose(){const present=new Set(pyramid),missing=required.filter(id=>!present.has(id)),extra=pyramid.filter(id=>dataById.get(id).extra),actual=pyramid.filter(id=>!dataById.get(id).extra);
  // LIS: minimum number of displaced items in the present required sequence.
  const indices=actual.map(id=>required.indexOf(id)),n=indices.length,dp=Array(n).fill(1),parent=Array(n).fill(-1);let best=0;
@@ -126,7 +247,8 @@ document.getElementById("checkBtn").addEventListener("click",()=>{
  const d=diagnose();
  markChecked(d.correct);
  if(d.correct){
-   showReport(isDiagnostic?"Учебная последовательность восстановлена":"Порядок учебного образца собран верно",
+   if(serviceMode)showReport("Порядок суток собран верно",[game.successText,...game.explain],"good");
+   else showReport(isDiagnostic?"Учебная последовательность восстановлена":"Порядок учебного образца собран верно",
     [game.successText, isDiagnostic?
     "Это учебная самопроверка, а не аттестованный автоматический экзаменационный ключ. Содержание молитв и история требуют отдельного ответа.":
     "Это самопроверка последовательности, а не официальный допуск: объяснение молитв, уставные детали и история оцениваются отдельно."],"good");
@@ -145,7 +267,7 @@ function hintProblem(){
   return{kind:"extra",id,signature:"extra:"+id,lines:[
    game.hintExtra,
    (isDiagnostic?"Откройте описание «":"Обратите внимание на кирпичик «")+dataById.get(id).name+"».",
-   isDiagnostic?"Этот элемент в выбранном обычном случае не нужен. Верните его в Песочницу.":"Этот кирпичик относится к другому этапу Литургии. Верните его в Песочницу."
+   serviceMode?"Для этих суток действует другое условие. Верните карточку в Песочницу.":isDiagnostic?"Этот элемент в выбранном обычном случае не нужен. Верните его в Песочницу.":"Этот кирпичик относится к другому этапу Литургии. Верните его в Песочницу."
   ]};
  }
  if(d.missing.length){
@@ -153,7 +275,7 @@ function hintProblem(){
    before=required.slice(0,idx).reverse().find(x=>pyramid.includes(x)),
    after=required.slice(idx+1).find(x=>pyramid.includes(x));
   return{kind:"missing",id,signature:"missing:"+id,lines:[
-   isDiagnostic?"Не все молитвы и песнопения представлены в Пирамиде.":"Пирамида пока неполна. Проверьте недостающий этап в Песочнице.",
+   serviceMode?game.hintMissing:isDiagnostic?"Не все молитвы и песнопения представлены в Пирамиде.":"Пирамида пока неполна. Проверьте недостающий этап в Песочнице.",
    (isDiagnostic?"Отыщите в Песочнице «":"Найдите кирпичик «")+dataById.get(id).name+"».",
    "Его место: "+(before?"после «"+dataById.get(before).name+"»":after?"перед «"+dataById.get(after).name+"»":"в начале")+(after&&before?" и перед «"+dataById.get(after).name+"»":"")+". Перенесите самостоятельно."
   ]};
@@ -217,7 +339,7 @@ function examSequenceNavigation(){
 
 function shuffleVisual(){if(modalOpen||dragging||animationInProgress||sand.length<2||document.hidden)return;const i=Math.floor(Math.random()*sand.length),j=Math.floor(Math.random()*sand.length);if(i===j)return;animationInProgress=true;const before=new Map([...sandNode.querySelectorAll(".brick")].map(n=>[n.dataset.id,n.getBoundingClientRect().top]));[sand[i],sand[j]]=[sand[j],sand[i]];persist();render();if(matchMedia("(prefers-reduced-motion: reduce)").matches){animationInProgress=false;return}
  const els=[...sandNode.querySelectorAll(".brick")];els.forEach(el=>{let dy=before.get(el.dataset.id)-el.getBoundingClientRect().top;el.style.transition="none";el.style.transform="translateY("+dy+"px)"});requestAnimationFrame(()=>requestAnimationFrame(()=>{els.forEach(el=>{el.style.transition="transform 1s ease-in-out";el.style.transform="translateY(0)"})}));setTimeout(()=>animationInProgress=false,1050)}
-setInterval(shuffleVisual,4200);
+if(!serviceMode)setInterval(shuffleVisual,4200);
 init();
 examSequenceNavigation();
 

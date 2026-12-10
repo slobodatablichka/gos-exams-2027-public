@@ -1,0 +1,137 @@
+.service-assembly { --part-common: #526647; --part-day: #8d352a; --part-action: #71592e; }
+.service-assembly .service-case-title { margin: .85rem 0 .25rem; font-size: clamp(1.2rem, 3vw, 1.65rem); }
+.service-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .6rem 0;
+}
+.service-cases a, .service-comparison a {
+  padding: .38rem .63rem;
+  border: 1px solid var(--k-line);
+  border-radius: 4px;
+  color: var(--k-red);
+  background: var(--k-card);
+  text-decoration: none;
+}
+.service-cases [aria-current="page"], .service-comparison [aria-current="page"] {
+  border-color: var(--k-red);
+  color: white;
+  background: var(--k-red);
+}
+.service-comparison a { display: inline-block; }
+.service-condition, .service-instructions { margin: .45rem 0; max-width: 77ch; line-height: 1.4; }
+.service-condition { font-size: 1rem; }
+.service-instructions, .service-controls { font-size: .9rem; }
+.service-controls summary { cursor: pointer; }
+.service-controls p { max-width: 77ch; line-height: 1.5; }
+.service-assembly .board .scroll { padding-inline: .35rem; }
+.service-assembly .brick.service-brick {
+  display: block;
+  height: auto;
+  min-width: 0;
+  margin: .55rem 0;
+  padding: 0;
+  cursor: default;
+  white-space: normal;
+  user-select: auto;
+  line-height: 1.26;
+}
+.service-assembly .brick.service-brick span {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.service-card-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .2rem .4rem;
+  padding: .42rem .5rem;
+  border-block-end: 1px solid var(--k-line);
+  background: var(--k-soft);
+}
+.service-handle, .service-transfer, .service-part-button { color: inherit; font: inherit; }
+.service-handle {
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: .27rem 0;
+  border: 0;
+  color: var(--k-dark);
+  background: transparent;
+  cursor: grab;
+  text-align: start;
+  font-size: 1rem;
+  font-weight: 700;
+  touch-action: pan-y;
+  user-select: none;
+}
+.service-transfer {
+  min-height: 27px;
+  padding: .15rem .4rem;
+  border: 1px solid var(--k-line);
+  border-radius: 3px;
+  background: var(--k-card);
+  color: var(--k-dark);
+  cursor: pointer;
+  font-size: .81rem;
+}
+.service-assembly :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--k-red);
+  outline-offset: 2px;
+}
+.service-parts { margin: 0; padding: 0; list-style: none; }
+.detail .service-parts { margin-block: .7rem; }
+.service-part-button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .22rem .48rem;
+  width: 100%;
+  min-height: 27px;
+  padding: .33rem .42rem;
+  border: 0;
+  border-inline-start: 3px solid var(--part-common);
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+  font-size: .88rem;
+  line-height: 1.24;
+}
+.service-parts li + li { border-block-start: 1px solid #e6dece; }
+.service-part-button small { flex: 0 0 auto; color: var(--part-common); font-size: .73rem; }
+[data-kind="day"] > .service-part-button { border-inline-start-color: var(--part-day); }
+[data-kind="day"] > .service-part-button small { color: var(--part-day); }
+[data-kind="action"] > .service-part-button { border-inline-start-color: var(--part-action); }
+[data-kind="action"] > .service-part-button small { color: var(--part-action); }
+.service-part-button[aria-expanded="true"] { background: #f0e5d7; }
+.service-part-info {
+  padding: .4rem .5rem;
+  background: #f7f1e7;
+  font-size: .84rem;
+  line-height: 1.34;
+}
+.service-part-info p { margin: .28rem 0 0; }
+.detail .service-part-button { --part-common: #526647; --part-day: #8d352a; --part-action: #71592e; }
+.detail .service-part-button small { color: var(--k-muted); }
+.service-ghost {
+  height: auto;
+  max-height: calc(100dvh - 14px);
+  padding: .4rem .55rem;
+  overflow: auto;
+  white-space: normal;
+  line-height: 1.19;
+  font-size: .75rem;
+}
+.service-ghost strong { display: block; margin-block-end: .25rem; }
+.service-ghost .service-parts li { padding: .09rem 0; border: 0; }
+@media (max-width: 540px) {
+  .service-case-title { margin-block-start: .6rem; }
+  .service-assembly .board .scroll { padding-inline: .2rem; }
+  .service-card-bar { padding: .22rem .38rem; }
+  .service-handle { font-size: .93rem; }
+  .service-part-button { flex-wrap: wrap; font-size: .83rem; }
+  .service-part-button small { font-size: .7rem; }
+}

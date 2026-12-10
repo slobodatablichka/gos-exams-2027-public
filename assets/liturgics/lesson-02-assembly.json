@@ -1,0 +1,2461 @@
+{
+  "schema": 1,
+  "cases": {
+    "weekday": {
+      "case_id": "lesson02-weekday",
+      "version": "lesson02-weekday-v1",
+      "question": 1,
+      "title": "Будний день периода Октоиха",
+      "condition": "Седмичный день, один святой без знака, особых совпадений нет. В учебной сборке назначена полная Литургия.",
+      "source": "02.html#lesson-02-weekday",
+      "l3": "../../q01-l3.html",
+      "order": [
+        "ferial-vespers",
+        "small-compline",
+        "midnight",
+        "ferial-matins",
+        "weekday-h1",
+        "weekday-h3",
+        "weekday-h6",
+        "chrysostom",
+        "weekday-h9"
+      ],
+      "extra": [
+        "great-compline",
+        "presanctified"
+      ],
+      "successText": "Вечерня открывает день. Девятый час стоит у следующей вечерней границы.",
+      "explain": [
+        "Почему девятый час оказался в конце ряда?",
+        "По каким словам вы узнаёте вечерний псалом и из каких книг берёте стихиры на нём?"
+      ],
+      "hintMissing": "Сверьте границу дня с суточной схемой. Что стоит в начале, а что у следующей вечерни?",
+      "hintExtra": "В условии дан обычный будний день Октоиха. Вспомните, какому периоду принадлежит лишняя служба.",
+      "assessment": "training_check"
+    },
+    "sunday": {
+      "case_id": "lesson02-sunday",
+      "version": "lesson02-sunday-v1",
+      "question": 2,
+      "title": "Воскресенье периода Октоиха",
+      "condition": "Учебное воскресенье 1 сентября по церковному календарю. Индикт и память преподобного Симеона Столпника, глас 1, храм Успения Богородицы. Соберите уставный ряд с малой вечерней.",
+      "source": "02.html#lesson-02-sunday",
+      "l3": "../../q02-l3.html",
+      "order": [
+        "small-vespers-indiction",
+        "indiction-vigil",
+        "indiction-h3",
+        "indiction-h6",
+        "chrysostom",
+        "indiction-h9"
+      ],
+      "extra": [
+        "small-compline",
+        "midnight",
+        "weekday-h1"
+      ],
+      "successText": "Малая вечерня предваряет бдение. Первый час входит в бдение, третий и шестой часы стоят перед полной Литургией.",
+      "explain": [
+        "Назовите службы внутри бдения и объясните место первого часа.",
+        "Как из условия об индикте узнаём число и книги стихир на «Господи, воззвах»?"
+      ],
+      "hintMissing": "Откройте состав бдения. Какой час уже указан внутри и какие часы остаются за его пределами?",
+      "hintExtra": "Проверьте, какие службы уже соединены в бдение. Повечерие и полунощница в этом уставном порядке отдельно не совершаются.",
+      "assessment": "training_check"
+    },
+    "wednesday": {
+      "case_id": "lesson02-wednesday",
+      "version": "lesson02-wednesday-v1",
+      "question": 5,
+      "title": "Среда второй седмицы Великого поста",
+      "condition": "Среда второй седмицы Постной Триоди без полиелея и праздничного совпадения. Начните со службы накануне. Завершите связью среды со следующей вечерней.",
+      "source": "02.html#lesson-02-wednesday",
+      "l3": "../../q05-l3.html",
+      "order": [
+        "wednesday-eve",
+        "great-compline",
+        "post-midnight",
+        "wednesday-matins",
+        "wednesday-h1",
+        "wednesday-h3",
+        "wednesday-h6",
+        "wednesday-h9",
+        "typica",
+        "presanctified"
+      ],
+      "extra": [
+        "chrysostom",
+        "tuesday-ending"
+      ],
+      "successText": "После часов среды стоят изобразительны. Вечерня с ЛПД находится на переходе к четвергу, а уставное назначение ЛПД относится к среде.",
+      "explain": [
+        "Почему изобразительны должны стоять после девятого часа?",
+        "Почему вечерня соединена с ЛПД именно в этом случае? Объясните, когда освящены Дары."
+      ],
+      "hintMissing": "Пройдите ряд от утрени через все четыре часа и проверьте, что следует за девятым.",
+      "hintExtra": "Сверьте назначение Литургии для обычной среды второй седмицы с Постной Триодью.",
+      "assessment": "training_check"
+    },
+    "orthodoxy": {
+      "case_id": "lesson02-orthodoxy",
+      "version": "lesson02-orthodoxy-v1",
+      "question": 2,
+      "title": "Первое воскресенье Великого поста",
+      "condition": "Торжество Православия без дополнительных праздничных совпадений. Соберите уставный воскресный ряд с малой вечерней.",
+      "source": "02.html#lesson-02-orthodoxy",
+      "l3": "../../q02-l3.html",
+      "order": [
+        "small-vespers-orthodoxy",
+        "orthodoxy-vigil",
+        "orthodoxy-h3",
+        "orthodoxy-h6",
+        "basil",
+        "orthodoxy-h9"
+      ],
+      "extra": [
+        "chrysostom",
+        "presanctified",
+        "weekday-h1"
+      ],
+      "successText": "Воскресный строй бдения сохранён. Постная Триодь даёт особые песнопения, а на Литургии служат чин святителя Василия Великого.",
+      "explain": [
+        "Какие стихиры великой вечерни берут из Октоиха, а какие из Триоди?",
+        "Покажите, почему в первое воскресенье поста выбрана Литургия Василия Великого."
+      ],
+      "hintMissing": "Сверьте воскресную статью Постной Триоди. Какая Литургия назначена после часов?",
+      "hintExtra": "Сравните этот воскресный день со средой. Найдите уставное название Литургии для воскресенья.",
+      "assessment": "training_check"
+    },
+    "tuesday": {
+      "case_id": "lesson02-tuesday",
+      "version": "lesson02-tuesday-v1",
+      "question": 5,
+      "title": "Вторник второй седмицы · сопоставление со средой",
+      "condition": "Обычный вторник второй седмицы Постной Триоди без полиелея и праздничного совпадения. Проследите, что сохранится при изменении дня.",
+      "source": "02.html#lesson-02-wednesday",
+      "l3": "../../q05-l3.html",
+      "order": [
+        "tuesday-eve",
+        "great-compline",
+        "post-midnight",
+        "tuesday-matins",
+        "tuesday-h1",
+        "tuesday-h3",
+        "tuesday-h6",
+        "tuesday-h9",
+        "typica",
+        "tuesday-ending"
+      ],
+      "extra": [
+        "presanctified",
+        "chrysostom"
+      ],
+      "successText": "Изобразительны занимают то же место, что в среду. Завершающая ряд вечерня совершается без ЛПД.",
+      "explain": [
+        "Какую службу после девятого часа сохраняем в обоих случаях?",
+        "Как изменится последний блок, если вторник заменить средой?"
+      ],
+      "hintMissing": "Сначала поставьте часы и изобразительны, затем сверьте рубрику вторника вечером.",
+      "hintExtra": "Для обычного вторника второй седмицы проверьте последование отдельной вечерни в Постной Триоди.",
+      "assessment": "training_check"
+    }
+  },
+  "cards": {
+    "ferial-vespers": {
+      "name": "Вседневная вечерня",
+      "detail": "Седмичный день периода Октоиха, один святой без знака. Здесь начинаются новые сутки.",
+      "why": "Покажите на карточке псалом, затем положенные на его стихах песнопения дня.",
+      "parts": [
+        {
+          "name": "Обычное начало и псалом 103",
+          "kind": "common",
+          "explanation": "Начинаем с благословения. Псалом 103 прославляет Бога за сотворение мира.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Великая ектения",
+          "kind": "common",
+          "explanation": "В храме её узнают по призыву молиться Господу с миром.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Кафизма и малая ектения",
+          "kind": "common",
+          "explanation": "Кафизма — раздел Псалтири. Её назначение читают по Типикону.",
+          "source": "../../library/index.html?book=typikon&section=index_split_010.xhtml",
+          "when": "В данном образце берём обычную буднюю вечерню с кафизмой."
+        },
+        {
+          "name": "«Господи, воззвах»",
+          "kind": "common",
+          "explanation": "Первые слова 140-го псалма. Кадильный дым помогает вспомнить образ вечерней молитвы.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Стихиры на шесть",
+          "kind": "day",
+          "explanation": "Три стихиры из Октоиха и три из Минеи. На «Слава» проверяют указание Минеи, на «И ныне» — Богородичен по уставу.",
+          "source": "../../examples/q01.html",
+          "when": "Для одного святого без знака в данном буднем образце."
+        },
+        {
+          "name": "«Свете тихий»",
+          "kind": "common",
+          "explanation": "Вечерняя песнь Христу. По этим словам можно узнать переход к прокимну.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Прокимен дня",
+          "kind": "day",
+          "explanation": "Краткий псалмовый припев со стихом. В седмичный день выбираем прокимен по дню недели.",
+          "source": "../../library/index.html?book=typikon&section=index_split_010.xhtml"
+        },
+        {
+          "name": "«Сподоби, Господи» и просительная ектения",
+          "kind": "common",
+          "explanation": "После прокимна просим прожить вечер без греха. Следующая ектения содержит прошения о мирном завершении дня.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Стиховна",
+          "kind": "day",
+          "explanation": "В этом порядке берём стихиры на стиховне из Октоиха и проверяем по Минее «Слава» и Богородичен.",
+          "source": "../../examples/q01.html"
+        },
+        {
+          "name": "«Ныне отпущаеши»",
+          "kind": "common",
+          "explanation": "Песнь Симеона Богоприимца из рассказа о Сретении (Лк. 2:25–32). Его мирное отпущение помогает вспомнить это место ближе к концу вечерни.",
+          "source": "02.html#lesson-02-boundary"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "После песни Симеона стоят Трисвятое и следующие за ним молитвы.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Тропарь святого из Минеи и Богородичен по уставному указанию.",
+          "source": "../../examples/q01.html"
+        },
+        {
+          "name": "Сугубая ектения и отпуст",
+          "kind": "action",
+          "explanation": "На вседневной вечерне сугубая ектения стоит ближе к окончанию. Отпуст завершает службу.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        }
+      ]
+    },
+    "small-compline": {
+      "name": "Малое повечерие",
+      "detail": "Короткая молитвенная служба перед ночным покоем в обычном буднем строе.",
+      "why": "Следует после вечерни; после ночного промежутка в нашем ряду стоит полунощница.",
+      "parts": [
+        {
+          "name": "Обычное начало и псалмы 50, 69, 142",
+          "kind": "common",
+          "explanation": "Три псалма задают тон покаяния, просьбы о помощи и молитвы об избавлении.",
+          "source": "../../library/index.html?book=horologion&section=index_split_020.xhtml"
+        },
+        {
+          "name": "Славословие и Символ веры",
+          "kind": "common",
+          "explanation": "После псалмов вечерняя молитва переходит к славословию и исповеданию веры.",
+          "source": "../../library/index.html?book=horologion&section=index_split_020.xhtml"
+        },
+        {
+          "name": "Канон по назначению",
+          "kind": "day",
+          "explanation": "При положенном каноне нужно открыть назначенное последование.",
+          "source": "../../library/index.html?book=horologion&section=index_split_020.xhtml",
+          "when": "Состав зависит от назначения дня и молитвенного правила."
+        },
+        {
+          "name": "«Достойно есть» и Трисвятое",
+          "kind": "common",
+          "explanation": "После Богородичной песни возвращаемся к знакомым молитвам.",
+          "source": "../../library/index.html?book=horologion&section=index_split_020.xhtml"
+        },
+        {
+          "name": "Тропари и кондаки",
+          "kind": "day",
+          "explanation": "После Трисвятого и «Отче наш» читаются положенные песнопения.",
+          "source": "../../library/index.html?book=horologion&section=index_split_020.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитвы повечерия",
+          "kind": "common",
+          "explanation": "Общую молитву часов узнаём по началу. Здесь добавлены молитвы Богородице и Христу о предстоящей ночи.",
+          "source": "../../library/index.html?book=horologion&section=index_split_020.xhtml"
+        },
+        {
+          "name": "Отпуст, прощение и молитва о ближних",
+          "kind": "action",
+          "explanation": "Завершение вечернего молитвенного правила перед покоем.",
+          "source": "../../library/index.html?book=horologion&section=index_split_020.xhtml"
+        }
+      ]
+    },
+    "midnight": {
+      "name": "Будничная полунощница",
+      "detail": "Молитва ночного бодрствования. Часослов приводит вседневную полунощницу отдельной главой.",
+      "why": "В этом порядке стоит после повечерия и перед утреней.",
+      "parts": [
+        {
+          "name": "Начало, псалом 50 и Непорочны",
+          "kind": "common",
+          "explanation": "Непорочны называются по первым словам 118-го псалма. Его чтение составляет 17-ю кафизму.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Символ веры и молитвы",
+          "kind": "common",
+          "explanation": "После кафизмы исповедуем веру и обращаемся с молитвой к Богу.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "«Се Жених грядет»",
+          "kind": "common",
+          "explanation": "Тропари напоминают евангельскую притчу о Женихе и зовут быть готовыми встретить Христа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Заключительные молитвы первой части",
+          "kind": "common",
+          "explanation": "Среди молитв слышим знакомое «Иже на всякое время».",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Псалмы 120 и 133 и молитва об усопших",
+          "kind": "common",
+          "explanation": "Вторая часть имеет особые псалмы и поминовение усопших.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Отпуст и завершающее прошение",
+          "kind": "action",
+          "explanation": "Переходим от ночной молитвы к следующей службе суточного круга.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        }
+      ]
+    },
+    "post-midnight": {
+      "name": "Будничная полунощница",
+      "detail": "Будничный чин Часослова с положенными великопостными молитвами и поклонами.",
+      "why": "Место между великим повечерием и постной утреней.",
+      "parts": [
+        {
+          "name": "Начальные молитвы, псалом 50 и Непорочны",
+          "kind": "common",
+          "explanation": "Слова о хранении Божия закона ведут к покаянной молитве.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Символ веры, Трисвятое и тропари",
+          "kind": "common",
+          "explanation": "По словам «Се Жених грядет» узнайте тропари бодрствования.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Молитвы и постовые поклоны",
+          "kind": "action",
+          "explanation": "Великопостное указание добавляет молитву Ефрема Сирина с поклонами.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Псалмы 120 и 133, поминовение",
+          "kind": "common",
+          "explanation": "Во второй части стоят молитвы об усопших.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Молитвы и отпуст",
+          "kind": "action",
+          "explanation": "По завершении полунощницы начинается постная утреня.",
+          "source": "../../library/index.html?book=horologion&section=index_split_002.xhtml"
+        }
+      ]
+    },
+    "ferial-matins": {
+      "name": "Вседневная утреня",
+      "detail": "Обычная будняя утреня при одном святом без знака.",
+      "why": "За утреней следует первый час.",
+      "parts": [
+        {
+          "name": "Начальные молитвы и двупсалмие",
+          "kind": "common",
+          "explanation": "Начальный участок вседневной утрени включает псалмы 19 и 20.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Шестопсалмие и великая ектения",
+          "kind": "common",
+          "explanation": "Шесть псалмов читаются один за другим. Они соединяют покаяние и обращение к наступающему свету.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "«Бог Господь»",
+          "kind": "common",
+          "explanation": "По этому припеву узнаём обычную буднюю утреню.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Тропари и Богородичен",
+          "kind": "day",
+          "explanation": "Тропарь берём из Минеи, Богородичен по уставу.",
+          "source": "../../library/index.html?book=typikon&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Кафизмы и седальны",
+          "kind": "day",
+          "explanation": "Псалмы читаются по назначению дня. Следующие седальны узнаём по их месту после кафизм.",
+          "source": "../../library/index.html?book=typikon&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Псалом 50",
+          "kind": "common",
+          "explanation": "«Помилуй мя, Боже» вводит молитву канона.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Каноны Октоиха и Минеи",
+          "kind": "day",
+          "explanation": "В этом образце два канона Октоиха на 6 и 4, канон Минеи на 4.",
+          "source": "../../library/index.html?book=typikon&section=index_split_012.xhtml"
+        },
+        {
+          "name": "Седален, кондак и икос",
+          "kind": "day",
+          "explanation": "Положенные песнопения ищем после 3-й и 6-й песней канона.",
+          "source": "../../examples/q01.html"
+        },
+        {
+          "name": "Восьмая и девятая песни, «Честнейшую»",
+          "kind": "common",
+          "explanation": "По призыву величать Богородицу узнаём переход к девятой песни.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Светилен",
+          "kind": "day",
+          "explanation": "Выбирается по седмичному дню и памяти согласно указанию.",
+          "source": "../../examples/q01.html"
+        },
+        {
+          "name": "Хвалитные псалмы и читаемое славословие",
+          "kind": "common",
+          "explanation": "В буднем порядке славословие читают. Слова о показанном Богом свете напоминают, что это утренняя молитва.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Просительная ектения и стиховна",
+          "kind": "day",
+          "explanation": "После прошений звучат стихиры стиховны. Их тексты меняются с днём.",
+          "source": "../../examples/q01.html"
+        },
+        {
+          "name": "«Благо есть» и Трисвятое",
+          "kind": "common",
+          "explanation": "Эти молитвы принадлежат обычному будничному окончанию.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "После Трисвятого поются назначенные песнопения дня.",
+          "source": "../../library/index.html?book=typikon&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Сугубая ектения и отпуст",
+          "kind": "action",
+          "explanation": "Завершается утреня и начинается первый час.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        }
+      ]
+    },
+    "great-compline": {
+      "name": "Великое повечерие",
+      "detail": "Великопостное повечерие состоит из трёх частей. Узнайте его по «С нами Бог» и молитве Манассии.",
+      "why": "Следует после вечерни в выбранном буднем ряду Постной Триоди.",
+      "parts": [
+        {
+          "name": "Начало и шесть псалмов первой части",
+          "kind": "common",
+          "explanation": "После начальных молитв читают псалмы 4, 6, 12, 24, 30 и 90.",
+          "source": "../../library/index.html?book=horologion&section=index_split_019.xhtml"
+        },
+        {
+          "name": "«С нами Бог» и Символ веры",
+          "kind": "common",
+          "explanation": "Пророческое пение и Символ веры входят в первую часть повечерия.",
+          "source": "../../library/index.html?book=horologion&section=index_split_019.xhtml"
+        },
+        {
+          "name": "Молитвы первой части",
+          "kind": "common",
+          "explanation": "Трисвятое, тропари и заключительные молитвы ведут к следующему разделу.",
+          "source": "../../library/index.html?book=horologion&section=index_split_019.xhtml"
+        },
+        {
+          "name": "Псалмы 50 и 101 и молитва Манассии",
+          "kind": "common",
+          "explanation": "Покаянная молитва царя Манассии узнаётся внутри второй части.",
+          "source": "../../library/index.html?book=horologion&section=index_split_019.xhtml"
+        },
+        {
+          "name": "Трисвятое и покаянные тропари",
+          "kind": "common",
+          "explanation": "Заканчивают вторую часть повечерия.",
+          "source": "../../library/index.html?book=horologion&section=index_split_019.xhtml"
+        },
+        {
+          "name": "Псалмы 69 и 142 и славословие",
+          "kind": "common",
+          "explanation": "Третья часть вновь призывает к молитве и благодарению.",
+          "source": "../../library/index.html?book=horologion&section=index_split_019.xhtml"
+        },
+        {
+          "name": "Канон и положенные песнопения",
+          "kind": "day",
+          "explanation": "Назначение канона сверяют по дню. Канон Минеи может переноситься на повечерие по постной рубрике.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "«Господи Сил, с нами буди» и заключительные молитвы",
+          "kind": "common",
+          "explanation": "Эти слова помогают узнать завершение великого повечерия.",
+          "source": "../../library/index.html?book=horologion&section=index_split_019.xhtml"
+        },
+        {
+          "name": "Постовые поклоны, молитва Ефрема Сирина и отпуст",
+          "kind": "action",
+          "explanation": "Окончание обычного великопостного повечерия сверяют с уставной рубрикой выбранного дня.",
+          "source": "../../library/index.html?book=typikon&section=index_split_067.xhtml"
+        }
+      ]
+    },
+    "typica": {
+      "name": "Изобразительны",
+      "detail": "Постное последование с песнью блаженств. В этом учебном дне следует после девятого часа.",
+      "why": "Покажите, как изобразительны ведут от часов к вечерне в оба будних дня второй седмицы.",
+      "parts": [
+        {
+          "name": "Песнь блаженств",
+          "kind": "common",
+          "explanation": "Начало «Во Царствии Твоем помяни нас, Господи» помогает узнать изобразительны. В великопостном образце переходят к блаженствам после молитвы девятого часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_012.xhtml"
+        },
+        {
+          "name": "«Помяни нас, Господи» и «Лик небесный»",
+          "kind": "common",
+          "explanation": "После блаженств следуют обращения о поминовении и молитвы с поклонами.",
+          "source": "../../library/index.html?book=horologion&section=index_split_012.xhtml"
+        },
+        {
+          "name": "Символ веры, «Ослаби, остави», «Отче наш»",
+          "kind": "common",
+          "explanation": "После исповедания веры просят прощения и произносят Господню молитву.",
+          "source": "../../library/index.html?book=horologion&section=index_split_012.xhtml"
+        },
+        {
+          "name": "Кондаки и «Господи, помилуй»",
+          "kind": "day",
+          "explanation": "Кондаки выбирают по дню и уставу. Далее следуют молитвы заключения.",
+          "source": "../../library/index.html?book=horologion&section=index_split_012.xhtml"
+        },
+        {
+          "name": "Молитва Ефрема Сирина с поклонами и переход к вечерне",
+          "kind": "action",
+          "explanation": "При ЛПД переходят к её начальному возгласу после завершения изобразительных. Вечерня без ЛПД непосредственно начинается с «Приидите, поклонимся».",
+          "source": "02.html#lesson-02-wednesday"
+        }
+      ]
+    },
+    "presanctified": {
+      "name": "Вечерня с Литургией Преждеосвященных Даров",
+      "detail": "Вечерня и причащение Преждеосвященными Дарами образуют одно последование в обычную среду Великого поста.",
+      "why": "Ставим на переходе от среды к четвергу после часов и изобразительных. Назначение ЛПД относится к среде.",
+      "parts": [
+        {
+          "name": "«Благословенно Царство», псалом 103 и великая ектения",
+          "kind": "common",
+          "explanation": "Литургийный возглас вводит вечернее начало.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        },
+        {
+          "name": "18-я кафизма и приготовление Даров",
+          "kind": "action",
+          "explanation": "За чтением кафизмы приготовляют Агнец, освящённый на ранее совершённой полной Литургии.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        },
+        {
+          "name": "«Господи, воззвах»",
+          "kind": "common",
+          "explanation": "Псалом узнаём по знакомому началу. В это время совершается каждение.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Стихиры среды вечером",
+          "kind": "day",
+          "explanation": "На десять назначены шесть стихир Триоди и четыре Минеи. Самогласен Триоди повторяется дважды.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_052.xhtml"
+        },
+        {
+          "name": "Вход и «Свете тихий»",
+          "kind": "action",
+          "explanation": "Вечерний вход в обычном случае совершается с кадилом.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Прокимны и паремии",
+          "kind": "day",
+          "explanation": "Для среды второй седмицы в Триоди положены чтения из Бытия и Притчей. Между чтениями звучит «Свет Христов просвещает всех».",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_052.xhtml"
+        },
+        {
+          "name": "«Да исправится молитва моя» и поклоны",
+          "kind": "common",
+          "explanation": "Знакомый стих 140-го псалма звучит с каждением после чтений. Вспомните образ вечерней жертвы.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_039.xhtml"
+        },
+        {
+          "name": "Ектении, в том числе об оглашенных и о верных",
+          "kind": "common",
+          "explanation": "Здесь церковная молитва переходит к части Причащения. В изучаемую среду второй седмицы используем обычный порядок.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Великий вход. «Ныне Силы Небесныя»",
+          "kind": "action",
+          "explanation": "Слова песнопения помогают узнать вход. На престол переносят уже освящённые Дары.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Просительная ектения, «Отче наш» и главопреклонение",
+          "kind": "common",
+          "explanation": "Молитвы готовят верных к причащению.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        },
+        {
+          "name": "«Преждеосвященная Святая святым» и Причащение",
+          "kind": "action",
+          "explanation": "Сам возглас подсказывает название чина. Причащаются теми Дарами, которые были освящены прежде.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Благодарение, заамвонная молитва, псалом 33 и отпуст",
+          "kind": "common",
+          "explanation": "Заканчиваем благодарением и молитвой о прохождении поста.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_010.xhtml"
+        }
+      ]
+    },
+    "chrysostom": {
+      "name": "Литургия святителя Иоанна Златоуста",
+      "detail": "Полная Литургия с освящением Даров и Причащением.",
+      "why": "После третьего и шестого часов в данном ряду суток.",
+      "parts": [
+        {
+          "name": "Проскомидия",
+          "kind": "action",
+          "explanation": "Приготовление хлеба и вина и поминовение перед началом общего богослужения Литургии.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_003.xhtml"
+        },
+        {
+          "name": "«Благословенно Царство» и великая ектения",
+          "kind": "common",
+          "explanation": "Возглас открывает общую Литургию, затем молимся о мире.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Антифоны",
+          "kind": "day",
+          "explanation": "Устав назначает вид антифонов и тексты этого участка.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Малый вход",
+          "kind": "action",
+          "explanation": "На Малом входе выносят Евангелие.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Тропари и кондаки",
+          "kind": "day",
+          "explanation": "После входа поют назначенные песнопения.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Трисвятое",
+          "kind": "common",
+          "explanation": "Трисвятая песнь подводит к чтениям.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Прокимен, Апостол, аллилуиарий и Евангелие",
+          "kind": "day",
+          "explanation": "Чтения и предваряющие их припевы выбирают по дню и памяти.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Ектении и отпуст оглашенных",
+          "kind": "common",
+          "explanation": "Оглашенные — готовящиеся к Крещению. Здесь завершается первая часть общей Литургии.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Молитвы верных, песнь и Великий вход",
+          "kind": "action",
+          "explanation": "Херувимская песнь сопровождает перенесение приготовленных Даров на престол.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Просительная ектения и Символ веры",
+          "kind": "common",
+          "explanation": "Перед благодарением Церковь исповедует веру.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Анафора",
+          "kind": "common",
+          "explanation": "Евхаристическая молитва благодарения, воспоминания, освящения Даров и ходатайства.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Поминовения и песнь Богородице",
+          "kind": "common",
+          "explanation": "Эти молитвы принадлежат евхаристической части. Типикон может назначить особую песнь Богородице.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "«Отче наш», главопреклонение и Причащение",
+          "kind": "common",
+          "explanation": "Молитвы, причастный стих и принятие Святых Даров.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        },
+        {
+          "name": "Благодарение, заамвонная молитва и отпуст",
+          "kind": "action",
+          "explanation": "Так завершается Литургия. Девятый час в суточной схеме остаётся у следующего вечернего рубежа.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_004.xhtml"
+        }
+      ]
+    },
+    "basil": {
+      "name": "Литургия святителя Василия Великого",
+      "detail": "Полная Литургия с освящением Даров и Причащением.",
+      "why": "После третьего и шестого часов в данном ряду суток.",
+      "parts": [
+        {
+          "name": "Проскомидия",
+          "kind": "action",
+          "explanation": "Приготовление хлеба и вина и поминовение перед началом общего богослужения Литургии.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_003.xhtml"
+        },
+        {
+          "name": "«Благословенно Царство» и великая ектения",
+          "kind": "common",
+          "explanation": "Возглас открывает общую Литургию, затем молимся о мире.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Антифоны",
+          "kind": "day",
+          "explanation": "Устав назначает вид антифонов и тексты этого участка.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Малый вход",
+          "kind": "action",
+          "explanation": "На Малом входе выносят Евангелие.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Тропари и кондаки",
+          "kind": "day",
+          "explanation": "После входа поют назначенные песнопения.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Трисвятое",
+          "kind": "common",
+          "explanation": "Трисвятая песнь подводит к чтениям.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Прокимен, Апостол, аллилуиарий и Евангелие",
+          "kind": "day",
+          "explanation": "Чтения и предваряющие их припевы выбирают по дню и памяти.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Ектении и отпуст оглашенных",
+          "kind": "common",
+          "explanation": "Оглашенные — готовящиеся к Крещению. Здесь завершается первая часть общей Литургии.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Молитвы верных, песнь и Великий вход",
+          "kind": "action",
+          "explanation": "Херувимская песнь сопровождает перенесение приготовленных Даров на престол.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Просительная ектения и Символ веры",
+          "kind": "common",
+          "explanation": "Перед благодарением Церковь исповедует веру.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Анафора",
+          "kind": "common",
+          "explanation": "Евхаристическая молитва благодарения, воспоминания, освящения Даров и ходатайства.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "«О Тебе радуется»",
+          "kind": "day",
+          "explanation": "Песнь Богородице звучит в связи с поминовениями в евхаристической молитве. В каждое воскресенье сверяем её по уставу.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "«Отче наш», главопреклонение и Причащение",
+          "kind": "common",
+          "explanation": "Молитвы, причастный стих и принятие Святых Даров.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        },
+        {
+          "name": "Благодарение, заамвонная молитва и отпуст",
+          "kind": "action",
+          "explanation": "Так завершается Литургия. Девятый час в суточной схеме остаётся у следующего вечернего рубежа.",
+          "source": "../../library/index.html?book=sluzhebnik-1901&section=index_split_009.xhtml"
+        }
+      ]
+    },
+    "weekday-h1": {
+      "name": "Первый час",
+      "detail": "Утренний свет и начало дня.",
+      "why": "За утреней.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 5, 89 и 100. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Тропари дня Октоиха и святого по указанию, затем Богородичен часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Стопы моя направи» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Положенный для памяти или дня кондак.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. За утреней.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        }
+      ]
+    },
+    "tuesday-h1": {
+      "name": "Первый час · постный",
+      "detail": "Утренний свет и начало дня.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 5, 89 и 100.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 13-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Заутра услыши глас мой».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Стопы моя направи».",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "На этом заканчивается час.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        }
+      ]
+    },
+    "wednesday-h1": {
+      "name": "Первый час · постный",
+      "detail": "Утренний свет и начало дня.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 5, 89 и 100.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 2-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Заутра услыши глас мой».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Стопы моя направи».",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "На этом заканчивается час.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        }
+      ]
+    },
+    "weekday-h3": {
+      "name": "Третий час",
+      "detail": "Сошествие Святого Духа на апостолов.",
+      "why": "После первого, перед шестым часом.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 16, 24 и 50. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Тропари дня Октоиха и святого по указанию, затем Богородичен часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Господь Бог благословен» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Положенный для памяти или дня кондак.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. После первого, перед шестым часом.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        }
+      ]
+    },
+    "tuesday-h3": {
+      "name": "Третий час · постный",
+      "detail": "Сошествие Святого Духа на апостолов.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 16, 24 и 50.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 14-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Господи, Иже Пресвятаго Твоего Духа».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Господь Бог благословен».",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "На этом заканчивается час.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        }
+      ]
+    },
+    "wednesday-h3": {
+      "name": "Третий час · постный",
+      "detail": "Сошествие Святого Духа на апостолов.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 16, 24 и 50.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 3-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Господи, Иже Пресвятаго Твоего Духа».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Господь Бог благословен».",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "На этом заканчивается час.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        }
+      ]
+    },
+    "indiction-h3": {
+      "name": "Третий час",
+      "detail": "Сошествие Святого Духа на апостолов.",
+      "why": "После первого, перед шестым часом.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 16, 24 и 50. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь, на «Слава» — тропарь преподобного, «И ныне» — Богородичен часа.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Господь Бог благословен» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "На третьем часе положен кондак преподобного.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. После первого, перед шестым часом.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        }
+      ]
+    },
+    "orthodoxy-h3": {
+      "name": "Третий час",
+      "detail": "Сошествие Святого Духа на апостолов.",
+      "why": "После первого, перед шестым часом.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 16, 24 и 50. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь, на «Слава» — тропарь Торжества Православия, Богородичен часа.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Господь Бог благословен» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Кондак Триоди по назначению этого воскресенья.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. После первого, перед шестым часом.",
+          "source": "../../library/index.html?book=horologion&section=index_split_008.xhtml"
+        }
+      ]
+    },
+    "weekday-h6": {
+      "name": "Шестой час",
+      "detail": "Распятие Спасителя.",
+      "why": "После третьего часа. В буднем Октоихе и в воскресенье далее положена Литургия.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 53, 54 и 90. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Тропари дня Октоиха и святого по указанию, затем Богородичен часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Скоро да предварят ны щедроты Твоя» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Положенный для памяти или дня кондак.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. После третьего часа. В буднем Октоихе и в воскресенье далее положена Литургия.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        }
+      ]
+    },
+    "tuesday-h6": {
+      "name": "Шестой час · постный",
+      "detail": "Распятие Спасителя.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 53, 54 и 90.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 15-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Иже в шестый день же и час».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Скоро да предварят ны щедроты Твоя».",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Тропарь пророчества, два прокимна и чтение Исаии",
+          "kind": "day",
+          "explanation": "Паремия — библейское чтение. В буднем великопостном порядке её предусмотрели здесь.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_049.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "На этом заканчивается час.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        }
+      ]
+    },
+    "wednesday-h6": {
+      "name": "Шестой час · постный",
+      "detail": "Распятие Спасителя.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 53, 54 и 90.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 4-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Иже в шестый день же и час».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Скоро да предварят ны щедроты Твоя».",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Тропарь пророчества, два прокимна и чтение Исаии",
+          "kind": "day",
+          "explanation": "Паремия — библейское чтение. В буднем великопостном порядке её предусмотрели здесь.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_051.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "На этом заканчивается час.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        }
+      ]
+    },
+    "indiction-h6": {
+      "name": "Шестой час",
+      "detail": "Распятие Спасителя.",
+      "why": "После третьего часа. В буднем Октоихе и в воскресенье далее положена Литургия.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 53, 54 и 90. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь, затем на «Слава» — тропарь по статье совмещения индикта и памяти преподобного, Богородичен часа.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Скоро да предварят ны щедроты Твоя» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Воскресный кондак, кондаки индикта и преподобного берутся попеременно по статье совмещения.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. После третьего часа. В буднем Октоихе и в воскресенье далее положена Литургия.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        }
+      ]
+    },
+    "orthodoxy-h6": {
+      "name": "Шестой час",
+      "detail": "Распятие Спасителя.",
+      "why": "После третьего часа. В буднем Октоихе и в воскресенье далее положена Литургия.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 53, 54 и 90. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь, на «Слава» — тропарь Торжества Православия, Богородичен часа.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Скоро да предварят ны щедроты Твоя» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Кондак Триоди по назначению этого воскресенья.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. После третьего часа. В буднем Октоихе и в воскресенье далее положена Литургия.",
+          "source": "../../library/index.html?book=horologion&section=index_split_010.xhtml"
+        }
+      ]
+    },
+    "weekday-h9": {
+      "name": "Девятый час",
+      "detail": "Крестная смерть Спасителя.",
+      "why": "Завершает уходящий богослужебный день.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 83, 84 и 85. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Тропари дня Октоиха и святого по указанию, затем Богородичен часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Не предаждь нас до конца» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Положенный для памяти или дня кондак.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. Завершает уходящий богослужебный день.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        }
+      ]
+    },
+    "tuesday-h9": {
+      "name": "Девятый час · постный",
+      "detail": "Крестная смерть Спасителя.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 83, 84 и 85.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 16-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Иже в девятый час нас ради плотию смерть вкусивый».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Не предаждь нас до конца».",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "После девятого часа переходим к изобразительным.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        }
+      ]
+    },
+    "wednesday-h9": {
+      "name": "Девятый час · постный",
+      "detail": "Крестная смерть Спасителя.",
+      "why": "Сохраняет своё место среди часов великопостного дня.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "На этом часе всегда узнаём псалмы 83, 84 и 85.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Положенная кафизма",
+          "kind": "day",
+          "explanation": "В выбранном случае 5-я кафизма. Сверяем по главе 17 Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Постный тропарь со стихами и поклонами",
+          "kind": "common",
+          "explanation": "Узнайте свой час по началу «Иже в девятый час нас ради плотию смерть вкусивый».",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Богородичен и стих часа",
+          "kind": "common",
+          "explanation": "В строе часа узнаём стих «Не предаждь нас до конца».",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Трисвятое, «Отче наш» и постные тропари",
+          "kind": "common",
+          "explanation": "У часа есть свои заключительные тропари.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время», молитва Ефрема Сирина и поклоны",
+          "kind": "action",
+          "explanation": "На девятом часе в конце — три великих поклона. На прочих часах в данном буднем порядке предусмотрено полное правило.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Заключительная молитва часа",
+          "kind": "common",
+          "explanation": "После девятого часа переходим к изобразительным.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        }
+      ]
+    },
+    "indiction-h9": {
+      "name": "Девятый час",
+      "detail": "Крестная смерть Спасителя.",
+      "why": "Завершает уходящий богослужебный день.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 83, 84 и 85. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь, затем на «Слава» — тропарь по статье совмещения индикта и памяти преподобного, Богородичен часа.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Не предаждь нас до конца» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Воскресный кондак, кондаки индикта и преподобного берутся попеременно по статье совмещения.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. Завершает уходящий богослужебный день.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        }
+      ]
+    },
+    "orthodoxy-h9": {
+      "name": "Девятый час",
+      "detail": "Крестная смерть Спасителя.",
+      "why": "Завершает уходящий богослужебный день.",
+      "parts": [
+        {
+          "name": "Начало и три псалма",
+          "kind": "common",
+          "explanation": "Читают псалмы 83, 84 и 85. Все часы имеют такой узнаваемый строй.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь, на «Слава» — тропарь Торжества Православия, Богородичен часа.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "Стих часа",
+          "kind": "common",
+          "explanation": "По словам «Не предаждь нас до конца» узнаём место особого стиха.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Трисвятое и «Отче наш»",
+          "kind": "common",
+          "explanation": "Знакомые молитвы стоят перед кондаком.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Кондак",
+          "kind": "day",
+          "explanation": "Кондак Триоди по назначению этого воскресенья.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "«Иже на всякое время» и молитва часа",
+          "kind": "common",
+          "explanation": "Общая молитва и особое заключение данного часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        },
+        {
+          "name": "Заключение часа",
+          "kind": "action",
+          "explanation": "Место отпуста зависит от соединения с ближайшей службой. Завершает уходящий богослужебный день.",
+          "source": "../../library/index.html?book=horologion&section=index_split_015.xhtml"
+        }
+      ]
+    },
+    "small-vespers-indiction": {
+      "name": "Малая вечерня",
+      "detail": "Краткая самостоятельная вечерня перед всенощным бдением по полному уставному порядку.",
+      "why": "Её ставим после девятого часа предыдущего дня и перед великим вечерним началом бдения.",
+      "parts": [
+        {
+          "name": "Обычное начало и псалом 103",
+          "kind": "common",
+          "explanation": "Уже звучит вечерняя молитва о сотворении мира.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "«Господи, воззвах»",
+          "kind": "common",
+          "explanation": "Начало 140-го псалма. Следом идут назначенные стихиры.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Стихиры на четыре",
+          "kind": "day",
+          "explanation": "Читаем статью 1 сентября при соединении индикта и воскресенья.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Свете тихий» и прокимен",
+          "kind": "common",
+          "explanation": "Сохраняются знакомые места вечерней молитвы.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Стиховна",
+          "kind": "day",
+          "explanation": "Стихиры берём по статье малой вечерни.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Ныне отпущаеши» и Трисвятое",
+          "kind": "common",
+          "explanation": "Песнь Симеона сохраняет своё обычное место ближе к концу вечерни.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Тропари определяет празднование.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "Краткая ектения и отпуст",
+          "kind": "action",
+          "explanation": "Малая вечерня завершается самостоятельным отпустом.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        }
+      ]
+    },
+    "small-vespers-orthodoxy": {
+      "name": "Малая вечерня",
+      "detail": "Краткая самостоятельная вечерня перед всенощным бдением по полному уставному порядку.",
+      "why": "Её ставим после девятого часа предыдущего дня и перед великим вечерним началом бдения.",
+      "parts": [
+        {
+          "name": "Обычное начало и псалом 103",
+          "kind": "common",
+          "explanation": "Уже звучит вечерняя молитва о сотворении мира.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "«Господи, воззвах»",
+          "kind": "common",
+          "explanation": "Начало 140-го псалма. Следом идут назначенные стихиры.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Стихиры на четыре",
+          "kind": "day",
+          "explanation": "Стихиры Торжества Православия по Постной Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_042.xhtml"
+        },
+        {
+          "name": "«Свете тихий» и прокимен",
+          "kind": "common",
+          "explanation": "Сохраняются знакомые места вечерней молитвы.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Стиховна",
+          "kind": "day",
+          "explanation": "Стихиры берём по статье малой вечерни.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_042.xhtml"
+        },
+        {
+          "name": "«Ныне отпущаеши» и Трисвятое",
+          "kind": "common",
+          "explanation": "Песнь Симеона сохраняет своё обычное место ближе к концу вечерни.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        },
+        {
+          "name": "Отпустительные тропари",
+          "kind": "day",
+          "explanation": "Тропари определяет празднование.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_042.xhtml"
+        },
+        {
+          "name": "Краткая ектения и отпуст",
+          "kind": "action",
+          "explanation": "Малая вечерня завершается самостоятельным отпустом.",
+          "source": "../../library/index.html?book=typikon&section=index_split_002.xhtml"
+        }
+      ]
+    },
+    "indiction-vigil": {
+      "name": "Всенощное бдение",
+      "detail": "Великая вечерня, утреня и первый час составляют один блок. Условие: индикт и преподобный Симеон Столпник.",
+      "why": "Следует за малой вечерней. Первый час внутри уже указан, третьему и шестому часам нужны отдельные карточки.",
+      "parts": [
+        {
+          "name": "Вечерня · начало и псалом 103",
+          "kind": "action",
+          "explanation": "Каждение, «Восстаните» и «Слава Святей» вводят в бдение.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Вечерня · великая ектения и «Блажен муж»",
+          "kind": "common",
+          "explanation": "Первая кафизма поётся по уставу, за антифонами следуют малые ектении.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Вечерня · «Господи, воззвах»",
+          "kind": "common",
+          "explanation": "Вновь слышим 140-й псалом. Его стихи дают место изменяемым песнопениям.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Вечерня · стихиры на десять",
+          "kind": "day",
+          "explanation": "Три воскресные и одна Анатолиева из Октоиха, три индикта и три преподобного из Минеи.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Вечерня · вход, «Свете тихий» и прокимен",
+          "kind": "action",
+          "explanation": "В субботу вечером звучит «Господь воцарися». После прокимна идут положенные чтения.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Вечерня · паремии индикта",
+          "kind": "day",
+          "explanation": "Устав образца назначает чтения после прокимна.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Вечерня · ектении, «Сподоби, Господи» и лития",
+          "kind": "action",
+          "explanation": "Лития продлевает общую молитву. Назначенные стихиры уточняются по храму и празднованию.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Вечерня · стиховна",
+          "kind": "day",
+          "explanation": "Проверяем назначенные воскресные стихиры и праздничные добавления.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Вечерня · «Ныне отпущаеши» и Трисвятое",
+          "kind": "common",
+          "explanation": "После стихир звучит песнь Симеона Богоприимца. Её узнаём по началу и по месту ближе к концу вечерни.",
+          "source": "02.html#lesson-02-boundary"
+        },
+        {
+          "name": "Вечерня · тропари и благословение хлебов",
+          "kind": "day",
+          "explanation": "По преподавательскому образцу «Богородице Дево» дважды и тропарь индикта один раз. После тропарей благословляют хлебы.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · шестопсалмие и великая ектения",
+          "kind": "common",
+          "explanation": "После завершения вечерни начинается утренний участок общего бдения.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Утреня · «Бог Господь»",
+          "kind": "common",
+          "explanation": "Узнаём припев обычной воскресной утрени.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Утреня · тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь дополняют песнопения дня.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · кафизмы, седальны и чтения",
+          "kind": "day",
+          "explanation": "После псалмов идут положенные седальны и чтения.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · тропари по Непорочных и ипакои",
+          "kind": "common",
+          "explanation": "Воскресные тропари по Непорочных начинаются словами «Ангельский собор». Далее — ипакои гласа.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · степенны, прокимен и Евангелие",
+          "kind": "day",
+          "explanation": "Песнопения гласа ведут к очередному воскресному Евангелию.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · «Воскресение Христово видевше» и псалом 50",
+          "kind": "common",
+          "explanation": "После Евангелия отвечаем песнью Воскресения и покаянным псалмом.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · каноны, седален, кондак и икос",
+          "kind": "day",
+          "explanation": "В образце соединены каноны по указанным памятям: 4 + 2 + 4 + 4. После 3-й и 6-й песней открываем указанные песнопения.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · девятая песнь, светильны и хвалитные стихиры",
+          "kind": "day",
+          "explanation": "Тексты определяются воскресным строем и празднованием.",
+          "source": "../../examples/q02.html"
+        },
+        {
+          "name": "Утреня · великое славословие и завершение",
+          "kind": "common",
+          "explanation": "Слова о показанном Богом свете вводят славословие; далее тропарь, ектении и отпуст.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Первый час · псалмы 5, 89 и 100",
+          "kind": "common",
+          "explanation": "Знакомый первый час остаётся в составе общего бдения.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Первый час · тропари и кондак",
+          "kind": "day",
+          "explanation": "Воскресный тропарь, затем тропарь индикта; кондак индикта по статье Типикона.",
+          "source": "../../library/index.html?book=typikon&section=index_split_050.xhtml"
+        },
+        {
+          "name": "Первый час · стих, заключительные молитвы и отпуст",
+          "kind": "action",
+          "explanation": "Со словами «Христе, Свете Истинный» узнаём заключение первого часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        }
+      ]
+    },
+    "orthodoxy-vigil": {
+      "name": "Всенощное бдение",
+      "detail": "Великая вечерня, утреня и первый час составляют один блок. Условие: Торжество Православия.",
+      "why": "Следует за малой вечерней. Первый час внутри уже указан, третьему и шестому часам нужны отдельные карточки.",
+      "parts": [
+        {
+          "name": "Вечерня · начало и псалом 103",
+          "kind": "action",
+          "explanation": "Каждение, «Восстаните» и «Слава Святей» вводят в бдение.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Вечерня · великая ектения и «Блажен муж»",
+          "kind": "common",
+          "explanation": "Первая кафизма поётся по уставу, за антифонами следуют малые ектении.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Вечерня · «Господи, воззвах»",
+          "kind": "common",
+          "explanation": "Вновь слышим 140-й псалом. Его стихи дают место изменяемым песнопениям.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Вечерня · стихиры на десять",
+          "kind": "day",
+          "explanation": "Три воскресные и три Анатолиевы из Октоиха, четыре из Постной Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_043.xhtml"
+        },
+        {
+          "name": "Вечерня · вход, «Свете тихий» и прокимен",
+          "kind": "action",
+          "explanation": "В субботу вечером звучит «Господь воцарися». После прокимна идут положенные чтения.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_043.xhtml"
+        },
+        {
+          "name": "Вечерня · ектении, «Сподоби, Господи» и лития",
+          "kind": "action",
+          "explanation": "Лития продлевает общую молитву. Назначенные стихиры уточняются по храму и празднованию.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_043.xhtml"
+        },
+        {
+          "name": "Вечерня · стиховна",
+          "kind": "day",
+          "explanation": "Проверяем назначенные воскресные стихиры и праздничные добавления.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_043.xhtml"
+        },
+        {
+          "name": "Вечерня · «Ныне отпущаеши» и Трисвятое",
+          "kind": "common",
+          "explanation": "После стихир звучит песнь Симеона Богоприимца. Её узнаём по началу и по месту ближе к концу вечерни.",
+          "source": "02.html#lesson-02-boundary"
+        },
+        {
+          "name": "Вечерня · тропари и благословение хлебов",
+          "kind": "day",
+          "explanation": "«Богородице Дево» дважды и тропарь Торжества Православия один раз. После тропарей благословляют хлебы.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_043.xhtml"
+        },
+        {
+          "name": "Утреня · шестопсалмие и великая ектения",
+          "kind": "common",
+          "explanation": "После завершения вечерни начинается утренний участок общего бдения.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Утреня · «Бог Господь»",
+          "kind": "common",
+          "explanation": "Узнаём припев обычной воскресной утрени.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Утреня · тропари",
+          "kind": "day",
+          "explanation": "Воскресный тропарь дополняют песнопения дня.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_044.xhtml"
+        },
+        {
+          "name": "Утреня · кафизмы, седальны и чтения",
+          "kind": "day",
+          "explanation": "После псалмов идут положенные седальны и чтения.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_044.xhtml"
+        },
+        {
+          "name": "Утреня · тропари по Непорочных и ипакои",
+          "kind": "common",
+          "explanation": "Воскресные тропари по Непорочных начинаются словами «Ангельский собор». Далее — ипакои гласа.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_044.xhtml"
+        },
+        {
+          "name": "Утреня · степенны, прокимен и Евангелие",
+          "kind": "day",
+          "explanation": "Песнопения гласа ведут к очередному воскресному Евангелию.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_044.xhtml"
+        },
+        {
+          "name": "Утреня · «Воскресение Христово видевше» и псалом 50",
+          "kind": "common",
+          "explanation": "После Евангелия отвечаем песнью Воскресения и покаянным псалмом.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_044.xhtml"
+        },
+        {
+          "name": "Утреня · «Покаяния отверзи ми двери»",
+          "kind": "day",
+          "explanation": "Покаянные тропари после Евангелия узнаваемы по этому началу.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "Утреня · каноны, седален, кондак и икос",
+          "kind": "day",
+          "explanation": "Воскресный на 4, крестовоскресный на 2, Богородицы на 2, Триоди на 6. После 3-й и 6-й песней открываем указанные песнопения.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_044.xhtml"
+        },
+        {
+          "name": "Утреня · девятая песнь, светильны и хвалитные стихиры",
+          "kind": "day",
+          "explanation": "Тексты определяются воскресным строем и празднованием.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_044.xhtml"
+        },
+        {
+          "name": "Утреня · великое славословие и завершение",
+          "kind": "common",
+          "explanation": "Слова о показанном Богом свете вводят славословие; далее тропарь, ектении и отпуст.",
+          "source": "../../library/index.html?book=typikon&section=index_split_003.xhtml"
+        },
+        {
+          "name": "Первый час · псалмы 5, 89 и 100",
+          "kind": "common",
+          "explanation": "Знакомый первый час остаётся в составе общего бдения.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        },
+        {
+          "name": "Первый час · тропари и кондак",
+          "kind": "day",
+          "explanation": "Тропари воскресный и Торжества Православия, кондак Триоди.",
+          "source": "../../library/index.html?book=typikon&section=index_split_072.xhtml"
+        },
+        {
+          "name": "Первый час · стих, заключительные молитвы и отпуст",
+          "kind": "action",
+          "explanation": "Со словами «Христе, Свете Истинный» узнаём заключение первого часа.",
+          "source": "../../library/index.html?book=horologion&section=index_split_006.xhtml"
+        }
+      ]
+    },
+    "tuesday-matins": {
+      "name": "Великопостная утреня",
+      "detail": "Обычная будняя утреня второй седмицы. Узнаём её по «Аллилуиа» и постным поклонам.",
+      "why": "После полунощницы, непосредственно перед первым часом.",
+      "parts": [
+        {
+          "name": "Начало, двупсалмие, шестопсалмие и великая ектения",
+          "kind": "common",
+          "explanation": "В начале виден знакомый строй утрени.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "«Аллилуиа» и троичны гласа",
+          "kind": "day",
+          "explanation": "Троичны узнаём на месте утренних тропарей. Их последние слова меняются по дню.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_049.xhtml"
+        },
+        {
+          "name": "Три кафизмы и седальны",
+          "kind": "day",
+          "explanation": "На этой утрене читают кафизмы 10, 11 и 12. Седальны и положенные чтения стоят после них.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Псалом 50",
+          "kind": "common",
+          "explanation": "С покаянного псалма переходим к молитве канона.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Канон Минеи и трипеснцы",
+          "kind": "day",
+          "explanation": "В этот день трипеснцы Постной Триоди входят в песни 2, 8 и 9.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_049.xhtml"
+        },
+        {
+          "name": "Седален, кондак и икос по назначению",
+          "kind": "day",
+          "explanation": "После 3-й и 6-й песней открываем соответствующие тексты Минеи и Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_049.xhtml"
+        },
+        {
+          "name": "Девятая песнь и троичен-светилен",
+          "kind": "day",
+          "explanation": "В конце канона положен светилен гласа с окончаниями по седмичному дню.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_049.xhtml"
+        },
+        {
+          "name": "Хвалитные псалмы и читаемое славословие",
+          "kind": "common",
+          "explanation": "Славословие читается по будничному порядку.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Просительная ектения и постовые стихиры стиховны",
+          "kind": "day",
+          "explanation": "Стихиры стиховны читаем по требуемому дню Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_049.xhtml"
+        },
+        {
+          "name": "«Благо есть», Трисвятое и «В храме стояще»",
+          "kind": "common",
+          "explanation": "В окончании утрени звучат постные тексты, по которым узнаём этот строй.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "«Небесный Царю», молитва Ефрема Сирина, поклоны",
+          "kind": "action",
+          "explanation": "После постовой молитвы сразу начинается первый час.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        }
+      ]
+    },
+    "wednesday-matins": {
+      "name": "Великопостная утреня",
+      "detail": "Обычная будняя утреня второй седмицы. Узнаём её по «Аллилуиа» и постным поклонам.",
+      "why": "После полунощницы, непосредственно перед первым часом.",
+      "parts": [
+        {
+          "name": "Начало, двупсалмие, шестопсалмие и великая ектения",
+          "kind": "common",
+          "explanation": "В начале виден знакомый строй утрени.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "«Аллилуиа» и троичны гласа",
+          "kind": "day",
+          "explanation": "Троичны узнаём на месте утренних тропарей. Их последние слова меняются по дню.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_051.xhtml"
+        },
+        {
+          "name": "Три кафизмы и седальны",
+          "kind": "day",
+          "explanation": "На этой утрене читают кафизмы 19, 20 и 1. Седальны и положенные чтения стоят после них.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "Псалом 50",
+          "kind": "common",
+          "explanation": "С покаянного псалма переходим к молитве канона.",
+          "source": "../../library/index.html?book=horologion&section=index_split_005.xhtml"
+        },
+        {
+          "name": "Канон Минеи и трипеснцы",
+          "kind": "day",
+          "explanation": "В этот день трипеснцы Постной Триоди входят в песни 3, 8 и 9.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_051.xhtml"
+        },
+        {
+          "name": "Седален, кондак и икос по назначению",
+          "kind": "day",
+          "explanation": "После 3-й и 6-й песней открываем соответствующие тексты Минеи и Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_051.xhtml"
+        },
+        {
+          "name": "Девятая песнь и троичен-светилен",
+          "kind": "day",
+          "explanation": "В конце канона положен светилен гласа с окончаниями по седмичному дню.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_051.xhtml"
+        },
+        {
+          "name": "Хвалитные псалмы и читаемое славословие",
+          "kind": "common",
+          "explanation": "Славословие читается по будничному порядку.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "Просительная ектения и постовые стихиры стиховны",
+          "kind": "day",
+          "explanation": "Стихиры стиховны читаем по требуемому дню Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_051.xhtml"
+        },
+        {
+          "name": "«Благо есть», Трисвятое и «В храме стояще»",
+          "kind": "common",
+          "explanation": "В окончании утрени звучат постные тексты, по которым узнаём этот строй.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        },
+        {
+          "name": "«Небесный Царю», молитва Ефрема Сирина, поклоны",
+          "kind": "action",
+          "explanation": "После постовой молитвы сразу начинается первый час.",
+          "source": "../../library/index.html?book=averky-taushev&section=index_split_037.xhtml"
+        }
+      ]
+    },
+    "tuesday-eve": {
+      "name": "Вечерня накануне",
+      "detail": "Понедельник второй седмицы вечером. Обычная великопостная вечерня без Литургии.",
+      "why": "Открывает собранный день. Далее последует великое повечерие.",
+      "parts": [
+        {
+          "name": "«Приидите, поклонимся», псалом 103 и великая ектения",
+          "kind": "common",
+          "explanation": "После изобразительных начинаем непосредственно с «Приидите, поклонимся» и предначинательного псалма.",
+          "source": "../../library/index.html?book=book-13&section=index.html%23chapter-0105"
+        },
+        {
+          "name": "18-я кафизма",
+          "kind": "common",
+          "explanation": "Читается по будничному постному порядку.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "«Господи, воззвах»",
+          "kind": "common",
+          "explanation": "По первым словам узнаём знакомый вечерний псалом.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Стихиры",
+          "kind": "day",
+          "explanation": "Назначенные стихиры ищем в Триоди и Минее.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_048.xhtml"
+        },
+        {
+          "name": "«Свете тихий» без вечернего входа",
+          "kind": "common",
+          "explanation": "Поем вечернюю песнь и переходим к чтениям. Для принятого обычного случая входа нет.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_048.xhtml"
+        },
+        {
+          "name": "Прокимны и чтения из Бытия и Притчей",
+          "kind": "day",
+          "explanation": "Чтения подбираются по дню второй седмицы.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_048.xhtml"
+        },
+        {
+          "name": "«Сподоби, Господи», просительная ектения и стиховна",
+          "kind": "day",
+          "explanation": "После паремий идут вечерние прошения и стихиры Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_048.xhtml"
+        },
+        {
+          "name": "«Ныне отпущаеши», Трисвятое и постовые тропари",
+          "kind": "common",
+          "explanation": "Песнь Симеона остаётся перед заключительным участком вечерни.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Молитва Ефрема Сирина и постовое завершение",
+          "kind": "action",
+          "explanation": "После поклонов следует положенное завершение с псалмом 33 и отпустом.",
+          "source": "../../library/index.html?book=typikon&section=index_split_067.xhtml"
+        }
+      ]
+    },
+    "wednesday-eve": {
+      "name": "Вечерня накануне",
+      "detail": "Вторник второй седмицы вечером. Обычная великопостная вечерня без Литургии.",
+      "why": "Открывает собранный день. Далее последует великое повечерие.",
+      "parts": [
+        {
+          "name": "«Приидите, поклонимся», псалом 103 и великая ектения",
+          "kind": "common",
+          "explanation": "После изобразительных начинаем непосредственно с «Приидите, поклонимся» и предначинательного псалма.",
+          "source": "../../library/index.html?book=book-13&section=index.html%23chapter-0105"
+        },
+        {
+          "name": "18-я кафизма",
+          "kind": "common",
+          "explanation": "Читается по будничному постному порядку.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "«Господи, воззвах»",
+          "kind": "common",
+          "explanation": "По первым словам узнаём знакомый вечерний псалом.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Стихиры",
+          "kind": "day",
+          "explanation": "Назначенные стихиры ищем в Триоди и Минее.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Свете тихий» без вечернего входа",
+          "kind": "common",
+          "explanation": "Поем вечернюю песнь и переходим к чтениям. Для принятого обычного случая входа нет.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "Прокимны и чтения из Бытия и Притчей",
+          "kind": "day",
+          "explanation": "Чтения подбираются по дню второй седмицы.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Сподоби, Господи», просительная ектения и стиховна",
+          "kind": "day",
+          "explanation": "После паремий идут вечерние прошения и стихиры Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Ныне отпущаеши», Трисвятое и постовые тропари",
+          "kind": "common",
+          "explanation": "Песнь Симеона остаётся перед заключительным участком вечерни.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Молитва Ефрема Сирина и постовое завершение",
+          "kind": "action",
+          "explanation": "После поклонов следует положенное завершение с псалмом 33 и отпустом.",
+          "source": "../../library/index.html?book=typikon&section=index_split_067.xhtml"
+        }
+      ]
+    },
+    "tuesday-ending": {
+      "name": "Вечерня без ЛПД",
+      "detail": "Вторник второй седмицы вечером. Обычная великопостная вечерня без Литургии.",
+      "why": "После изобразительных, на переходе к следующему дню.",
+      "parts": [
+        {
+          "name": "«Приидите, поклонимся», псалом 103 и великая ектения",
+          "kind": "common",
+          "explanation": "После изобразительных начинаем непосредственно с «Приидите, поклонимся» и предначинательного псалма.",
+          "source": "../../library/index.html?book=book-13&section=index.html%23chapter-0105"
+        },
+        {
+          "name": "18-я кафизма",
+          "kind": "common",
+          "explanation": "Читается по будничному постному порядку.",
+          "source": "../../library/index.html?book=typikon&section=index_split_018.xhtml"
+        },
+        {
+          "name": "«Господи, воззвах»",
+          "kind": "common",
+          "explanation": "По первым словам узнаём знакомый вечерний псалом.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Стихиры",
+          "kind": "day",
+          "explanation": "Назначенные стихиры ищем в Триоди и Минее.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Свете тихий» без вечернего входа",
+          "kind": "common",
+          "explanation": "Поем вечернюю песнь и переходим к чтениям. Для принятого обычного случая входа нет.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "Прокимны и чтения из Бытия и Притчей",
+          "kind": "day",
+          "explanation": "Чтения подбираются по дню второй седмицы.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Сподоби, Господи», просительная ектения и стиховна",
+          "kind": "day",
+          "explanation": "После паремий идут вечерние прошения и стихиры Триоди.",
+          "source": "../../library/index.html?book=lenten-triodion-part-1&section=index_split_050.xhtml"
+        },
+        {
+          "name": "«Ныне отпущаеши», Трисвятое и постовые тропари",
+          "kind": "common",
+          "explanation": "Песнь Симеона остаётся перед заключительным участком вечерни.",
+          "source": "../../library/index.html?book=horologion&section=index_split_017.xhtml"
+        },
+        {
+          "name": "Молитва Ефрема Сирина и постовое завершение",
+          "kind": "action",
+          "explanation": "После поклонов следует положенное завершение с псалмом 33 и отпустом.",
+          "source": "../../library/index.html?book=typikon&section=index_split_067.xhtml"
+        }
+      ]
+    }
+  }
+}

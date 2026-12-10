@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Verify the second lesson and whole-service assembly."""
+
+import argparse
+import json
+import shutil
+import time
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSET = "assets/liturgics/lesson-02-assembly.json"
+PATH = "subjects/liturgics/2027/practicum/lessons/"
+DATA = json.loads((ROOT / ASSET).read_text(encoding="utf-8"))
+ORDER = {
+    "weekday": ["ferial-vespers", "small-compline", "midnight", "ferial-matins", "weekday-h1",
+                "weekday-h3", "weekday-h6", "chrysostom", "weekday-h9"],
+    "sunday": ["small-vespers-indiction", "indiction-vigil", "indiction-h3", "indiction-h6",
+               "chrysostom", "indiction-h9"],
+    "wednesday": ["wednesday-eve", "great-compline", "post-midnight", "wednesday-matins",
+                  "wednesday-h1", "wednesday-h3", "wednesday-h6", "wednesday-h9", "typica", "presanctified"],
+    "orthodoxy": ["small-vespers-orthodoxy", "orthodoxy-vigil", "orthodoxy-h3", "orthodoxy-h6",
+                  "basil", "orthodoxy-h9"],
+    "tuesday": ["tuesday-eve", "great-compline", "post-midnight", "tuesday-matins", "tuesday-h1",
+                "tuesday-h3", "tuesday-h6", "tuesday-h9", "typica", "tuesday-ending"],
+}
+
+
+def get(url):
+    with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=12) as response:
+        return response.read()
+
+
+def wait_for_edition(base):
+    pending = None
+    for attempt in range(35):
+        try:
+            asset = json.loads(get(base + ASSET + "?checked=" + str(attempt)))
+            lesson = get(base + PATH + "02.html")
+            assert asset == DATA and b'id="lesson-02-practice"' in lesson
+            return
+        except Exception as error:
+            pending = error
+            time.sleep(8)
+    raise RuntimeError("The new lesson and its data have not deployed") from pending
+
+
+def handle(page, location, card):
+    return page.locator(f'#{location} .service-brick[data-id="{card}"] .service-handle')
+
+
+def keyboard_move(page, source, card, direction=None):
+    handle(page, source, card).press("Space")
+    if direction:
+        page.keyboard.press(direction)
+    page.keyboard.press("Enter")
+
+
+def coordinates(node):
+    box = node.bounding_box()
+    return round(box["x"] + box["width"] / 2), round(box["y"] + min(28, box["height"] / 2))
+
+
+def check_whole_card(browser, url, method):
+    width = 390 if method == "touch" else 1440
+    context = browser.new_context(
+        viewport={"width": width, "height": 920},
+        is_mobile=method == "touch",
+        has_touch=method == "touch",
+        reduced_motion="reduce",
+    )
+    page = context.new_page()
+    page.goto(url + "?case=weekday", wait_until="domcontentloaded")
+    brick = page.locator('#sand .service-brick[data-id="ferial-vespers"]')
+    drag_handle = brick.locator(".service-handle")
+    drag_handle.scroll_into_view_if_needed()
+    labels = brick.locator(".service-part-button span").all_text_contents()
+    assert labels == [part["name"] for part in DATA["cards"]["ferial-vespers"]["parts"]]
+    trigger = brick.locator(".service-part-button").first
+    if method == "touch":
+        trigger.tap()
+    elif method == "keyboard":
+        drag_handle.focus()
+        page.keyboard.press("Tab")
+        page.keyboard.press("Tab")
+    else:
+        trigger.hover()
+    expect(trigger).to_have_attribute("aria-expanded", "true")
+    expect(brick.locator(".service-part-info").first).to_contain_text("сотворение мира")
+
+    drag_handle.scroll_into_view_if_needed()
+    x, y = coordinates(drag_handle)
+    tx, ty = coordinates(page.locator("#pyramid"))
+    if method == "keyboard":
+        keyboard_move(page, "sand", "ferial-vespers")
+    elif method == "mouse":
+        page.mouse.move(x, y)
+        page.mouse.down()
+        expect(page.locator(".service-ghost li")).to_have_count(len(labels))
+        page.mouse.move(tx, ty, steps=8)
+        page.mouse.up()
+    else:
+        cdp = context.new_cdp_session(page)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+        expect(page.locator(".service-ghost li")).to_have_count(len(labels))
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": tx, "y": ty}]})
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    moved = page.locator('#pyramid .service-brick[data-id="ferial-vespers"]')
+    expect(moved).to_have_count(1)
+    assert moved.locator(".service-part-button span").all_text_contents() == labels
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+    print(f"CARD PASS {method}: {len(labels)} visible parts before, during and after transfer", flush=True)
+    context.close()
+
+
+def check_case(browser, url, slug):
+    context = browser.new_context(viewport={"width": 1360, "height": 900}, reduced_motion="reduce")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    uri = url + "?case=" + slug
+    page.goto(uri, wait_until="domcontentloaded")
+    case = DATA["cases"][slug]
+    expected_order = ORDER[slug]
+    assert case["order"] == expected_order and len(case["explain"]) == 2
+    expect(page.locator("#sand .service-brick")).to_have_count(len(expected_order) + len(case["extra"]))
+    expect(page.locator('[aria-current="page"][data-training-case]')).to_have_attribute("data-training-case", slug)
+    page.locator("#checkBtn").click()
+    expect(page.locator("#report")).to_contain_text("Не хватает")
+    page.locator("#hintBtn").click()
+    expect(page.locator("#hintFeedback")).to_contain_text(case["hintMissing"])
+    if slug == "weekday":
+        extra = case["extra"][0]
+        keyboard_move(page, "sand", extra)
+        page.locator("#checkBtn").click()
+        expect(page.locator("#report")).to_contain_text("Посторонние")
+        keyboard_move(page, "pyramid", extra, "ArrowLeft")
+    for card in expected_order:
+        keyboard_move(page, "sand", card)
+    page.locator("#checkBtn").click()
+    expect(page.locator("#report")).to_contain_text("Порядок суток собран верно")
+    for prompt in case["explain"]:
+        expect(page.locator("#report")).to_contain_text(prompt)
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator("#pyramid .service-brick")).to_have_count(len(expected_order))
+    assert page.locator("#pyramid .service-brick").evaluate_all("els => els.map(el => el.dataset.id)") == expected_order
+    assert not errors, errors
+    print(f"CASE PASS {slug}: {len(expected_order)} whole services, two oral explanations, order retained", flush=True)
+    context.close()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base", default="https://exams.logoscosmos.org/")
+    parser.add_argument("--wait", action="store_true")
+    parser.add_argument("--ignore-tls", action="store_true")
+    options = parser.parse_args()
+    base = options.base.rstrip("/") + "/"
+    if options.wait:
+        wait_for_edition(base)
+    url = base + PATH + "02-assembly.html"
+    with sync_playwright() as playwright:
+        chrome = shutil.which("google-chrome") or shutil.which("chromium")
+        browser = playwright.chromium.launch(
+            args=["--no-sandbox", "--disable-dev-shm-usage"] + (["--ignore-certificate-errors"] if options.ignore_tls else []),
+            **({"executable_path": chrome} if chrome else {}),
+        )
+        for width in (1440, 390):
+            page = browser.new_page(viewport={"width": width, "height": 920})
+            page.goto(base + PATH + "02.html#lesson-02-practice", wait_until="domcontentloaded")
+            expect(page.locator("#lesson-02-practice")).to_have_text("Практика. Соберите сутки целыми службами")
+            expect(page.locator('a[href^="02-assembly.html?case="]').filter(has_text="Среда Постной Триоди")).to_be_visible()
+            expect(page.locator("#lesson-02-thomas")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+            page.close()
+        for method in ("mouse", "keyboard", "touch"):
+            check_whole_card(browser, url, method)
+        for slug in ORDER:
+            check_case(browser, url, slug)
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()
