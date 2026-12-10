@@ -303,7 +303,9 @@ def main():
         for q in lesson_questions[n - 1]:
             if all(link not in lesson for link in (f"q{q:02d}-l3.html", f"q{q:02d}.html")):
                 raise ValueError(f"Lesson {n}: missing question or L3 link for {q}")
-        if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",lesson):
+        # This checks course wording. The lecture discusses the duration of services.
+        outline = re.sub(r'<article class="liturgics-intro">.*?</article>', '', lesson, count=1, flags=re.S)
+        if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг|[Пп]родолжительность|150 минут|2 часа 30 минут",outline):
             raise ValueError("Obsolete course wording on " + lesson_path)
         if n == 1:
             if not all(token in lesson for token in ('id="annual"', 'id="prayers"', 'id="lesson-01-quiz"', 'href="01-practice.html"', 'href="01-assembly.html"')) or '<textarea' in lesson:
