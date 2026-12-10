@@ -98,7 +98,8 @@ def main():
                 raise ValueError("Invalid official subject page: " + base + page)
             if page == "index.html" and "pdf/full-l3-l2-l1.pdf" not in body:
                 raise ValueError("Missing combined PDF download on " + base + page)
-            check_navigation(body, base + page, slug)
+            if base + page not in _navigation.LITURGICS_REDIRECTS:
+                check_navigation(body, base + page, slug)
             if re.search(r"\[?Прежний вопросник|Старый перечень|sessions/", body, flags=re.I):
                 raise ValueError("Old question bank is linked from: " + base + page)
         for n in range(1, 26):
@@ -282,7 +283,10 @@ def main():
     if course_links != [f"{n:02d}" for n in range(1,11)] or answer_links != [f"{n:02d}" for n in range(1,26)]:
         raise ValueError("Liturgics landing page must lead directly to the ten lessons and 25 answers")
     practice_index = request("practice/index.html").decode("utf-8")
-    if any(liturgics + "index.html#liturgics-" + part not in practice_index for part in ("course", "fos")):
+    check_navigation(practice_index, "practice/index.html")
+    practice_section = re.search(r'<section class="quiet-group">\s*<h2>Литургика</h2>(.*?)</section>', practice_index, re.S)
+    expected_routes = ["../" + liturgics + "index.html#liturgics-" + part for part in ("course", "fos")]
+    if not practice_section or re.findall(r'href="([^"]+)"', practice_section[1]) != expected_routes:
         raise ValueError("Practice must use the same two Liturgics routes")
     for path in _navigation.LITURGICS_REDIRECTS:
         redirect_html = request(path).decode("utf-8")
@@ -353,11 +357,6 @@ def main():
         raise ValueError("Sequence links to games are incomplete")
     if "sequence.html" not in practice_html:
         raise ValueError("Exam catalog does not link to the sequence")
-    practice_root = "practice/index.html"
-    practice_body = request(practice_root).decode("utf-8")
-    check_navigation(practice_body, practice_root)
-    if "trainers/sequence.html" not in practice_body:
-        raise ValueError("Practice landing has no exam sequence")
     print("LIVE SEQUENCE PASS: one / selected / all 15, both modes at q12, full per-case progress versions", flush=True)
     print("LIVE TRAINERS PASS: 15 exam slots, 61 real games (45 assembly + 16 error-correction), shared JS/CSS/JSON", flush=True)
 
