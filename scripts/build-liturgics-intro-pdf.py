@@ -5,6 +5,7 @@ import argparse
 import hashlib
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
 
 import fitz
 from bs4 import BeautifulSoup
@@ -15,7 +16,7 @@ from weasyprint import CSS, HTML
 PAGE_URL = "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html"
 ASSETS = "assets/images/liturgics/introduction"
 FIGURES = [
-    ("annual.jpg", 1280, 827, "1090de07eabcae999d7ef409858dc0ed8b9bbb49bdd591d669557e4d6d5da571"),
+    ("godovoy-bogosluzhebny-krug-kinovar.svg", 1650, 1128, "205bdf02c745ffb31de0bcd68eda61641ef44eeadf1bd404a5a5964c278ca9fd"),
     ("weekly.webp", 960, 720, "e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),
     ("daily.webp", 768, 771, "6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),
     ("intersection.webp", 640, 496, "eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),
@@ -131,8 +132,12 @@ def build(root, output, proof):
         path = root / ASSETS / name
         assert Path(image["src"]).name == name
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
-        with Image.open(path) as original:
-            assert original.size == (width, height)
+        if path.suffix == ".svg":
+            svg = ElementTree.parse(path).getroot()
+            assert svg.attrib["viewBox"] == f"0 0 {width} {height}"
+        else:
+            with Image.open(path) as original:
+                assert original.size == (width, height)
     heading = soup.new_tag("h2", id="practice")
     heading.string = "Практическая работа"
     paragraph = soup.new_tag("p")
@@ -164,6 +169,9 @@ def build(root, output, proof):
     with fitz.open(output) as pdf:
         dimensions = []
         text = []
+        vector_name, vector_width, vector_height, _ = FIGURES[0]
+        vector_url = urljoin(PAGE_URL, f"/{ASSETS}/{vector_name}")
+        vector_pages = []
         if proof:
             proof.mkdir(parents=True, exist_ok=True)
         for index, page in enumerate(pdf, start=1):
@@ -173,16 +181,26 @@ def build(root, output, proof):
             for info in page.get_image_info():
                 dimensions.append((info["width"], info["height"]))
                 assert page.rect.contains(fitz.Rect(info["bbox"])), (index, info["bbox"])
+            for link in page.get_links():
+                if link.get("uri") != vector_url or link["from"].is_empty:
+                    continue
+                bounds = link["from"]
+                assert page.rect.contains(bounds)
+                assert abs(bounds.height / bounds.width - vector_height / vector_width) < .01
+                paths = [path for path in page.get_drawings() if bounds.contains(path["rect"])]
+                assert len(paths) > 100, "The annual circle must be drawn as a vector figure"
+                vector_pages.append(index)
             if proof:
                 page.get_pixmap(matrix=fitz.Matrix(1, 1), alpha=False).save(proof / f"page-{index:02d}.png")
-        assert dimensions == [(width, height) for _, width, height, _ in FIGURES], dimensions
+        assert len(vector_pages) == 1, vector_pages
+        assert dimensions == [(width, height) for name, width, height, _ in FIGURES if not name.endswith(".svg")], dimensions
         assert "Введение в Литургику" in text[0]
         if soup.select_one(".intro-reference"):
             printed = " ".join(" ".join(text).split())
             assert printed.index("Рождество Богородицы в четверг") < printed.index("Справочные материалы")
             assert "восемь исполнений стихир из Минеи" in printed
         print(
-            "PDF PASS:", len(pdf), "pages; five original pixel sizes and order; no image clipping;",
+            "PDF PASS:", len(pdf), "pages; vector annual circle, four original raster figures; no image clipping;",
             output.stat().st_size, "bytes; SHA256", hashlib.sha256(output.read_bytes()).hexdigest(),
         )
 

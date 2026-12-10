@@ -8,13 +8,19 @@ BASE="https://exams.logoscosmos.org/"
 SUBJECT=BASE+"subjects/liturgics/2027/"
 LESSON=SUBJECT+"practicum/lessons/01.html"
 PRACTICE_LINK = "01-practice.html"
-FIGURES=[("annual.jpg",1280,827,"1090de07eabcae999d7ef409858dc0ed8b9bbb49bdd591d669557e4d6d5da571"),("weekly.webp",960,720,"e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),("daily.webp",768,771,"6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),("intersection.webp",640,496,"eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),("service-composition.png",1419,2048,"f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4")]
+FIGURES = [
+    ("godovoy-bogosluzhebny-krug-kinovar.svg", 1650, 1128, "205bdf02c745ffb31de0bcd68eda61641ef44eeadf1bd404a5a5964c278ca9fd"),
+    ("weekly.webp", 960, 720, "e9d8d32785fdd3b18695e08379ddc6b9ee98adb8be5064c0cc2dc16b915b50f0"),
+    ("daily.webp", 768, 771, "6116d8cf53ecc75fae812ed8f446904bc7463082d51aac543c85eac55cf47244"),
+    ("intersection.webp", 640, 496, "eb8a8e5ad521463c3117d868327100508822bb2ff96e36659c2218d3fa4912b5"),
+    ("service-composition.png", 1419, 2048, "f60e36751fea7f29ab3a983f32ea2cd67ea7db1380896d126be702bfd1c52cc4"),
+]
 def get(url):return urlopen(Request(url,headers={"Cache-Control":"no-cache","User-Agent":"BPDS-ZRP06"}),timeout=15).read()
 def ready():
     for _ in range(35):
         try:
             source = get(LESSON)
-            if b'data-introduction-version="lesson01-v6"' in source and b'href="01-practice.html"' in source:
+            if b'data-introduction-version="lesson01-v6"' in source and FIGURES[0][0].encode() in source and b'href="01-practice.html"' in source:
                 return
         except Exception:pass
         time.sleep(8)
@@ -124,6 +130,13 @@ def main():
                 assert (data["w"],data["h"])==(w,h),data
                 b=data["b"];assert b["width"]<=w+1 and b["width"]<=width and abs(b["height"]/b["width"]-h/w)<.01,(name,width,data)
                 assert im.locator("..").get_attribute("href").endswith(name)
+                if name.endswith(".svg"):
+                    with page.context.expect_page() as opened:
+                        im.locator("..").click()
+                    enlarged = opened.value
+                    expect(enlarged).to_have_url(BASE+"assets/images/liturgics/introduction/"+name)
+                    expect(enlarged.locator("svg")).to_have_attribute("viewBox", f"0 0 {w} {h}")
+                    enlarged.close()
                 print("IMAGE PASS",width,name,round(b["width"]),round(b["height"]),flush=True)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
             expect(page.locator('textarea')).to_have_count(0)
@@ -137,5 +150,5 @@ def main():
             expect(page).to_have_url(LESSON+"#books")
             page.close()
         browser.close()
-    print("LIVE PASS: five original images, no upscale/crop/overflow, desktop/mobile, lesson navigation",flush=True)
+    print("LIVE PASS: five approved figures, no upscale/crop/overflow, desktop/mobile, lesson navigation",flush=True)
 if __name__=="__main__":main()
