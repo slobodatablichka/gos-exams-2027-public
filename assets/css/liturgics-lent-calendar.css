@@ -1,0 +1,312 @@
+.lent-calendar {
+  --lent-ink: #29231d;
+  --lent-muted: #645449;
+  --lent-red: #8d3027;
+  --lent-line: #d7c8b3;
+  --lent-card: #fffcf5;
+  --lent-sans: "PT Sans", sans-serif;
+  color: var(--lent-ink);
+  margin-block: 2rem 2.5rem;
+}
+
+.lent-calendar__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: clamp(.85rem, 2.4vw, 1.65rem);
+  border-block: 1px solid var(--lent-line);
+  border-block-start: 3px solid var(--lent-red);
+  background: #f0e7d8;
+}
+
+.lent-calendar .lent-calendar__head h3 {
+  margin: 0;
+  color: var(--lent-red);
+  font-size: clamp(1.38rem, 1.02rem + 1.5vw, 2.22rem);
+  line-height: 1.24;
+}
+
+.lent-calendar .lent-calendar__period {
+  margin: 0;
+  font-family: var(--lent-sans);
+  font-size: 1rem;
+  color: var(--lent-muted);
+}
+
+.lent-calendar__period strong {
+  display: inline-block;
+  margin-inline-end: .3em;
+  color: var(--lent-ink);
+}
+
+.lent-calendar :is(.lent-calendar__legend, .lent-week__days, .lent-day__notes) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lent-calendar :is(.lent-calendar__legend, .lent-week__days, .lent-day__notes) > li {
+  margin: 0;
+}
+
+.lent-calendar .lent-calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.1rem;
+  margin-block: 1rem .5rem;
+  font: 1rem/1.35 var(--lent-sans);
+}
+
+.lent-calendar__legend li {
+  display: flex;
+  align-items: baseline;
+  gap: .42rem;
+}
+
+.lent-legend-dot {
+  flex: 0 0 .63rem;
+  block-size: .63rem;
+  border: 1px solid var(--rite-ink);
+  border-radius: 50%;
+  background: var(--rite-wash);
+}
+
+.lent-rite--presanctified { --rite-ink: #30584d; --rite-wash: #e6efe7; }
+.lent-rite--basil { --rite-ink: #745021; --rite-wash: #f5ead1; }
+.lent-rite--chrysostom { --rite-ink: #76352d; --rite-wash: #f6e5de; }
+.lent-rite--none { --rite-ink: #625348; --rite-wash: transparent; }
+
+.lent-calendar .lent-calendar__reading,
+.lent-calendar .lent-week__note {
+  max-inline-size: 78ch;
+  color: var(--lent-muted);
+  font: 1rem/1.5 var(--lent-sans);
+}
+
+.lent-calendar__jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+  margin-block: .9rem 1.1rem;
+  font: 1rem/1.3 var(--lent-sans);
+}
+
+.lent-calendar__jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.3rem;
+  padding: .32rem .62rem;
+  border: 1px solid var(--lent-line);
+  border-radius: .25rem;
+  background: var(--lent-card);
+  text-decoration: none;
+}
+
+.lent-calendar__jumps a:hover { background: #f0e7d8; }
+
+.lent-calendar__jumps .lent-jump-pascha {
+  background: var(--lent-red);
+  border-color: var(--lent-red);
+  color: #fffaf0;
+}
+
+.lent-calendar__jumps .lent-jump-pascha:hover { background: #74251e; }
+
+.lent-calendar__weekdays { display: none; }
+.lent-week + .lent-week { margin-block-start: 1rem; }
+
+.lent-week__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .12rem .75rem;
+  padding: .4rem .68rem;
+  margin-block-end: .38rem;
+  border-block: 1px solid var(--lent-line);
+  background: #eee5d6;
+  color: var(--lent-muted);
+  font: .94rem/1.3 var(--lent-sans);
+}
+
+.lent-calendar .lent-week__heading h4 {
+  margin: 0;
+  color: var(--lent-ink);
+  font: 700 1.12rem/1.4 Literata, Georgia, serif;
+}
+
+.lent-week--holy .lent-week__heading {
+  border-color: #bda091;
+  background: #f1e0d7;
+}
+
+.lent-week__days {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .38rem;
+}
+
+.lent-day {
+  display: grid;
+  grid-template-columns: 3.35rem minmax(0, 1fr);
+  column-gap: .68rem;
+  min-inline-size: 0;
+  padding: .55rem .68rem;
+  border: 1px solid var(--lent-line);
+  border-radius: .25rem;
+  background: var(--lent-card);
+  font-size: .9375rem;
+  line-height: 1.42;
+}
+
+.lent-day--sunday,
+.lent-day--feast {
+  background: #f8eedf;
+  border-color: #cbb398;
+}
+
+.lent-day:target {
+  outline: 2px solid var(--lent-red);
+  outline-offset: 2px;
+}
+
+.lent-day__date {
+  display: flex;
+  align-content: flex-start;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .17rem .3rem;
+  color: var(--lent-muted);
+  font: .875rem/1.16 var(--lent-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.lent-day__weekday {
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.lent-day__number {
+  color: var(--lent-ink);
+  font: 600 1.62rem/.93 Literata, Georgia, serif;
+}
+
+.lent-day--sunday .lent-day__number,
+.lent-day--feast .lent-day__number { color: var(--lent-red); }
+.lent-day__month { flex-basis: 100%; }
+.lent-day__body { min-inline-size: 0; align-self: center; }
+
+.lent-calendar .lent-day__title {
+  margin-block: 0 .33rem;
+  font-weight: 700;
+  line-height: 1.32;
+  hyphens: auto;
+}
+
+.lent-rite {
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: .18rem .34rem;
+  border-radius: .19rem;
+  color: var(--rite-ink);
+  background: var(--rite-wash);
+  font: 700 .9rem/1.2 var(--lent-sans);
+}
+
+.lent-rite--none { padding-inline: 0; font-weight: 400; }
+
+.lent-calendar .lent-day__vespers {
+  margin: .3rem 0 0;
+  color: var(--lent-muted);
+  font: .9rem/1.32 var(--lent-sans);
+}
+
+.lent-calendar .lent-day__notes {
+  display: grid;
+  gap: .33rem;
+  margin-block-start: .43rem;
+  padding-block-start: .37rem;
+  border-block-start: 1px solid var(--lent-line);
+  font: .9375rem/1.36 var(--lent-sans);
+  hyphens: auto;
+}
+
+.lent-note__time {
+  display: block;
+  color: var(--lent-muted);
+  font-size: .84em;
+  font-weight: 700;
+}
+
+.lent-note--canon { color: #653e5f; }
+.lent-note--memorial { color: #455369; }
+
+.lent-day__practice {
+  display: block;
+  width: fit-content;
+  padding-block-start: .35rem;
+  font: 700 .89rem/1.35 var(--lent-sans);
+}
+
+.lent-day--pascha {
+  --lent-ink: #fffaf0;
+  --lent-muted: #f6ddcb;
+  --lent-line: #ad6459;
+  border-color: var(--lent-red);
+  color: var(--lent-ink);
+  background: var(--lent-red);
+}
+
+.lent-day--pascha .lent-day__number { color: inherit; }
+.lent-day--pascha .lent-day__title { font-size: 1.16em; }
+.lent-week__note { margin-block: .62rem 0; }
+.lent-calendar__notes { margin-block-start: 1rem; }
+.lent-calendar__notes p { margin-block: .55rem 0; }
+
+@media (min-width: 565px) and (max-width: 879px) {
+  .lent-week__days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lent-day--sunday { grid-column: 1 / -1; }
+}
+
+@media (min-width: 880px) {
+  .lent-calendar {
+    --lent-width: min(1190px, calc(100vw - 4.5rem));
+    inline-size: var(--lent-width);
+    margin-inline: calc((100% - var(--lent-width)) / 2);
+  }
+
+  .lent-calendar__weekdays,
+  .lent-week__days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .48rem;
+  }
+
+  .lent-calendar__weekdays {
+    margin-block-end: .4rem;
+    padding-block: .25rem;
+    color: var(--lent-muted);
+    text-align: center;
+    font: 700 .9rem/1.25 var(--lent-sans);
+  }
+
+  .lent-calendar__weekdays span:last-child { color: var(--lent-red); }
+  .lent-week + .lent-week { margin-block-start: 1.22rem; }
+
+  .lent-day {
+    display: block;
+    padding: .63rem clamp(.42rem, 1.13vw - .22rem, .76rem);
+  }
+
+  .lent-day__date {
+    flex-wrap: nowrap;
+    gap: .36rem;
+    margin-block-end: .58rem;
+  }
+
+  .lent-day__weekday { display: none; }
+  .lent-day__number { font-size: 2rem; }
+  .lent-day__month { flex-basis: auto; }
+}

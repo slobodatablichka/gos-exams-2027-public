@@ -1,0 +1,215 @@
+liturgies:
+  presanctified:
+    short: ЛПД
+    name: Литургия Преждеосвященных Даров
+  basil:
+    short: Василия Великого
+    name: Литургия святителя Василия Великого
+  chrysostom:
+    short: Иоанна Златоуста
+    name: Литургия святителя Иоанна Златоуста
+  none:
+    short: Без литургии
+    name: День без литургии
+
+weeks:
+  - id: lent-week-1
+    title: 1-я седмица
+    range: 15–21 марта
+    days:
+      - date: '2027-03-15'
+        title: Начало Великого поста
+        liturgy: none
+        notes:
+          - {kind: canon, time: Вечером, text: Великий канон на повечерии}
+      - date: '2027-03-16'
+        liturgy: none
+        notes:
+          - {kind: canon, time: Вечером, text: Великий канон на повечерии}
+      - date: '2027-03-17'
+        liturgy: presanctified
+        notes:
+          - {kind: canon, time: Вечером, text: Великий канон на повечерии}
+      - date: '2027-03-18'
+        liturgy: none
+        notes:
+          - {kind: canon, time: Вечером, text: Великий канон на повечерии}
+      - date: '2027-03-19'
+        liturgy: presanctified
+        notes:
+          - {text: Молебное пение вмч. Феодору Тирону и благословение колива}
+      - date: '2027-03-20'
+        title: Память вмч. Феодора Тирона
+        liturgy: chrysostom
+      - date: '2027-03-21'
+        title: Торжество Православия
+        liturgy: basil
+        practice: orthodoxy
+        notes:
+          - {text: Чин Торжества Православия по расписанию храма}
+
+  - id: lent-week-2
+    title: 2-я седмица
+    range: 22–28 марта
+    days:
+      - date: '2027-03-22'
+        title: 40 Севастийских мучеников
+        liturgy: presanctified
+      - date: '2027-03-23'
+        liturgy: none
+        practice: tuesday
+      - date: '2027-03-24'
+        liturgy: presanctified
+        practice: wednesday
+      - {date: '2027-03-25', liturgy: none}
+      - {date: '2027-03-26', liturgy: presanctified}
+      - date: '2027-03-27'
+        title: Родительская суббота
+        liturgy: chrysostom
+        notes:
+          - {kind: memorial, text: Поминовение усопших}
+      - date: '2027-03-28'
+        title: Свт. Григория Паламы
+        liturgy: basil
+
+  - id: lent-week-3
+    title: 3-я седмица
+    range: 29 марта — 4 апреля
+    days:
+      - {date: '2027-03-29', liturgy: none}
+      - {date: '2027-03-30', liturgy: none}
+      - {date: '2027-03-31', liturgy: presanctified}
+      - {date: '2027-04-01', liturgy: none}
+      - {date: '2027-04-02', liturgy: presanctified}
+      - date: '2027-04-03'
+        title: Родительская суббота
+        liturgy: chrysostom
+        notes:
+          - {kind: memorial, text: Поминовение усопших}
+          - {time: Вечером, text: Вынос Креста на воскресном бдении}
+      - date: '2027-04-04'
+        title: Неделя Крестопоклонная
+        liturgy: basil
+
+  - id: lent-week-4
+    title: 4-я седмица
+    range: 5–11 апреля
+    days:
+      - date: '2027-04-05'
+        title: Служба Креста
+        liturgy: none
+        notes:
+          - {text: К будничной службе добавлены песнопения Креста со среды 7 апреля}
+      - date: '2027-04-06'
+        title: Предпразднство Благовещения
+        liturgy: none
+        notes:
+          - {time: Вечером, text: Бдение с великим повечерием}
+      - date: '2027-04-07'
+        title: Благовещение Пресвятой Богородицы
+        liturgy: chrysostom
+        with_vespers: true
+        feast: true
+      - date: '2027-04-08'
+        title: Отдание Благовещения
+        liturgy: none
+      - date: '2027-04-09'
+        liturgy: presanctified
+        notes:
+          - {text: Поклонение Кресту в конце изобразительных}
+      - date: '2027-04-10'
+        title: Родительская суббота
+        liturgy: chrysostom
+        notes:
+          - {kind: memorial, text: Поминовение усопших}
+      - date: '2027-04-11'
+        title: Прп. Иоанна Лествичника
+        liturgy: basil
+
+  - id: lent-week-5
+    title: 5-я седмица
+    range: 12–18 апреля
+    days:
+      - {date: '2027-04-12', liturgy: none}
+      - {date: '2027-04-13', liturgy: none}
+      - date: '2027-04-14'
+        liturgy: presanctified
+        notes:
+          - {kind: canon, time: Обычно вечером, text: Мариино стояние на утрене четверга}
+      - date: '2027-04-15'
+        title: Четверг Великого канона
+        liturgy: presanctified
+        notes:
+          - {text: Полный Великий канон и житие прп. Марии Египетской на утрене}
+      - date: '2027-04-16'
+        liturgy: presanctified
+        notes:
+          - {time: Обычно вечером, text: Акафист Богородице на утрене субботы}
+      - date: '2027-04-17'
+        title: Суббота Акафиста
+        liturgy: chrysostom
+        notes:
+          - {text: Похвала Пресвятой Богородицы}
+      - date: '2027-04-18'
+        title: Прп. Марии Египетской
+        liturgy: basil
+
+  - id: lent-week-6
+    title: 6-я седмица
+    range: 19–25 апреля
+    days:
+      - {date: '2027-04-19', liturgy: none}
+      - {date: '2027-04-20', liturgy: none}
+      - {date: '2027-04-21', liturgy: presanctified}
+      - {date: '2027-04-22', liturgy: none}
+      - date: '2027-04-23'
+        title: Завершение Четыредесятницы
+        liturgy: presanctified
+      - date: '2027-04-24'
+        title: Лазарева суббота
+        liturgy: chrysostom
+        notes:
+          - {time: Вечером, text: Бдение Входа Господня и благословение ветвей на утрене}
+      - date: '2027-04-25'
+        title: Вход Господень в Иерусалим
+        liturgy: chrysostom
+        feast: true
+
+  - id: lent-holy-week
+    title: Страстная седмица и Пасха
+    range: 26 апреля — 2 мая
+    days:
+      - date: '2027-04-26'
+        title: Великий понедельник
+        liturgy: presanctified
+      - date: '2027-04-27'
+        title: Великий вторник
+        liturgy: presanctified
+      - date: '2027-04-28'
+        title: Великая среда
+        liturgy: presanctified
+      - date: '2027-04-29'
+        title: Великий четверг
+        liturgy: basil
+        with_vespers: true
+        notes:
+          - {text: Воспоминание Тайной вечери}
+          - {text: Чин омовения ног по местному порядку}
+          - {time: Обычно вечером, text: Утреня Великой пятницы с 12 Страстными Евангелиями}
+      - date: '2027-04-30'
+        title: Великая пятница
+        liturgy: none
+        notes:
+          - {time: Утром, text: Царские часы}
+          - {text: Вечерня с выносом Плащаницы}
+          - {time: Обычно вечером, text: Утреня Великой субботы с чином погребения Плащаницы}
+      - date: '2027-05-01'
+        title: Великая суббота
+        liturgy: basil
+        with_vespers: true
+      - date: '2027-05-02'
+        title: Пасха Христова
+        liturgy: chrysostom
+        pascha: true
+        notes:
+          - {time: В пасхальную ночь, text: 'Крестный ход, утреня и Пасхальные часы'}

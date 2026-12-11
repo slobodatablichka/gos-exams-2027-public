@@ -1,0 +1,81 @@
+{% assign calendar = site.data.lent_calendar_2027 %}
+{% assign weekday_names = 'Понедельник|Вторник|Среда|Четверг|Пятница|Суббота|Воскресенье' | split: '|' %}
+{% assign weekday_shorts = 'пн|вт|ср|чт|пт|сб|вс' | split: '|' %}
+{% assign months = 'марта|апреля|мая' | split: '|' %}
+{% assign liturgy_keys = 'presanctified|basil|chrysostom|none' | split: '|' %}
+
+<section class="lent-calendar" aria-labelledby="lent-calendar-2027">
+  <header class="lent-calendar__head">
+    <h3 id="lent-calendar-2027">Службы Великого поста в 2027 году</h3>
+    <p class="lent-calendar__period"><strong>15 марта — 2 мая</strong> <span>по новому стилю</span></p>
+  </header>
+
+  <ul class="lent-calendar__legend" role="list" aria-label="Виды литургии в календаре">
+    {% for kind in liturgy_keys %}
+      <li><span class="lent-legend-dot lent-rite--{{ kind }}" aria-hidden="true"></span>{{ calendar.liturgies[kind].name }}{% if kind == 'presanctified' %} (ЛПД){% endif %}</li>
+    {% endfor %}
+  </ul>
+  <p class="lent-calendar__reading">«Неделя» в названии службы означает воскресенье. Преждеосвященную литургию по уставу соединяют с вечерней. Помета «вечером» относится к указанной гражданской дате. Время начала службы уточняйте в расписании храма.</p>
+
+  <nav class="lent-calendar__jumps" aria-label="Перейти к седмице календаря">
+    {% for week in calendar.weeks %}
+      <a href="#{{ week.id }}">{% if forloop.last %}Страстная{% else %}{{ week.title }}{% endif %}</a>
+    {% endfor %}
+    <a class="lent-jump-pascha" href="#lent-day-2027-05-02">Пасха</a>
+  </nav>
+
+  <div class="lent-calendar__weekdays" aria-hidden="true">
+    {% for weekday in weekday_names %}<span>{{ weekday }}</span>{% endfor %}
+  </div>
+
+  {% for week in calendar.weeks %}
+    <section class="lent-week{% if forloop.last %} lent-week--holy{% endif %}" aria-labelledby="{{ week.id }}">
+      <div class="lent-week__heading">
+        <h4 id="{{ week.id }}">{{ week.title }}</h4>
+        <span>{{ week.range }}</span>
+      </div>
+      <ul class="lent-week__days" role="list">
+        {% for day in week.days %}
+          {% assign weekday_no = forloop.index0 %}
+          {% assign date_parts = day.date | split: '-' %}
+          {% assign month_no = date_parts[1] | minus: 3 %}
+          {% assign day_number = date_parts[2] | plus: 0 %}
+          {% assign rite = calendar.liturgies[day.liturgy] %}
+          <li id="lent-day-{{ day.date }}" class="lent-day{% if forloop.last %} lent-day--sunday{% endif %}{% if day.feast %} lent-day--feast{% endif %}{% if day.pascha %} lent-day--pascha{% endif %}"
+              aria-label="{{ weekday_names[weekday_no] }}, {{ day_number }} {{ months[month_no] }}{% if day.title %}, {{ day.title | escape }}{% endif %}">
+            <time class="lent-day__date" datetime="{{ day.date }}">
+              <span class="lent-day__weekday" aria-hidden="true">{{ weekday_shorts[weekday_no] }}</span>
+              <span class="lent-day__number">{{ day_number }}</span>
+              <span class="lent-day__month">{{ months[month_no] }}</span>
+            </time>
+            <div class="lent-day__body">
+              {% if day.title %}<p class="lent-day__title">{{ day.title | escape }}</p>{% endif %}
+              <span class="lent-rite lent-rite--{{ day.liturgy }}" title="{{ rite.name }}">{{ rite.short }}</span>
+              {% if day.with_vespers %}<p class="lent-day__vespers">Соединена с вечерней</p>{% endif %}
+              {% if day.notes.size > 0 %}
+                <ul class="lent-day__notes" role="list">
+                  {% for note in day.notes %}
+                    <li{% if note.kind %} class="lent-note--{{ note.kind }}"{% endif %}>
+                      {% if note.time %}<span class="lent-note__time">{{ note.time }}</span>{% endif %}
+                      {{ note.text | escape }}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if day.practice %}<a class="lent-day__practice" href="02-assembly.html?case={{ day.practice }}" aria-label="Собрать сутки за {{ day_number }} {{ months[month_no] }}">Собрать сутки</a>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if forloop.last %}
+        <p class="lent-week__note">В Великие понедельник, вторник и среду на утрене звучит «Се Жених грядет в полунощи», а на часах по уставу читают Четвероевангелие.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+
+  <details class="lent-calendar__notes">
+    <summary>О некоторых службах и источниках календаря</summary>
+    <p>Великий канон святителя Андрея Критского читают по частям на повечерии с понедельника по четверг первой седмицы. На Мариино стояние его читают целиком на утрене четверга пятой седмицы. В храмах, где совершают пассию, во время службы читают Евангелие о страданиях Христа. Её часто служат вечером со второго по пятое воскресенье поста.</p>
+    <p>Службы сверены с Типиконом, Постной Триодью и календарными указаниями. <a href="../../library/index.html?book=typikon">Типикон, главы 48–50</a> · <a href="../../library/index.html?book=lenten-triodion-part-1">Постная Триодь</a> · <a href="https://www.rop.ru/d/3000/d/svyataya_lubov_kalendar_2027_block.pdf#page=7">Календарь Издательства Московской Патриархии</a> · <a href="https://12apostol.ru/daycalendar?d=2027-03-22">Указания на 22 марта</a> · <a href="https://www.12apostol.ru/daycalendar?d=2027-04-07">Указания на 7 апреля</a>.</p>
+  </details>
+</section>
