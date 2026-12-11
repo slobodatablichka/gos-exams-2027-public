@@ -1,0 +1,119 @@
+.kinovar-type .liturgics-lesson {
+  --lesson-gutter: clamp(.75rem, 4vw, 2rem);
+  --lesson-reading: 45rem;
+  --lesson-visual: 54rem;
+  --lesson-work: 75rem;
+  --lesson-rule: #dfcfb9;
+  --lesson-panel: #fffcf5;
+  inline-size: 100%;
+  max-inline-size: calc(var(--lesson-work) + 2 * var(--lesson-gutter));
+  padding-inline: var(--lesson-gutter);
+  line-height: 1.6;
+}
+
+.liturgics-lesson :is(.lesson-heading, .lesson-neighbors),
+.liturgics-lesson :is(.lesson-flow, .liturgics-intro) > :where(:not(
+  .lesson-flow, .liturgics-intro, .lesson-wide, .intro-figure, .intro-composition-table,
+  .intro-composition-source
+)) {
+  max-inline-size: var(--lesson-reading);
+  margin-inline: auto;
+}
+
+.liturgics-lesson .lesson-heading > .nav:last-child {
+  margin-block-end: 1.2rem;
+}
+
+.liturgics-lesson .lesson-neighbors {
+  margin-block-start: 1.5rem;
+  border-block-start: 1px solid var(--lesson-rule);
+}
+
+.liturgics-lesson :is(.lesson-section-links, .intro-route) {
+  padding-block: .55rem;
+  border-block: 1px solid var(--lesson-rule);
+  font: 400 1rem/1.65 "PT Sans", sans-serif;
+  margin-block-end: 1rem;
+}
+
+.liturgics-lesson :is(.lesson-figure, .intro-figure) {
+  inline-size: 100%;
+  max-inline-size: min(var(--lesson-visual), var(--original-width, 100%));
+  margin: 1.2rem auto 1.5rem;
+  padding: 0;
+  text-align: center;
+}
+
+.liturgics-lesson :is(.lesson-figure, .intro-figure) > a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.liturgics-lesson :is(.lesson-figure, .intro-figure) img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.liturgics-lesson :is(.lesson-figure, .intro-figure) figcaption {
+  max-inline-size: var(--lesson-reading);
+  margin: .45rem auto 0;
+  color: #675747;
+}
+
+.liturgics-lesson .lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  align-items: start;
+  gap: .75rem;
+}
+
+.liturgics-lesson .lesson-grid > * {
+  min-inline-size: 0;
+}
+
+.liturgics-lesson :is(.lesson-disclosure, .intro-reference, .intro-composition-source) {
+  margin-block: .85rem 1.15rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--lesson-rule);
+  border-radius: .25rem;
+  background: var(--lesson-panel);
+  min-inline-size: 0;
+}
+
+.liturgics-lesson .intro-composition-source {
+  max-inline-size: var(--lesson-visual);
+  margin-inline: auto;
+}
+
+.liturgics-lesson :is(.lesson-disclosure, .intro-reference, .intro-composition-source) > summary {
+  padding-block: .15rem;
+  color: var(--red);
+}
+
+.liturgics-lesson :is(.lesson-table, .intro-reference > table, .intro-table-example) {
+  inline-size: 100%;
+  margin-block: .9rem 1.15rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  table-layout: fixed;
+}
+
+.liturgics-lesson .lesson-table thead th:first-child {
+  inline-size: 34%;
+}
+
+.liturgics-lesson :is(.lesson-table, .intro-reference > table, .intro-table-example) :is(td, th) {
+  padding: .45em .55em;
+  overflow-wrap: break-word;
+}
+
+.liturgics-lesson :is(.lesson-table, .intro-reference > table, .intro-table-example) th[scope="row"] {
+  background: #f0eadc;
+}
+
+@media (max-width: 600px) {
+  .liturgics-lesson :is(.lesson-table, .intro-reference > table, .intro-table-example) :is(td, th) {
+    padding: .35em .4em;
+  }
+}

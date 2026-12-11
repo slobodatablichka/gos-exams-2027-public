@@ -1,45 +1,5 @@
-.lesson02-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .32rem .85rem;
-  padding: .6rem 0;
-  border-block: 1px solid #e3d6c3;
-}
-
-.lesson02-jumps a {
-  line-height: 1.65;
-  text-underline-offset: .17em;
-}
-
-.lesson02-circle {
-  max-width: 39rem;
-  margin: 1.2rem auto;
-  text-align: center;
-}
-
-.lesson02-circle img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-inline: auto;
-}
-
-.lesson02-circle figcaption {
-  margin-block-start: .45rem;
-  color: #675747;
-  font-size: .88rem;
-}
-
 .lesson02-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
-  align-items: start;
-  gap: .7rem;
   margin-block: .9rem 1.4rem;
-}
-
-.lesson02-cards:has(> article:only-child) {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .lesson02-card {
@@ -99,8 +59,7 @@
   font-size: .89rem;
 }
 
-.lesson02-card details summary:focus-visible,
-.lesson02-jumps a:focus-visible {
+.lesson02-card details summary:focus-visible {
   outline: 2px solid #953b2b;
   outline-offset: 2px;
 }
@@ -122,57 +81,6 @@
 .lesson02-comparison .lesson02-day :is(li:first-child, li:last-child) {
   color: #7e2c22;
   font-weight: 650;
-}
-
-.lesson02-unfold {
-  margin-block: .95rem 1.15rem;
-  padding: .5rem .75rem;
-  border: 1px solid #dfcfb9;
-  border-radius: .24rem;
-  background: #fffcf5;
-  min-width: 0;
-}
-
-.lesson02-unfold > summary {
-  padding-block: .15rem;
-  color: #7e2c22;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.lesson02-unfold > summary:focus-visible {
-  outline: 2px solid #953b2b;
-  outline-offset: 3px;
-}
-
-.lesson02-unfold .paschalia-cycles dt {
-  margin-block-start: .65rem;
-  font-weight: 700;
-}
-
-.lesson02-unfold .paschalia-cycles dd {
-  margin: .15rem 0 .55rem;
-}
-
-.lesson02-unfold .paschalia-steps > li {
-  margin-block: .55rem 1.15rem;
-}
-
-.lesson02-unfold .paschalia-steps figure {
-  margin: .6rem 0 0;
-}
-
-.lesson02-unfold .paschalia-steps img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border: 1px solid #dfcfb9;
-}
-
-.lesson02-unfold .paschalia-steps figcaption {
-  margin-block-start: .25rem;
-  color: #675747;
-  font-size: .86rem;
 }
 
 .lesson02-desk [data-liturgics-desk] {

@@ -1,6 +1,6 @@
 .kinovar-type [data-liturgics-desk]{min-width:0}
 .kinovar-type [data-liturgics-desk] [hidden]{display:none!important}
-.kinovar-type main:has([data-liturgics-desk]){max-width:1800px}
+.kinovar-type main:has([data-liturgics-desk]:not([data-desk-preset])){max-width:1800px}
 .kinovar-type .desk-toolbar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:1rem 0}
 .kinovar-type .desk-book-choice{display:flex;flex-direction:column;min-width:0;max-width:100%;flex:1 1 270px;font:400 1rem/1.35 "PT Sans",sans-serif}
 .kinovar-type .desk-book-choice select{width:100%;box-sizing:border-box;min-height:44px;padding:.4rem;border:1px solid #b9ad98;border-radius:4px;background:var(--paper);color:var(--ink);font:inherit}

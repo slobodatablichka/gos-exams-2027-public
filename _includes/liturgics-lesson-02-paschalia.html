@@ -1,7 +1,7 @@
 {% assign paschalia_images = '/assets/images/liturgics/paschalia/' | relative_url %}
 {% assign paschalia_circle = paschalia_images | append: 'mirotvorny-krug-zelinskogo.svg' %}
 
-<section class="paschalia" aria-labelledby="paschal-circle">
+<section class="lesson-flow paschalia" aria-labelledby="paschal-circle">
   <h3 id="paschal-circle">Великий миротворный круг</h3>
   <p>От даты Пасхи зависят начало Великого поста и даты переходящих праздников, например Входа Господня в Иерусалим, Вознесения и Пятидесятницы.</p>
   <p>В юлианской пасхалии весенняя граница — <strong>21 марта по старому стилю</strong>. Церковная таблица даёт первое пасхальное полнолуние на эту дату или позже. Пасха приходится на <strong>первое воскресенье после него</strong>. Если табличное полнолуние само выпадает на воскресенье, Пасху празднуют через неделю.</p>
@@ -9,14 +9,14 @@
   <h4 id="pascha-2027">Пасха 2027 года</h4>
   <p class="paschalia-result"><strong>19 апреля по старому стилю, 2 мая по новому.</strong> Для 2027 года разница между календарями составляет 13 дней. <a href="https://www.rop.ru/d/3000/d/svyataya_lubov_kalendar_2027_block.pdf#page=7">Календарь Издательства Московской Патриархии</a>.</p>
 
-  <details class="lesson02-unfold" id="paschal-cycle-details">
+  <details class="lesson-disclosure lesson-flow lesson-wide" id="paschal-cycle-details">
     <summary>Схема Зелинского и устройство двух кругов</summary>
     <p>В центре схемы хризма, монограмма имени Христа. Вокруг неё кольца. Для расчёта Пасхи нужны кольцо начал лунных циклов, круг Луны, круг Солнца и годовая спираль с календарными датами.</p>
-    <figure class="paschalia-overview">
-      <a class="paschalia-enlarge" href="{{ paschalia_circle }}" aria-label="Великий миротворный круг в полном размере">
+    <figure class="lesson-figure lesson-wide">
+      <a class="paschalia-enlarge" href="{{ paschalia_circle }}" target="_blank" rel="noopener" aria-label="Великий миротворный круг в полном размере">
         <img src="{{ paschalia_circle }}" width="3648" height="3808" loading="lazy" alt="Схема I А. Н. Зелинского. Вокруг хризмы расположены кольца календарных циклов, годовая спираль и внешний пояс со знаками.">
       </a>
-      <figcaption class="paschalia-caption"><a href="{{ paschalia_circle }}">Круг в полном размере</a> · <a href="https://bysant-calendar.narod.ru/circus/1_big_all.gif">Исходная схема</a></figcaption>
+      <figcaption><a href="{{ paschalia_circle }}" target="_blank" rel="noopener">Круг в полном размере</a> · <a href="https://bysant-calendar.narod.ru/circus/1_big_all.gif">Исходная схема</a></figcaption>
     </figure>
     <dl class="paschalia-cycles">
       <dt>Что означает 19-летие</dt>
@@ -27,7 +27,7 @@
       <dd>Через 532 года повторяются сразу оба положения. Это 28 кругов по 19 лет и одновременно 19 кругов по 28 лет. На схеме Зелинского одним из начал такого большого круга обозначен 1941 год.</dd>
     </dl>
     <p><a href="https://promenade.imcce.fr/en/pages4/442.html">Справка о лунном и солнечном циклах пасхалии</a> · <a href="https://biblio.imli.ru/images/abook/periodics/Elsberg_YA.E._otv._red._-_Kontekst-1978._Literaturno-teoreticheskie_issledovaniya_-_1978.pdf">Пояснение А. Н. Зелинского</a>.</p>
-    <details id="equinox-precession">
+    <details class="lesson-disclosure" id="equinox-precession">
       <summary>Внешний пояс и смещение точки весеннего равноденствия</summary>
       <p>Церковь отвергает гадание и веру в то, что светила определяют судьбу человека. Знаки внешнего пояса служат астрономическими обозначениями. Пояс показывает движение точки весеннего равноденствия на фоне звёзд. <a href="https://old.mospat.ru/archive/page/sobors/1994-2/517.html">Определение Архиерейского Собора об оккультизме</a>.</p>
       <p>Небесный экватор — проекция земного экватора на небо. Весной Солнце на своём видимом пути пересекает его с юга на север. Место пересечения называют точкой весеннего равноденствия. Земная ось медленно меняет направление под действием притяжения Луны и Солнца, словно ось вращающегося волчка. Вместе с ней смещаются небесный экватор и точка пересечения. Это движение называется <strong>прецессией</strong>.</p>
@@ -35,18 +35,26 @@
     </details>
   </details>
 
-  <details class="lesson02-unfold" id="paschal-calculation-details">
+  <details class="lesson-disclosure lesson-flow lesson-wide" id="paschal-calculation-details">
     <summary>Как по схеме получается 2 мая 2027 года</summary>
     <p>Сначала определяем дату табличного полнолуния, затем узнаём, на какие числа выпадают воскресенья. В этих шагах даты читаются по старому стилю. К новому стилю переходим в самом конце.</p>
-    <ol class="paschalia-steps">
-      <li><p><strong>Какое 19-летие содержит 2027 год.</strong> На кольце начал 19-летий видно <strong>2017</strong>. Следующее начало — 2036 год, поэтому 2027-й попадает в промежуток 2017–2035. Год начала считается первым. 2017-й — I, 2018-й — II, а 2027-й — XI, потому что 2027 − 2017 + 1 = 11.</p>
-        <figure><img src="{{ paschalia_images }}pascha-2027-19-letie.svg" width="438" height="151" loading="lazy" alt="2017 год в кольце начал лунных циклов. Над ним солнечный номер XXI."><figcaption>2017 год начинает нужный лунный цикл</figcaption></figure></li>
-      <li><p><strong>Как номер лунного года даёт дату.</strong> В таблице круга Луны каждому месту цикла соответствует одно число пасхального полнолуния. Ячейка <strong>XI</strong> даёт <strong>12 апреля</strong>. Это табличная дата после весенней границы 21 марта.</p>
-        <figure><img src="{{ paschalia_images }}pascha-2027-luna.svg" width="310" height="107" loading="lazy" alt="В ячейке XI круга Луны стоит 12 апреля."><figcaption>Лунный год XI и табличное полнолуние</figcaption></figure></li>
-      <li><p><strong>Как год получает воскресную букву.</strong> Над 2017 годом на первом фрагменте стоит солнечный номер <strong>XXI</strong>. От 2017 до 2027 проходит десять лет. В солнечном круге после XXI последовательно идут XXII–XXVIII, затем I, II и <strong>III</strong>. Рядом с III на схеме стоит буква <strong>Г</strong>. Это <strong>вруцелето</strong>, то есть буква, отмечающая воскресные даты.</p>
-        <figure><img src="{{ paschalia_images }}pascha-2027-solntse.svg" width="437" height="151" loading="lazy" alt="Солнечный номер III и воскресная буква Г стоят в одном секторе."><figcaption>Солнечный год III и воскресная буква Г</figcaption></figure></li>
-      <li><p><strong>Как из воскресной буквы получается дата Пасхи.</strong> На годовой спирали буква Г стоит у 1 марта. Значит, 1 марта в 2027 году по старому стилю — воскресенье. Каждое следующее наступает через семь дней. В апреле воскресенья приходятся на 5, <strong>12</strong>, <strong>19</strong> и 26 апреля. Полнолуние 12 апреля уже выпало на воскресенье. Следующее воскресенье — <strong>19 апреля</strong>. Прибавив к дате 13 дней, получаем <strong>2 мая</strong> по новому стилю.</p>
-        <figure><img src="{{ paschalia_images }}pascha-2027-spiral.svg" width="438" height="151" loading="lazy" alt="У 1 марта в годовой спирали указана буква Г."><figcaption>Годовая сетка воскресений начинается с 1 марта</figcaption></figure></li>
+    <ol class="paschalia-steps lesson-wide">
+      <li><div class="paschalia-step">
+        <p><strong>Какое 19-летие содержит 2027 год.</strong> На кольце начал 19-летий видно <strong>2017</strong>. Следующее начало — 2036 год, поэтому 2027-й попадает в промежуток 2017–2035. Год начала считается первым. 2017-й — I, 2018-й — II, а 2027-й — XI, потому что 2027 − 2017 + 1 = 11.</p>
+        <figure><a class="paschalia-enlarge" href="{{ paschalia_images }}pascha-2027-19-letie.svg" target="_blank" rel="noopener"><img src="{{ paschalia_images }}pascha-2027-19-letie.svg" width="438" height="151" loading="lazy" alt="2017 год в кольце начал лунных циклов. Над ним солнечный номер XXI."></a><figcaption>2017 год начинает нужный лунный цикл</figcaption></figure>
+      </div></li>
+      <li><div class="paschalia-step">
+        <p><strong>Как номер лунного года даёт дату.</strong> В таблице круга Луны каждому месту цикла соответствует одно число пасхального полнолуния. Ячейка <strong>XI</strong> даёт <strong>12 апреля</strong>. Это табличная дата после весенней границы 21 марта.</p>
+        <figure><a class="paschalia-enlarge" href="{{ paschalia_images }}pascha-2027-luna.svg" target="_blank" rel="noopener"><img src="{{ paschalia_images }}pascha-2027-luna.svg" width="310" height="107" loading="lazy" alt="В ячейке XI круга Луны стоит 12 апреля."></a><figcaption>Лунный год XI и табличное полнолуние</figcaption></figure>
+      </div></li>
+      <li><div class="paschalia-step">
+        <p><strong>Как год получает воскресную букву.</strong> Над 2017 годом на первом фрагменте стоит солнечный номер <strong>XXI</strong>. От 2017 до 2027 проходит десять лет. В солнечном круге после XXI последовательно идут XXII–XXVIII, затем I, II и <strong>III</strong>. Рядом с III на схеме стоит буква <strong>Г</strong>. Это <strong>вруцелето</strong>, то есть буква, отмечающая воскресные даты.</p>
+        <figure><a class="paschalia-enlarge" href="{{ paschalia_images }}pascha-2027-solntse.svg" target="_blank" rel="noopener"><img src="{{ paschalia_images }}pascha-2027-solntse.svg" width="437" height="151" loading="lazy" alt="Солнечный номер III и воскресная буква Г стоят в одном секторе."></a><figcaption>Солнечный год III и воскресная буква Г</figcaption></figure>
+      </div></li>
+      <li><div class="paschalia-step">
+        <p><strong>Как из воскресной буквы получается дата Пасхи.</strong> На годовой спирали буква Г стоит у 1 марта. Значит, 1 марта в 2027 году по старому стилю — воскресенье. Каждое следующее наступает через семь дней. В апреле воскресенья приходятся на 5, <strong>12</strong>, <strong>19</strong> и 26 апреля. Полнолуние 12 апреля уже выпало на воскресенье. Следующее воскресенье — <strong>19 апреля</strong>. Прибавив к дате 13 дней, получаем <strong>2 мая</strong> по новому стилю.</p>
+        <figure><a class="paschalia-enlarge" href="{{ paschalia_images }}pascha-2027-spiral.svg" target="_blank" rel="noopener"><img src="{{ paschalia_images }}pascha-2027-spiral.svg" width="438" height="151" loading="lazy" alt="У 1 марта в годовой спирали указана буква Г."></a><figcaption>Годовая сетка воскресений начинается с 1 марта</figcaption></figure>
+      </div></li>
     </ol>
   </details>
 

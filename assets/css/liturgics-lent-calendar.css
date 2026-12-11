@@ -5,6 +5,7 @@
   --lent-line: #d7c8b3;
   --lent-card: #fffcf5;
   --lent-sans: "PT Sans", sans-serif;
+  container: lent-calendar / inline-size;
   color: var(--lent-ink);
   margin-block: 2rem 2.5rem;
 }
@@ -265,18 +266,12 @@
 .lent-calendar__notes { margin-block-start: 1rem; }
 .lent-calendar__notes p { margin-block: .55rem 0; }
 
-@media (min-width: 565px) and (max-width: 879px) {
+@container lent-calendar (33rem <= width < 54rem) {
   .lent-week__days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lent-day--sunday { grid-column: 1 / -1; }
 }
 
-@media (min-width: 880px) {
-  .lent-calendar {
-    --lent-width: min(1190px, calc(100vw - 4.5rem));
-    inline-size: var(--lent-width);
-    margin-inline: calc((100% - var(--lent-width)) / 2);
-  }
-
+@container lent-calendar (min-width: 54rem) {
   .lent-calendar__weekdays,
   .lent-week__days {
     display: grid;
