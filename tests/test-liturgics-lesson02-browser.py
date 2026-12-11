@@ -16,6 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 ASSET = "assets/liturgics/lesson-02-assembly.json"
 ENGINE = "assets/js/liturgics-pyramid.js"
+LAYOUT = "assets/css/liturgics-lesson.css"
 PATH = "subjects/liturgics/2027/practicum/lessons/"
 DATA = json.loads((ROOT / '_data/liturgics_lesson_02.json').read_text(encoding="utf-8"))
 DAY_ORDER = {
@@ -62,15 +63,19 @@ def wait_for_edition(base):
     pattern = rb'src="[^"]*?(' + re.escape(ENGINE.encode()) + rb'(?:\?[^"]*)?)"'
     engine_url = re.search(pattern, source)[1].decode()
     engine = (ROOT / ENGINE).read_bytes()
+    layout = (ROOT / LAYOUT).read_bytes()
     pending = None
     for attempt in range(35):
         try:
             asset = json.loads(get(base + ASSET + "?checked=" + str(attempt)))
+            introduction = get(base + PATH + "01.html")
             lesson = get(base + PATH + "02.html")
             assembly = get(base + PATH + "02-assembly.html")
             assert asset == DATA and b'id="lesson-02-practice"' in lesson, "Lesson or card data is still deploying"
             assert engine_url.encode() in assembly, "The assembly page still links the previous browser engine"
             assert get(base + engine_url) == engine, "The new browser engine is still deploying"
+            assert all(LAYOUT.encode() in page for page in (introduction, lesson)), "Waiting for the shared layout"
+            assert get(base + LAYOUT + "?checked=" + str(attempt)) == layout, "Waiting for the shared stylesheet"
             return
         except Exception as error:
             pending = error
@@ -205,6 +210,19 @@ def check_case(browser, url, slug):
     context.close()
 
 
+def lesson_widths(page, prose, wide):
+    expect(page.locator("main.liturgics-lesson h1")).to_have_count(1)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    return tuple(round(page.locator(selector).first.bounding_box()["width"]) for selector in (
+        prose, f'figure:has(img[src*="sutochny-krug"])', wide,
+    ))
+
+
+def grid_columns(locator):
+    return locator.evaluate("""element => getComputedStyle(element).gridTemplateColumns.split(' ')
+        .filter(track => parseFloat(track) > 0).length""")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="https://exams.logoscosmos.org/")
@@ -221,9 +239,25 @@ def main():
             args=["--no-sandbox", "--disable-dev-shm-usage"] + (["--ignore-certificate-errors"] if options.ignore_tls else []),
             **({"executable_path": chrome} if chrome else {}),
         )
-        for width in (1440, 390, 320):
+        for width, calendar_columns in ((1440, 7), (768, 2), (390, 1), (320, 1)):
             page = browser.new_page(viewport={"width": width, "height": 920})
+            page.goto(base + PATH + "01.html#service-table", wait_until="domcontentloaded")
+            expect(page.locator("#vm-table thead th[data-column]")).to_have_count(17)
+            table = page.locator("#vm-digital")
+            expect(table).to_have_attribute("data-full-display", "fit" if width >= 768 else "series")
+            if width <= 390:
+                for series in page.locator(".vm-series-table").all():
+                    expect(series.locator('tbody th[scope="row"]').first).to_be_visible()
+            first_widths = lesson_widths(page, ".liturgics-intro > p", "#vm-digital")
             page.goto(base + PATH + "02.html#lesson-02-practice", wait_until="domcontentloaded")
+            assert lesson_widths(page, ".lesson-flow > p", ".lent-calendar") == first_widths
+            if width == 1440:
+                assert first_widths == (720, 864, 1200), first_widths
+            assert grid_columns(page.locator(".lent-week__days").first) == calendar_columns
+            assert grid_columns(page.locator(".lesson02-comparison")) == (2 if width >= 768 else 1)
+            expect(page.locator("table.lesson-table")).to_have_count(4)
+            for table in page.locator("table.lesson-table").all():
+                assert table.evaluate("element => element.scrollWidth <= element.clientWidth+1")
             expect(page.locator("#lesson-02-practice")).to_have_text("7. Практика")
             expect(page.locator('a[href="02-assembly.html?case=parts-vespers"]')).to_be_visible()
             expect(page.locator('a[href="02-assembly.html?case=wednesday"]').filter(has_text="среду 24 марта")).to_be_visible()
@@ -244,6 +278,9 @@ def main():
             calculation.locator("summary").click()
             expect(calculation.locator(".paschalia-steps > li")).to_have_count(4)
             expect(calculation).to_contain_text("2027 − 2017 + 1 = 11")
+            expect(calculation.locator(".paschalia-step a[target='_blank']")).to_have_count(4)
+            display = calculation.locator(".paschalia-step").first.evaluate("element => getComputedStyle(element).display")
+            assert display == ("grid" if width == 1440 else "block")
             desk = page.locator(".lesson02-desk")
             expect(desk.locator("[data-window]")).to_have_count(0)
             desk.locator("summary").click()
@@ -251,6 +288,7 @@ def main():
             expect(desk.locator("[data-window][data-book=lenten-triodion-part-1]")).to_have_count(1)
             expect(desk.locator("[data-window][data-book=sluzhebnik-1901]")).to_have_count(1)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+            print(f"LAYOUT PASS {width}: text, daily circle, wide content, {calendar_columns} calendar columns", flush=True)
             page.close()
         for method in ("mouse", "keyboard", "touch"):
             check_whole_card(browser, url, method)

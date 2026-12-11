@@ -153,6 +153,7 @@ def main():
         fail("Course list is missing from the subject or the old URL does not forward to it")
     if 'destination: "/subjects/liturgics/2027/practicum/lessons/01.html"' not in intro or "preserve_fragment: true" not in intro:
         fail("The former introduction URL must forward to lesson 1 with its fragment")
+    lesson_layout=(ROOT/"_layouts/liturgics-lesson.html").read_text(encoding="utf-8")
     expected_questions=[["01"],["01","02"],["11","12","13","14"],["03","04","07","02"],["05","15","02"],["06","09","02"],["08","10"],["16","17","18"],["19","20","21","22"],["23","24","25"]]
     for n,ids in zip(expected_lessons,expected_questions):
         lesson=BASE/"practicum/lessons"/f"{n}.md"
@@ -162,7 +163,10 @@ def main():
         content=lesson.read_text(encoding="utf-8")
         if re.findall(r"\.\./\.\./q(\d{2})-l3\.html",content)!=ids:
             fail("Question mapping mismatch in lesson "+n)
-        if "../../index.html#liturgics-course" not in content:
+        shared_layout=re.search(r"^layout: liturgics-lesson\s*$",content,re.M)
+        navigation=lesson_layout if shared_layout else content
+        route_prefix="/subjects/liturgics/2027/" if shared_layout else "../../"
+        if route_prefix+"index.html#liturgics-course" not in navigation:
             fail("Missing direct return to the course in lesson "+n)
         if n == "01":
             required = ('{% include liturgics-introduction.html %}', 'href="01-practice.html"', 'id="lesson-01-quiz"', 'href="01-assembly.html"')

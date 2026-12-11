@@ -102,7 +102,7 @@
 #vm-digital .vm-group-start { border-block-start: 1px solid #ac776c; }
 #vm-digital .vm-source-table [data-group-start="true"] { border-inline-start: 1px solid #ac776c; }
 #vm-digital .vm-source-table :is(td, th) { white-space: pre-line; }
-#vm-digital .vm-source-table .vm-sub { font-size: .93em; margin-block-start: .35em; }
+#vm-digital .vm-source-table .vm-sub { font-size: max(7px, .93em); margin-block-start: .35em; }
 #vm-digital .vm-icon {
   width: 1.2em;
   height: 1.2em;

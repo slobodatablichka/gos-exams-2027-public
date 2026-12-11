@@ -3,8 +3,14 @@ on:
   push:
     branches: [main]
     paths:
+      - '_layouts/liturgics-lesson.html'
+      - '_includes/liturgics-lesson-02-*.html'
+      - 'subjects/liturgics/2027/practicum/lessons/01.md'
       - 'subjects/liturgics/2027/practicum/lessons/02.md'
       - 'subjects/liturgics/2027/practicum/lessons/02-assembly.html'
+      - 'assets/css/liturgics-lesson*.css'
+      - 'assets/css/liturgics-lent-calendar.css'
+      - 'assets/css/liturgics-paschalia.css'
       - 'assets/liturgics/lesson-02-assembly.json'
       - 'assets/js/liturgics-pyramid.js'
       - 'assets/css/liturgics-service-cards.css'

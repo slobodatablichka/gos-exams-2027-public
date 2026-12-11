@@ -5,7 +5,8 @@ on:
     paths:
       - '_includes/liturgics-introduction.html'
       - 'assets/images/liturgics/introduction/**'
-      - 'assets/css/liturgics-introduction.css'
+      - 'assets/css/liturgics-lesson.css'
+      - '_layouts/liturgics-lesson.html'
       - 'subjects/liturgics/2027/introduction.md'
       - 'subjects/liturgics/2027/practicum/lessons/01.md'
       - 'tests/test-liturgics-intro-browser.py'
