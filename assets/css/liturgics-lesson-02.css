@@ -1,0 +1,125 @@
+.lesson02-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .32rem .85rem;
+  padding: .6rem 0;
+  border-block: 1px solid #e3d6c3;
+}
+
+.lesson02-jumps a {
+  line-height: 1.65;
+  text-underline-offset: .17em;
+}
+
+.lesson02-circle {
+  max-width: 39rem;
+  margin: 1.2rem auto;
+  text-align: center;
+}
+
+.lesson02-circle img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.lesson02-circle figcaption {
+  margin-block-start: .45rem;
+  color: #675747;
+  font-size: .88rem;
+}
+
+.lesson02-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  align-items: start;
+  gap: .7rem;
+  margin-block: .9rem 1.4rem;
+}
+
+.lesson02-cards:has(> article:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lesson02-card {
+  min-width: 0;
+  padding: .75rem .85rem;
+  border: 1px solid #dfcfb9;
+  border-block-start: 2px solid #953b2b;
+  border-radius: .24rem;
+  background: #fffcf5;
+  color: #32271d;
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+
+.kinovar-content .lesson02-card h4 {
+  margin: 0 0 .25rem;
+  color: #7e2c22;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.kinovar-content .lesson02-card p {
+  margin: .25rem 0 .5rem;
+  line-height: 1.46;
+}
+
+.kinovar-content .lesson02-card ol {
+  margin: .4rem 0 .1rem;
+  padding-inline-start: 1.3rem;
+}
+
+.kinovar-content .lesson02-card ol li {
+  margin: 0;
+  padding-block: .15rem;
+}
+
+.lesson02-card ol li::marker {
+  color: #7e2c22;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson02-card ol li + li {
+  border-block-start: 1px solid #eadfce;
+}
+
+.lesson02-card details summary {
+  display: list-item;
+  padding-block: .13rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #432d23;
+}
+
+.lesson02-card details[open] p {
+  margin: .15rem 0 .33rem;
+  color: #594634;
+  font-size: .89rem;
+}
+
+.lesson02-card details summary:focus-visible,
+.lesson02-jumps a:focus-visible {
+  outline: 2px solid #953b2b;
+  outline-offset: 2px;
+}
+
+.lesson02-day {
+  margin-block: .65rem 1rem;
+}
+
+.lesson02-comparison .lesson02-day {
+  align-self: stretch;
+  margin: 0;
+}
+
+.lesson02-day a {
+  display: inline-block;
+  margin-block-start: .4rem;
+}
+
+.lesson02-comparison .lesson02-day :is(li:first-child, li:last-child) {
+  color: #7e2c22;
+  font-weight: 650;
+}

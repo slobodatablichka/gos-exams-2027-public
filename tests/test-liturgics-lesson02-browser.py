@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Verify the second lesson and whole-service assembly."""
+"""Verify the second lesson, its parts and its day assemblies."""
 
 import argparse
 import json
 import re
 import shutil
 import time
+import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -16,19 +17,39 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSET = "assets/liturgics/lesson-02-assembly.json"
 ENGINE = "assets/js/liturgics-pyramid.js"
 PATH = "subjects/liturgics/2027/practicum/lessons/"
-DATA = json.loads((ROOT / ASSET).read_text(encoding="utf-8"))
-ORDER = {
+DATA = json.loads((ROOT / '_data/liturgics_lesson_02.json').read_text(encoding="utf-8"))
+DAY_ORDER = {
     "weekday": ["ferial-vespers", "small-compline", "midnight", "ferial-matins", "weekday-h1",
                 "weekday-h3", "weekday-h6", "chrysostom", "weekday-h9"],
-    "sunday": ["small-vespers-indiction", "indiction-vigil", "indiction-h3", "indiction-h6",
-               "chrysostom", "indiction-h9"],
-    "wednesday": ["wednesday-eve", "great-compline", "post-midnight", "wednesday-matins",
-                  "wednesday-h1", "wednesday-h3", "wednesday-h6", "wednesday-h9", "typica", "presanctified"],
-    "orthodoxy": ["small-vespers-orthodoxy", "orthodoxy-vigil", "orthodoxy-h3", "orthodoxy-h6",
-                  "basil", "orthodoxy-h9"],
-    "tuesday": ["tuesday-eve", "great-compline", "post-midnight", "tuesday-matins", "tuesday-h1",
-                "tuesday-h3", "tuesday-h6", "tuesday-h9", "typica", "tuesday-ending"],
+    "sunday": ["small-vespers", "vigil-vespers", "sunday-matins", "weekday-h1", "weekday-h3",
+               "weekday-h6", "chrysostom", "weekday-h9"],
+    "wednesday": ["wednesday-eve", "great-compline", "midnight", "lent-matins", "lent-h1",
+                  "lent-h3", "lent-h6", "lent-h9", "typica", "presanctified"],
+    "orthodoxy": ["small-vespers", "vigil-vespers", "sunday-matins", "weekday-h1", "weekday-h3",
+                  "weekday-h6", "basil", "weekday-h9"],
+    "tuesday": ["tuesday-eve", "great-compline", "midnight", "lent-matins", "lent-h1",
+                "lent-h3", "lent-h6", "lent-h9", "typica", "tuesday-ending"],
 }
+PART_ORDER = {
+    "parts-vespers": ["v-opening", "v-psalmody", "v-light", "v-prayers", "v-verses", "v-close"],
+    "parts-vigil-vespers": ["v-opening", "v-psalmody", "v-entry", "v-prayers", "v-lity", "v-verses", "v-close"],
+    "parts-compline": ["great-compline-trust", "great-compline-penitence", "great-compline-praise"],
+    "parts-midnight": ["midnight-watch", "midnight-close"],
+    "parts-matins": ["m-opening", "m-day-psalms", "m-canon", "m-ferial-close"],
+    "parts-hours": ["hour-psalms", "hour-troparia", "hour-close"],
+    "parts-lent-hour": ["lent-hour-psalms", "lent-hour-troparion", "lent-hour-readings", "lent-hour-close"],
+    "parts-presanctified": ["lpd-vespers", "lpd-entrance", "lpd-communion"],
+    "parts-lent-matins": ["m-opening", "m-lent-psalms", "m-lent-canon", "m-lent-close"],
+    "parts-small-compline": ["compline-psalms", "compline-canon", "compline-close"],
+    "parts-royal-hour": ["royal-psalms", "royal-readings", "hour-close"],
+    "parts-typica": ["typica-praise", "typica-prayers", "typica-close"],
+    "parts-liturgy": ["lit-prep", "lit-word", "lit-faithful"],
+    "parts-lent-vespers": ["v-opening", "v-psalmody", "v-lent-light", "v-prayers", "v-verses", "v-lent-close"],
+}
+ORDER = {**PART_ORDER, **DAY_ORDER}
+
+def part_names(card):
+    return [DATA["parts"][part]["name"] for part in DATA["cards"][card]["parts"]]
 
 
 def get(url):
@@ -87,7 +108,7 @@ def check_whole_card(browser, url, method):
     drag_handle = brick.locator(".service-handle")
     drag_handle.scroll_into_view_if_needed()
     labels = brick.locator(".service-part-button span").all_text_contents()
-    assert labels == [part["name"] for part in DATA["cards"]["ferial-vespers"]["parts"]]
+    assert labels == part_names("ferial-vespers")
     trigger = brick.locator(".service-part-button").first
     if method == "touch":
         trigger.tap()
@@ -134,14 +155,21 @@ def check_case(browser, url, slug):
     page.goto(uri, wait_until="domcontentloaded")
     case = DATA["cases"][slug]
     expected_order = ORDER[slug]
-    assert case["order"] == expected_order and len(case["explain"]) == 2
+    parts_mode = slug in PART_ORDER
+    order = DATA["cards"][case["card"]]["parts"] if parts_mode else case["order"]
+    assert order == expected_order and len(case["explain"]) == 2
+    level = "parts" if parts_mode else "day"
+    expect(page.locator(f'[data-training-level="{level}"]')).to_have_attribute("aria-current", "true")
+    if parts_mode:
+        expect(page.locator('#sand .service-part-description')).to_have_count(len(expected_order) + len(case["extra"]))
+        expect(page.locator('#sand .service-parts')).to_have_count(0)
     expect(page.locator("#sand .service-brick")).to_have_count(len(expected_order) + len(case["extra"]))
     expect(page.locator('[aria-current="page"][data-training-case]')).to_have_attribute("data-training-case", slug)
     page.locator("#checkBtn").click()
     expect(page.locator("#report")).to_contain_text("Не хватает")
     page.locator("#hintBtn").click()
     expect(page.locator("#hintFeedback")).to_contain_text(case["hintMissing"])
-    if slug == "weekday":
+    if slug in {"weekday", "parts-vespers"}:
         page.locator("#hintBtn").click()
         expect(page.locator("#hintFeedback")).to_contain_text("Найдите карточку «")
         page.locator("#hintBtn").click()
@@ -149,26 +177,26 @@ def check_case(browser, url, slug):
         extra = case["extra"][0]
         keyboard_move(page, "sand", extra)
         page.locator("#checkBtn").click()
-        expect(page.locator("#report")).to_contain_text("Посторонние")
+        expect(page.locator("#report")).to_contain_text("Лишние карточки")
         keyboard_move(page, "pyramid", extra, "ArrowLeft")
-    placement = expected_order if slug != "weekday" else expected_order[1:2] + expected_order[:1] + expected_order[2:]
+    placement = expected_order if slug not in {"weekday", "parts-vespers"} else expected_order[1:2] + expected_order[:1] + expected_order[2:]
     for card in placement:
         keyboard_move(page, "sand", card)
-    if slug == "weekday":
+    if slug in {"weekday", "parts-vespers"}:
         page.locator("#checkBtn").click()
-        expect(page.locator("#report")).to_contain_text("Нарушен порядок служб")
+        expect(page.locator("#report")).to_contain_text("Нарушен порядок частей службы" if parts_mode else "Нарушен порядок служб")
         handle(page, "pyramid", expected_order[0]).press("Space")
         page.keyboard.press("ArrowUp")
         page.keyboard.press("Enter")
     page.locator("#checkBtn").click()
-    expect(page.locator("#report")).to_contain_text("Порядок суток собран верно")
+    expect(page.locator("#report")).to_contain_text("Порядок частей собран верно" if parts_mode else "Порядок суток собран верно")
     for prompt in case["explain"]:
         expect(page.locator("#report")).to_contain_text(prompt)
     page.reload(wait_until="domcontentloaded")
     expect(page.locator("#pyramid .service-brick")).to_have_count(len(expected_order))
     assert page.locator("#pyramid .service-brick").evaluate_all("els => els.map(el => el.dataset.id)") == expected_order
     assert not errors, errors
-    print(f"CASE PASS {slug}: {len(expected_order)} whole services, two oral explanations, order retained", flush=True)
+    print(f"CASE PASS {slug}: {len(expected_order)} {level} cards, two oral explanations, order retained", flush=True)
     context.close()
 
 
@@ -183,17 +211,25 @@ def main():
         wait_for_edition(base)
     url = base + PATH + "02-assembly.html"
     with sync_playwright() as playwright:
-        chrome = shutil.which("google-chrome") or shutil.which("chromium")
+        chrome = os.environ.get("LESSON02_CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
         browser = playwright.chromium.launch(
             args=["--no-sandbox", "--disable-dev-shm-usage"] + (["--ignore-certificate-errors"] if options.ignore_tls else []),
             **({"executable_path": chrome} if chrome else {}),
         )
-        for width in (1440, 390):
+        for width in (1440, 390, 320):
             page = browser.new_page(viewport={"width": width, "height": 920})
             page.goto(base + PATH + "02.html#lesson-02-practice", wait_until="domcontentloaded")
-            expect(page.locator("#lesson-02-practice")).to_have_text("Практика. Соберите сутки целыми службами")
-            expect(page.locator('a[href^="02-assembly.html?case="]').filter(has_text="Среда Постной Триоди")).to_be_visible()
+            expect(page.locator("#lesson-02-practice")).to_have_text("7. Практика")
+            expect(page.locator('a[href="02-assembly.html?case=parts-vespers"]')).to_be_visible()
+            expect(page.locator('a[href="02-assembly.html?case=wednesday"]').filter(has_text="среду Постной Триоди")).to_be_visible()
             expect(page.locator("#lesson-02-thomas")).to_be_visible()
+            expect(page.locator('.lesson02-circle img')).to_have_js_property("naturalWidth", 1384)
+            assert page.locator('[data-lesson-service="ferial-vespers"] summary').all_text_contents() == part_names("ferial-vespers")
+            first_part = page.locator('[data-lesson-service="ferial-vespers"] summary').first
+            first_part.press("Enter")
+            expect(first_part.locator("xpath=../p")).to_contain_text("сотворение мира")
+            expect(page.locator(".lent-day")).to_have_count(49)
+            expect(page.locator('a[href="02-assembly.html?case=tuesday"]').first).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
             page.close()
         for method in ("mouse", "keyboard", "touch"):

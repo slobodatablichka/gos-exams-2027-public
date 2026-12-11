@@ -170,10 +170,10 @@ def main():
             if '<textarea' in content or '<section id="lesson-01-practice"' not in worksheet:
                 fail("First lesson worksheet must be on its own page")
         elif n == "02":
-            required = ("#lesson-02-boundary", "#lesson-02-thomas", "#lesson-02-practice")
-            cases = ["weekday", "sunday", "wednesday", "tuesday", "orthodoxy"]
-            if list(dict.fromkeys(re.findall(r"02-assembly\.html\?case=([a-z]+)", content))) != cases:
-                fail("Second lesson must link each teaching case and the Tuesday comparison")
+            required = ("#lesson-02-boundary", "#lesson-02-thomas", "#lesson-02-practice", "liturgics-lesson-02-services.html")
+            cases = ["parts-vespers", "parts-matins", "parts-lent-hour", "weekday", "sunday", "wednesday", "tuesday", "orthodoxy"]
+            if list(dict.fromkeys(re.findall(r"02-assembly\.html\?case=([a-z-]+)", content))) != cases:
+                fail("Second lesson must link practice for parts and all five day cases")
         else:
             required = ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить")
         for heading in required:
