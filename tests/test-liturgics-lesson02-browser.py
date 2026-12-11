@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import re
 import shutil
 import time
 from pathlib import Path
@@ -13,6 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET = "assets/liturgics/lesson-02-assembly.json"
+ENGINE = "assets/js/liturgics-pyramid.js"
 PATH = "subjects/liturgics/2027/practicum/lessons/"
 DATA = json.loads((ROOT / ASSET).read_text(encoding="utf-8"))
 ORDER = {
@@ -35,17 +37,24 @@ def get(url):
 
 
 def wait_for_edition(base):
+    source = (ROOT / PATH / "02-assembly.html").read_bytes()
+    pattern = rb'src="[^"]*?(' + re.escape(ENGINE.encode()) + rb'(?:\?[^"]*)?)"'
+    engine_url = re.search(pattern, source)[1].decode()
+    engine = (ROOT / ENGINE).read_bytes()
     pending = None
     for attempt in range(35):
         try:
             asset = json.loads(get(base + ASSET + "?checked=" + str(attempt)))
             lesson = get(base + PATH + "02.html")
-            assert asset == DATA and b'id="lesson-02-practice"' in lesson
+            assembly = get(base + PATH + "02-assembly.html")
+            assert asset == DATA and b'id="lesson-02-practice"' in lesson, "Lesson or card data is still deploying"
+            assert engine_url.encode() in assembly, "The assembly page still links the previous browser engine"
+            assert get(base + engine_url) == engine, "The new browser engine is still deploying"
             return
         except Exception as error:
             pending = error
             time.sleep(8)
-    raise RuntimeError("The new lesson and its data have not deployed") from pending
+    raise RuntimeError("The lesson, its card data and the browser engine have not deployed together") from pending
 
 
 def handle(page, location, card):
