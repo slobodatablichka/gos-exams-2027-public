@@ -123,3 +123,66 @@
   color: #7e2c22;
   font-weight: 650;
 }
+
+.lesson02-unfold {
+  margin-block: .95rem 1.15rem;
+  padding: .5rem .75rem;
+  border: 1px solid #dfcfb9;
+  border-radius: .24rem;
+  background: #fffcf5;
+  min-width: 0;
+}
+
+.lesson02-unfold > summary {
+  padding-block: .15rem;
+  color: #7e2c22;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lesson02-unfold > summary:focus-visible {
+  outline: 2px solid #953b2b;
+  outline-offset: 3px;
+}
+
+.lesson02-unfold .paschalia-cycles dt {
+  margin-block-start: .65rem;
+  font-weight: 700;
+}
+
+.lesson02-unfold .paschalia-cycles dd {
+  margin: .15rem 0 .55rem;
+}
+
+.lesson02-unfold .paschalia-steps > li {
+  margin-block: .55rem 1.15rem;
+}
+
+.lesson02-unfold .paschalia-steps figure {
+  margin: .6rem 0 0;
+}
+
+.lesson02-unfold .paschalia-steps img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #dfcfb9;
+}
+
+.lesson02-unfold .paschalia-steps figcaption {
+  margin-block-start: .25rem;
+  color: #675747;
+  font-size: .86rem;
+}
+
+.lesson02-desk [data-liturgics-desk] {
+  margin-block: .65rem .15rem;
+}
+
+.lesson02-desk .desk-toolbar {
+  gap: .55rem;
+}
+
+.lesson02-desk .desk-windows {
+  min-width: 0;
+}

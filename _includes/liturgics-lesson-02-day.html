@@ -3,5 +3,5 @@
   <ol aria-label="Порядок служб">
     {% for lesson02_service_id in lesson02_day.order %}{% assign lesson02_service = site.data.liturgics_lesson_02.cards[lesson02_service_id] %}<li>{{ lesson02_service.name | escape }}</li>{% endfor %}
   </ol>
-  <a href="02-assembly.html?case={{ include.slug }}">Собрать сутки</a>
+  <a href="02-assembly.html?case={{ include.slug }}">Сборка суток</a>
 </article>

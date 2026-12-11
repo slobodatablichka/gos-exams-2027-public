@@ -44,7 +44,7 @@ PART_ORDER = {
     "parts-royal-hour": ["royal-psalms", "royal-readings", "hour-close"],
     "parts-typica": ["typica-praise", "typica-prayers", "typica-close"],
     "parts-liturgy": ["lit-prep", "lit-word", "lit-faithful"],
-    "parts-lent-vespers": ["v-opening", "v-psalmody", "v-lent-light", "v-prayers", "v-verses", "v-lent-close"],
+    "parts-lent-vespers": ["v-opening", "v-lent-psalmody", "v-lent-light", "v-prayers", "v-verses", "v-lent-close"],
 }
 ORDER = {**PART_ORDER, **DAY_ORDER}
 
@@ -107,19 +107,24 @@ def check_whole_card(browser, url, method):
     brick = page.locator('#sand .service-brick[data-id="ferial-vespers"]')
     drag_handle = brick.locator(".service-handle")
     drag_handle.scroll_into_view_if_needed()
-    labels = brick.locator(".service-part-button span").all_text_contents()
+    labels = brick.locator(".service-part-title").all_text_contents()
     assert labels == part_names("ferial-vespers")
     trigger = brick.locator(".service-part-button").first
     if method == "touch":
         trigger.tap()
     elif method == "keyboard":
-        drag_handle.focus()
-        page.keyboard.press("Tab")
-        page.keyboard.press("Tab")
+        trigger.focus()
+        expect(trigger).to_have_attribute("aria-expanded", "false")
+        trigger.press("Enter")
     else:
         trigger.hover()
+        expect(trigger).to_have_attribute("aria-expanded", "false")
+        trigger.click()
     expect(trigger).to_have_attribute("aria-expanded", "true")
     expect(brick.locator(".service-part-info").first).to_contain_text("сотворение мира")
+    if method != "touch":
+        trigger.press("Escape")
+        expect(trigger).to_have_attribute("aria-expanded", "false")
 
     drag_handle.scroll_into_view_if_needed()
     x, y = coordinates(drag_handle)
@@ -140,9 +145,9 @@ def check_whole_card(browser, url, method):
         cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
     moved = page.locator('#pyramid .service-brick[data-id="ferial-vespers"]')
     expect(moved).to_have_count(1)
-    assert moved.locator(".service-part-button span").all_text_contents() == labels
+    assert moved.locator(".service-part-title").all_text_contents() == labels
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
-    print(f"CARD PASS {method}: {len(labels)} visible parts before, during and after transfer", flush=True)
+    print(f"CARD PASS {method}: opt-in explanations and {len(labels)} parts retained during transfer", flush=True)
     context.close()
 
 
@@ -171,7 +176,7 @@ def check_case(browser, url, slug):
     expect(page.locator("#hintFeedback")).to_contain_text(case["hintMissing"])
     if slug in {"weekday", "parts-vespers"}:
         page.locator("#hintBtn").click()
-        expect(page.locator("#hintFeedback")).to_contain_text("Найдите карточку «")
+        expect(page.locator("#hintFeedback")).to_contain_text("В ряду нужна карточка «")
         page.locator("#hintBtn").click()
         expect(page.locator("#hintFeedback")).to_contain_text("Его место: в начале")
         extra = case["extra"][0]
@@ -221,7 +226,7 @@ def main():
             page.goto(base + PATH + "02.html#lesson-02-practice", wait_until="domcontentloaded")
             expect(page.locator("#lesson-02-practice")).to_have_text("7. Практика")
             expect(page.locator('a[href="02-assembly.html?case=parts-vespers"]')).to_be_visible()
-            expect(page.locator('a[href="02-assembly.html?case=wednesday"]').filter(has_text="среду Постной Триоди")).to_be_visible()
+            expect(page.locator('a[href="02-assembly.html?case=wednesday"]').filter(has_text="среду 24 марта")).to_be_visible()
             expect(page.locator("#lesson-02-thomas")).to_be_visible()
             expect(page.locator('.lesson02-circle img')).to_have_js_property("naturalWidth", 1384)
             assert page.locator('[data-lesson-service="ferial-vespers"] summary').all_text_contents() == part_names("ferial-vespers")
@@ -229,7 +234,22 @@ def main():
             first_part.press("Enter")
             expect(first_part.locator("xpath=../p")).to_contain_text("сотворение мира")
             expect(page.locator(".lent-day")).to_have_count(49)
+            expect(page.locator('.lent-day .lent-note--optional')).to_have_count(4)
+            expect(page.locator('#lent-day-2027-03-24 .lent-rite')).to_have_text("Л.П.Д.")
             expect(page.locator('a[href="02-assembly.html?case=tuesday"]').first).to_be_visible()
+            cycle = page.locator("#paschal-cycle-details")
+            calculation = page.locator("#paschal-calculation-details")
+            assert not cycle.evaluate("element => element.open")
+            assert not calculation.evaluate("element => element.open")
+            calculation.locator("summary").click()
+            expect(calculation.locator(".paschalia-steps > li")).to_have_count(4)
+            expect(calculation).to_contain_text("2027 − 2017 + 1 = 11")
+            desk = page.locator(".lesson02-desk")
+            expect(desk.locator("[data-window]")).to_have_count(0)
+            desk.locator("summary").click()
+            expect(desk.locator("[data-desk-controls]")).to_be_visible()
+            expect(desk.locator("[data-window][data-book=lenten-triodion-part-1]")).to_have_count(1)
+            expect(desk.locator("[data-window][data-book=sluzhebnik-1901]")).to_have_count(1)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
             page.close()
         for method in ("mouse", "keyboard", "touch"):

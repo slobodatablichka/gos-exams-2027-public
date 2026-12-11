@@ -1,12 +1,12 @@
 liturgies:
   presanctified:
-    short: ЛПД
+    short: Л.П.Д.
     name: Литургия Преждеосвященных Даров
   basil:
-    short: Василия Великого
+    short: Л.В.В.
     name: Литургия святителя Василия Великого
   chrysostom:
-    short: Иоанна Златоуста
+    short: Л.И.З.
     name: Литургия святителя Иоанна Златоуста
   none:
     short: Без литургии
@@ -37,7 +37,7 @@ weeks:
       - date: '2027-03-19'
         liturgy: presanctified
         notes:
-          - {text: Молебное пение вмч. Феодору Тирону и благословение колива}
+          - {time: После ЛПД, text: Молебное пение вмч. Феодору Тирону и благословение колива}
       - date: '2027-03-20'
         title: Память вмч. Феодора Тирона
         liturgy: chrysostom
@@ -71,6 +71,8 @@ weeks:
       - date: '2027-03-28'
         title: Свт. Григория Паламы
         liturgy: basil
+        notes:
+          - {kind: optional, time: Вечером, text: 'Пассия в храмах, где её служат'}
 
   - id: lent-week-3
     title: 3-я седмица
@@ -90,6 +92,8 @@ weeks:
       - date: '2027-04-04'
         title: Неделя Крестопоклонная
         liturgy: basil
+        notes:
+          - {kind: optional, time: Вечером, text: 'Пассия в храмах, где её служат'}
 
   - id: lent-week-4
     title: 4-я седмица
@@ -125,6 +129,8 @@ weeks:
       - date: '2027-04-11'
         title: Прп. Иоанна Лествичника
         liturgy: basil
+        notes:
+          - {kind: optional, time: Вечером, text: 'Пассия в храмах, где её служат'}
 
   - id: lent-week-5
     title: 5-я седмица
@@ -153,6 +159,8 @@ weeks:
       - date: '2027-04-18'
         title: Прп. Марии Египетской
         liturgy: basil
+        notes:
+          - {kind: optional, time: Вечером, text: 'Пассия в храмах, где её служат'}
 
   - id: lent-week-6
     title: 6-я седмица
@@ -201,12 +209,14 @@ weeks:
         liturgy: none
         notes:
           - {time: Утром, text: Царские часы}
-          - {text: Вечерня с выносом Плащаницы}
+          - {time: Днём, text: Вечерня с выносом Плащаницы}
           - {time: Обычно вечером, text: Утреня Великой субботы с чином погребения Плащаницы}
       - date: '2027-05-01'
         title: Великая суббота
         liturgy: basil
         with_vespers: true
+        notes:
+          - {time: Перед Пасхой, text: 'По уставу чтение Деяний апостолов и полунощница'}
       - date: '2027-05-02'
         title: Пасха Христова
         liturgy: chrysostom

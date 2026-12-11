@@ -65,18 +65,18 @@
   gap: .42rem;
 }
 
-.lent-legend-dot {
-  flex: 0 0 .63rem;
-  block-size: .63rem;
-  border: 1px solid var(--rite-ink);
-  border-radius: 50%;
-  background: var(--rite-wash);
+.lent-rite--presanctified { --rite-ink: #fff; --rite-wash: #256350; }
+.lent-rite--basil { --rite-ink: #fff; --rite-wash: #845407; }
+.lent-rite--chrysostom { --rite-ink: #fff; --rite-wash: #973b31; }
+.lent-rite--none { --rite-ink: #625348; --rite-wash: transparent; }
+
+.lent-calendar .lent-calendar__legend li {
+  align-items: center;
 }
 
-.lent-rite--presanctified { --rite-ink: #30584d; --rite-wash: #e6efe7; }
-.lent-rite--basil { --rite-ink: #745021; --rite-wash: #f5ead1; }
-.lent-rite--chrysostom { --rite-ink: #76352d; --rite-wash: #f6e5de; }
-.lent-rite--none { --rite-ink: #625348; --rite-wash: transparent; }
+.lent-note--optional {
+  color: #574878;
+}
 
 .lent-calendar .lent-calendar__reading,
 .lent-calendar .lent-week__note {
