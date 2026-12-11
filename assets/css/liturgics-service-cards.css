@@ -84,19 +84,41 @@
 }
 .service-parts { margin: 0; padding: 0; list-style: none; }
 .detail .service-parts { margin-block: .7rem; }
-.service-part-button {
-  display: block;
-  width: 100%;
-  min-height: 27px;
-  padding: .33rem .42rem;
-  border: 0;
+.service-part-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: .3rem;
+  padding-inline-start: .55rem;
   border-inline-start: 3px solid #8a4c30;
+}
+
+.service-part-title {
+  color: #432d23;
+  font-size: .88rem;
+  padding-block: .35rem;
+}
+
+.service-part-button {
+  display: grid;
+  place-items: center;
+  min-height: 2rem;
+  width: 100%;
+  border: 0;
   background: transparent;
   cursor: pointer;
-  text-align: start;
-  font-size: .88rem;
-  line-height: 1.24;
+  color: #7e2c22;
 }
+
+.service-part-button span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.service-part-button[aria-expanded="true"] span {
+  transform: rotate(180deg);
+}
+
 .service-parts li + li { border-block-start: 1px solid #e6dece; }
 .service-part-button[aria-expanded="true"] { background: #f0e5d7; }
 .service-part-info {
@@ -127,5 +149,5 @@
   .service-assembly .board .scroll { padding-inline: .2rem; }
   .service-card-bar { padding: .22rem .38rem; }
   .service-handle { font-size: .93rem; }
-  .service-part-button, .service-part-description { font-size: .83rem; }
+  .service-part-title, .service-part-description { font-size: .83rem; }
 }

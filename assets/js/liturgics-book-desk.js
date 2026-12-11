@@ -2,24 +2,24 @@
 (function(){
 "use strict";
 const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
-async function boot(){
- const host=document.querySelector("[data-liturgics-desk]");if(!host)return;
+async function boot(host){
  const status=host.querySelector("[data-desk-status]"),back=host.querySelector("[data-desk-return]");
  const params=new URL(location.href).searchParams;
  const question=params.get("question");
+ const fromLessonTwo=host.dataset.deskPreset==="lesson-02";
  const fromIntroduction=question===null&&params.get("from")==="introduction";
- if(!fromIntroduction&&!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){
+ if(!fromLessonTwo&&!fromIntroduction&&!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){
   status.textContent="Откройте рабочий стол со страницы экзаменационного вопроса.";
   return;
  }
- if(fromIntroduction){
+ if(fromIntroduction&&back){
   back.href="../practicum/lessons/01.html#books";
   back.textContent="К книгам занятия 1";
- }else{
+ }else if(back){
   back.href="../"+question+".html";
   back.textContent="К вопросу №"+Number(question.slice(1));
  }
- host.closest("main")?.classList.add("wide");
+ if(!fromLessonTwo)host.closest("main")?.classList.add("wide");
  const controls=host.querySelector("[data-desk-controls]"),select=host.querySelector("[data-desk-book]"),add=host.querySelector("[data-desk-add]");
  const grid=host.querySelector("[data-desk-windows]"),tabs=host.querySelector("[data-desk-tabs]"),empty=host.querySelector("[data-desk-empty]");
  const mobile=matchMedia("(max-width: 700px)");
@@ -87,8 +87,11 @@ async function boot(){
    select.append(choices);
   }
   status.hidden=true;controls.hidden=false;setColumns(2);refresh();
-  if(fromIntroduction){
-   for(const [id,section] of [["typikon","index_split_050.xhtml"],["horologion","index_split_006.xhtml"]]){
+  if(fromIntroduction||fromLessonTwo){
+   const initialBooks=fromLessonTwo
+    ?[["lenten-triodion-part-1","index_split_052.xhtml"],["sluzhebnik-1901","index_split_010.xhtml"]]
+    :[["typikon","index_split_050.xhtml"],["horologion","index_split_006.xhtml"]];
+   for(const [id,section] of initialBooks){
     const book=books.find(item=>item.id===id);
     if(book)open(book,section);
    }
@@ -97,10 +100,26 @@ async function boot(){
    window.BPDSBookHints.mount(host,{question,books,open});
   }
  }catch(error){
-  status.textContent=fromIntroduction
-   ?"Каталог временно недоступен. Вернитесь к занятию и откройте библиотеку."
+  status.textContent=fromLessonTwo
+   ?"Каталог временно недоступен. Ссылки на книги есть в примере над рабочим столом."
+   :fromIntroduction?"Каталог временно недоступен. Вернитесь к занятию и откройте библиотеку."
    :"Каталог временно недоступен. Вернитесь к вопросу и откройте библиотеку.";
  }
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+function bootDesks(){
+ for(const host of document.querySelectorAll("[data-liturgics-desk]")){
+  const disclosure=host.dataset.deskPreset?host.closest("details"):null;
+  if(!disclosure||disclosure.open){
+   boot(host);
+   continue;
+  }
+  function onOpen(){
+   if(!disclosure.open)return;
+   disclosure.removeEventListener("toggle",onOpen);
+   boot(host);
+  }
+  disclosure.addEventListener("toggle",onOpen);
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootDesks,{once:true});else bootDesks();
 })();

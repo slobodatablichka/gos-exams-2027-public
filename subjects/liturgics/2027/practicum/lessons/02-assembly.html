@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#f7f4eb">
 <title>Практикум по суточному богослужению · Занятие №2 · Госэкзамены 2027</title>
 <link rel="stylesheet" href="../../../../../assets/css/liturgics-pyramid.css">
-<link rel="stylesheet" href="../../../../../assets/css/liturgics-service-cards.css?v=lesson02-parts">
+<link rel="stylesheet" href="../../../../../assets/css/liturgics-service-cards.css?v=sluzhby-v1">
 </head>
 <body>
 {% include global-navigation.html %}
-<main class="wrap service-assembly" data-service-assembly data-case="../../../../../assets/liturgics/lesson-02-assembly.json?v=lesson02-parts">
+<main class="wrap service-assembly" data-service-assembly data-case="../../../../../assets/liturgics/lesson-02-assembly.json?v=sluzhby-v1">
   <header>
     <h1>Собираем службы и сутки</h1>
     <a href="02.html#lesson-02-practice">К занятию №2</a>
@@ -36,8 +36,8 @@
   </details>
   <h2 class="service-case-title" data-training-title></h2>
   <p class="service-condition" data-training-condition></p>
-  <p class="service-instructions" data-training-instructions="parts" hidden>Расположите части по порядку. Лишнее оставьте в Песочнице.</p>
-  <p class="service-instructions" data-training-instructions="day" hidden>Расположите службы по порядку. Нажмите на название части, чтобы прочитать пояснение. Лишнее оставьте в Песочнице.</p>
+  <p class="service-instructions" data-training-instructions="parts" hidden>В Пирамиде складывается порядок частей службы. Лишние карточки остаются в Песочнице.</p>
+  <p class="service-instructions" data-training-instructions="day" hidden>В Пирамиде складывается порядок служб. Стрелка у названия части открывает пояснение. Лишние карточки остаются в Песочнице.</p>
   <div class="board" id="gameBoard">
     <button type="button" id="swapBtn" class="swap-columns" aria-label="Поменять столбцы местами" aria-pressed="false">
       <svg viewBox="0 0 56 26" aria-hidden="true" focusable="false"><path d="M6 8H49m-8-6 8 6-8 6M50 19H7m8-6-8 6 8 6"/></svg>
@@ -61,7 +61,7 @@
       </div>
     </section>
   </div>
-  <div id="report" class="report" role="status">После проверки порядка объясните два выбора.</div>
+  <div id="report" class="report" role="status">После проверки появятся вопросы для устного разбора.</div>
   <div class="footer">
     <button type="button" id="resetBtn">Начать заново</button>
     <span id="saveStatus">Порядок сохраняется на этом устройстве</span>
@@ -69,11 +69,11 @@
   </div>
   <details class="service-controls">
     <summary>Управление карточкой</summary>
-    <p>На телефоне удерживайте заголовок и тяните. Кнопка «В Пирамиду» переносит карточку в конец списка. На клавиатуре Enter на заголовке открывает карточку. Пробел выбирает её для переноса, стрелки задают место, Enter вставляет, Esc отменяет перенос.</p>
+    <p>Для переноса на телефоне подходит долгое касание заголовка. Кнопка «В Пирамиду» добавляет карточку в конец списка. На клавиатуре пробел выбирает карточку, стрелки задают место, Enter завершает перенос, Esc отменяет его.</p>
   </details>
   <div id="modalHost"></div>
 </main>
 {% include global-navigation.html %}
-<script src="../../../../../assets/js/liturgics-pyramid.js?v=lesson02-parts" defer></script>
+<script src="../../../../../assets/js/liturgics-pyramid.js?v=sluzhby-v1" defer></script>
 </body>
 </html>
