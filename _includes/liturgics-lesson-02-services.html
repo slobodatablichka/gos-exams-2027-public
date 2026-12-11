@@ -1,0 +1,15 @@
+{% assign lesson02_card_ids = include.ids | split: ' ' %}
+<div class="lesson02-cards" aria-label="{{ include.label | escape }}" markdown="0">
+  {% for lesson02_card_id in lesson02_card_ids %}{% assign lesson02_card = site.data.liturgics_lesson_02.cards[lesson02_card_id] %}<article class="lesson02-card" data-lesson-service="{{ lesson02_card_id }}">
+    <h4>{{ lesson02_card.name | escape }}</h4>
+    <p>{{ lesson02_card.detail | escape }}</p>
+    <ol aria-label="Части службы">
+      {% for lesson02_part_id in lesson02_card.parts %}{% assign lesson02_part = site.data.liturgics_lesson_02.parts[lesson02_part_id] %}<li>
+        <details>
+          <summary>{{ lesson02_part.name | escape }}</summary>
+          <p>{{ lesson02_part.explanation | escape }}</p>
+        </details>
+      </li>{% endfor %}
+    </ol>
+  </article>{% endfor %}
+</div>

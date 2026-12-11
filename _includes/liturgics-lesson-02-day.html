@@ -1,0 +1,7 @@
+{% assign lesson02_day = site.data.liturgics_lesson_02.cases[include.slug] %}<article class="lesson02-card lesson02-day" markdown="0">
+  <h4>{{ include.title | escape }}</h4>
+  <ol aria-label="Порядок служб">
+    {% for lesson02_service_id in lesson02_day.order %}{% assign lesson02_service = site.data.liturgics_lesson_02.cards[lesson02_service_id] %}<li>{{ lesson02_service.name | escape }}</li>{% endfor %}
+  </ol>
+  <a href="02-assembly.html?case={{ include.slug }}">Собрать сутки</a>
+</article>
