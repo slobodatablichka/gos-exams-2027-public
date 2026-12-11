@@ -230,7 +230,15 @@ function pointerStart(e){if(e.pointerType==="touch"&&"ontouchstart" in window)re
  function cancel(){cleanup()}
  document.addEventListener("pointermove",move,{passive:false});document.addEventListener("pointerup",end);document.addEventListener("pointercancel",cancel);
 }
-function keyboardStart(e){const id=e.currentTarget.closest(".brick").dataset.id;if(e.key==="Enter"&&!keyboardPick){e.preventDefault();modalFor(id);return}if(e.key===" "){e.preventDefault();keyboardPick={id,zone:"pyramid",index:pyramid.length};showReport("Клавиатурный перенос",["Нажмите стрелки вверх/вниз для выбора места, стрелки влево/вправо для столбца, Enter для вставки, Esc для отмены."])}}
+function keyboardStart(e){
+ const id=e.currentTarget.closest(".brick").dataset.id;
+ if(e.key==="Enter"&&!keyboardPick){e.preventDefault();modalFor(id);return}
+ if(e.key!==" ")return;
+ e.preventDefault();
+ const current=serviceMode?pyramid.indexOf(id):-1;
+ keyboardPick={id,zone:"pyramid",index:current<0?pyramid.length:current};
+ showReport("Клавиатурный перенос",["Нажмите стрелки вверх/вниз для выбора места, стрелки влево/вправо для столбца, Enter для вставки, Esc для отмены."]);
+}
 document.addEventListener("keydown",e=>{if(!keyboardPick||modalOpen)return;const k=keyboardPick;if(e.key==="Escape"){keyboardPick=null;showReport("Перенос отменён",["Карточки остались на своих местах."]);return}if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Enter"].includes(e.key)){e.preventDefault();if(e.key==="ArrowLeft")k.zone=serviceMode&&layoutSwapped?"pyramid":"sand";if(e.key==="ArrowRight")k.zone=serviceMode&&layoutSwapped?"sand":"pyramid";if(e.key==="ArrowUp")k.index=Math.max(0,k.index-1);if(e.key==="ArrowDown")k.index=Math.min((k.zone==="sand"?sand:pyramid).length,k.index+1);if(e.key==="Enter"){moveItem(k.id,k.zone,k.index);keyboardPick=null;if(serviceMode)focusService(k.id);showReport(serviceMode?"Карточка перемещена":"Кирпичик перемещён",["Проверьте порядок или продолжайте сборку."])}else showReport("Место вставки",["Столбец: "+(k.zone==="sand"?"Песочница":"Пирамида")+", позиция: "+(k.index+1)])}});
 function diagnose(){const present=new Set(pyramid),missing=required.filter(id=>!present.has(id)),extra=pyramid.filter(id=>dataById.get(id).extra),actual=pyramid.filter(id=>!dataById.get(id).extra);
  // LIS: minimum number of displaced items in the present required sequence.
@@ -238,9 +246,9 @@ function diagnose(){const present=new Set(pyramid),missing=required.filter(id=>!
  for(let i=0;i<n;i++){for(let j=0;j<i;j++){if(indices[j]<indices[i]&&dp[j]+1>dp[i]){dp[i]=dp[j]+1;parent[i]=j}}if(n&&dp[i]>dp[best])best=i}
  const stable=new Set();if(n){let q=best;while(q>=0){stable.add(actual[q]);q=parent[q]}}
  const misplaced=actual.filter(id=>!stable.has(id));
- const errors=[];if(extra.length)errors.push({kind:"extra",ids:extra,message:"Посторонние элементы в Пирамиде: "+extra.map(id=>dataById.get(id).name).join(", ")+". Их следует вернуть в Песочницу."});
- if(missing.length)errors.push({kind:"missing",ids:missing,message:"Не хватает обязательных элементов: "+missing.length+". Они остаются в Песочнице."});
- if(misplaced.length)errors.push({kind:"order",ids:misplaced,message:"Нарушен порядок. Достаточно переставить "+misplaced.length+" "+(misplaced.length===1?"кирпичик.":"кирпичика(ов).")+" Проверьте взаимное расположение этапов."});
+ const errors=[];if(extra.length)errors.push({kind:"extra",ids:extra,message:(serviceMode?"Посторонние службы":"Посторонние элементы")+" в Пирамиде: "+extra.map(id=>dataById.get(id).name).join(", ")+". Их следует вернуть в Песочницу."});
+ if(missing.length)errors.push({kind:"missing",ids:missing,message:"Не хватает "+(serviceMode?"служб: ":"обязательных элементов: ")+missing.length+". Они остаются в Песочнице."});
+ if(misplaced.length)errors.push({kind:"order",ids:misplaced,message:serviceMode?"Нарушен порядок служб. Сравните место соседних карточек.":"Нарушен порядок. Достаточно переставить "+misplaced.length+" "+(misplaced.length===1?"кирпичик.":"кирпичика(ов).")+" Проверьте взаимное расположение этапов."});
  return {missing,extra,misplaced,errors,correct:!missing.length&&!extra.length&&!misplaced.length}}
 
 document.getElementById("checkBtn").addEventListener("click",()=>{
@@ -266,7 +274,7 @@ function hintProblem(){
   const id=d.extra[0];
   return{kind:"extra",id,signature:"extra:"+id,lines:[
    game.hintExtra,
-   (isDiagnostic?"Откройте описание «":"Обратите внимание на кирпичик «")+dataById.get(id).name+"».",
+   (serviceMode?"Прочитайте условие на карточке «":isDiagnostic?"Откройте описание «":"Обратите внимание на кирпичик «")+dataById.get(id).name+"».",
    serviceMode?"Для этих суток действует другое условие. Верните карточку в Песочницу.":isDiagnostic?"Этот элемент в выбранном обычном случае не нужен. Верните его в Песочницу.":"Этот кирпичик относится к другому этапу Литургии. Верните его в Песочницу."
   ]};
  }
@@ -276,7 +284,7 @@ function hintProblem(){
    after=required.slice(idx+1).find(x=>pyramid.includes(x));
   return{kind:"missing",id,signature:"missing:"+id,lines:[
    serviceMode?game.hintMissing:isDiagnostic?"Не все молитвы и песнопения представлены в Пирамиде.":"Пирамида пока неполна. Проверьте недостающий этап в Песочнице.",
-   (isDiagnostic?"Отыщите в Песочнице «":"Найдите кирпичик «")+dataById.get(id).name+"».",
+   (serviceMode?"Найдите карточку «":isDiagnostic?"Отыщите в Песочнице «":"Найдите кирпичик «")+dataById.get(id).name+"».",
    "Его место: "+(before?"после «"+dataById.get(before).name+"»":after?"перед «"+dataById.get(after).name+"»":"в начале")+(after&&before?" и перед «"+dataById.get(after).name+"»":"")+". Перенесите самостоятельно."
   ]};
  }
@@ -286,8 +294,8 @@ function hintProblem(){
    after=required.slice(idx+1).find(x=>pyramid.includes(x));
   return{kind:"order",id,signature:"order:"+pyramid.join(","),lines:[
    isDiagnostic?"Проверьте последовательность чтений Священного Писания.":"Состав близок к верному, но есть нарушение последовательности. Сравните соседние этапы.",
-   (isDiagnostic?"Обратите внимание на место «":"Проверьте место кирпичика «")+dataById.get(id).name+"».",
-   "Правильная опора: "+(before?"после «"+dataById.get(before).name+"»":"в начале")+(after?" и перед «"+dataById.get(after).name+"»":"")+". Переместите кирпичик сами."
+   (serviceMode?"Проверьте место карточки «":isDiagnostic?"Обратите внимание на место «":"Проверьте место кирпичика «")+dataById.get(id).name+"».",
+   "Правильная опора: "+(before?"после «"+dataById.get(before).name+"»":"в начале")+(after?" и перед «"+dataById.get(after).name+"»":"")+(serviceMode?". Переместите карточку сами.":". Переместите кирпичик сами.")
   ]};
  }
  return null;
@@ -314,7 +322,7 @@ document.getElementById("resetBtn").addEventListener("click",()=>{
  hintState={signature:"",level:0};
  markChecked(false);persist();render(false);
  showReport(isDiagnostic?"Начальная Пирамида восстановлена":"Новая сборка",
-  [isDiagnostic?"Исправляйте ошибки заново. Расположение столбцов сохранено.":"Кирпичики перемешаны, Пирамида очищена."]);
+  [serviceMode?"Карточки возвращены в Песочницу.":isDiagnostic?"Исправляйте ошибки заново. Расположение столбцов сохранено.":"Кирпичики перемешаны, Пирамида очищена."]);
 });
 
 function examSequenceNavigation(){

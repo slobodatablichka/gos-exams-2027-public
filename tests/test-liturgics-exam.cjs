@@ -12,7 +12,7 @@ function section(s,from,to){const i=s.indexOf(from),j=s.indexOf(to,i+from.length
 const diagCode=section(engine,"function diagnose(){",'\ndocument.getElementById("checkBtn")');
 const hintCode=section(engine,"function hintProblem(){",'\ndocument.getElementById("hintBtn")');
 const validCode=section(engine,"function validSaved(s){",'\nfunction persist()');
-const diagnoseFactory=new Function("pyramid","required","dataById","isDiagnostic","game",diagCode+"\n"+hintCode+"\nreturn {diagnose:diagnose(),hint:hintProblem()};");
+const diagnoseFactory=new Function("pyramid","required","dataById","isDiagnostic","game","serviceMode",diagCode+"\n"+hintCode+"\nreturn {diagnose:diagnose(),hint:hintProblem()};");
 const savedFactory=new Function("dataById","DATA",validCode+"\nreturn validSaved;");
 const allCases=[];
 for(const q of manifest.questions){
@@ -38,7 +38,7 @@ for(const q of manifest.questions){
   assert.ok(required.length>=1&&extra.length>=1);
   assert.ok(data.items.every(x=>x.name&&x.detail&&x.id),"Unexplained bricks");
   const lookup=new Map(data.items.map(x=>[x.id,x]));
-  const test=pyramid=>diagnoseFactory(pyramid,required,lookup,data.mode==="diagnostic",data);
+  const test=pyramid=>diagnoseFactory(pyramid,required,lookup,data.mode==="diagnostic",data,false);
   const good=test(required);
   assert.equal(good.diagnose.correct,true,"Correct sequence rejected: "+c.case_id);
   assert.equal(good.hint,null,"Correct sequence asks for hint: "+c.case_id);

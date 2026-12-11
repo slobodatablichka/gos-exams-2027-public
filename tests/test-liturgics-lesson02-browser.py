@@ -133,13 +133,24 @@ def check_case(browser, url, slug):
     page.locator("#hintBtn").click()
     expect(page.locator("#hintFeedback")).to_contain_text(case["hintMissing"])
     if slug == "weekday":
+        page.locator("#hintBtn").click()
+        expect(page.locator("#hintFeedback")).to_contain_text("Найдите карточку «")
+        page.locator("#hintBtn").click()
+        expect(page.locator("#hintFeedback")).to_contain_text("Его место: в начале")
         extra = case["extra"][0]
         keyboard_move(page, "sand", extra)
         page.locator("#checkBtn").click()
         expect(page.locator("#report")).to_contain_text("Посторонние")
         keyboard_move(page, "pyramid", extra, "ArrowLeft")
-    for card in expected_order:
+    placement = expected_order if slug != "weekday" else expected_order[1:2] + expected_order[:1] + expected_order[2:]
+    for card in placement:
         keyboard_move(page, "sand", card)
+    if slug == "weekday":
+        page.locator("#checkBtn").click()
+        expect(page.locator("#report")).to_contain_text("Нарушен порядок служб")
+        handle(page, "pyramid", expected_order[0]).press("Space")
+        page.keyboard.press("ArrowUp")
+        page.keyboard.press("Enter")
     page.locator("#checkBtn").click()
     expect(page.locator("#report")).to_contain_text("Порядок суток собран верно")
     for prompt in case["explain"]:
