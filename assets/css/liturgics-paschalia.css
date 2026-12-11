@@ -1,0 +1,91 @@
+.kinovar-content .paschalia-overview {
+  margin: 1.15rem 0;
+}
+
+.paschalia-enlarge {
+  display: block;
+  border: 1px solid #c9b99f;
+  border-radius: .25rem;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.paschalia-enlarge img {
+  width: 100%;
+}
+
+.paschalia-caption {
+  padding-block-start: .45rem;
+  text-align: center;
+}
+
+.paschalia details p {
+  margin-block-start: .7rem;
+}
+
+.paschalia details p:last-child {
+  margin-block-end: 0;
+}
+
+.paschalia-fragments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0;
+}
+
+.paschalia-fragments figure {
+  overflow: hidden;
+  border: 1px solid #c9b99f;
+  border-radius: .25rem;
+}
+
+.paschalia-fragments img {
+  width: 100%;
+}
+
+.paschalia-fragments figcaption {
+  padding: .45rem .65rem;
+  border-top: 1px solid #c9b99f;
+  background: #f0eadc;
+}
+
+.kinovar-type .kinovar-content .paschalia .paschalia-calculation {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  margin-block-end: 1rem;
+  font-size: .96em;
+}
+
+.paschalia-calculation :is(th, td) {
+  padding: .48rem .6rem;
+  border: 1px solid #c9b99f;
+  text-align: start;
+  vertical-align: top;
+}
+
+.paschalia-calculation thead th:first-child {
+  width: 26%;
+}
+
+.kinovar-content .paschalia-calculation th[scope="row"] {
+  background: #f0eadc;
+}
+
+.paschalia-result {
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid var(--red, #9e352b);
+  background: #f0eadc;
+}
+
+@media (max-width: 500px) {
+  .paschalia-fragments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paschalia-calculation :is(th, td) {
+    padding: .4rem;
+    font-size: .93em;
+  }
+}
