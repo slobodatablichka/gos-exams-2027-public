@@ -1,4 +1,508 @@
 {
   "version": 1,
-  "materials": []
+  "materials": [
+    {
+      "id": "liturgics-lesson-01-lecture",
+      "source": "editorial/liturgics/course/lesson-01/lecture.md",
+      "template": "scripts/editorial/templates/liturgics-lesson-01-lecture.html",
+      "target": "_includes/liturgics-introduction.html",
+      "sections": {
+        "text-001": "block",
+        "text-002": "inline",
+        "text-003": "h2",
+        "text-004": "block",
+        "text-005": "inline",
+        "text-006": "block",
+        "text-007": "inline",
+        "text-008": "h4",
+        "text-009": "block",
+        "table-010": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-010-r1-c1",
+              "table-010-r1-c2"
+            ],
+            [
+              "table-010-r2-c1",
+              "table-010-r2-c2"
+            ],
+            [
+              "table-010-r3-c1",
+              "table-010-r3-c2"
+            ],
+            [
+              "table-010-r4-c1",
+              "table-010-r4-c2"
+            ]
+          ]
+        },
+        "text-011": "block",
+        "text-012": "h4",
+        "text-013": "block",
+        "table-014": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-014-r1-c1",
+              "table-014-r1-c2"
+            ],
+            [
+              "table-014-r2-c1",
+              "table-014-r2-c2"
+            ],
+            [
+              "table-014-r3-c1",
+              "table-014-r3-c2"
+            ],
+            [
+              "table-014-r4-c1",
+              "table-014-r4-c2"
+            ],
+            [
+              "table-014-r5-c1",
+              "table-014-r5-c2"
+            ],
+            [
+              "table-014-r6-c1",
+              "table-014-r6-c2"
+            ],
+            [
+              "table-014-r7-c1",
+              "table-014-r7-c2"
+            ],
+            [
+              "table-014-r8-c1",
+              "table-014-r8-c2"
+            ],
+            [
+              "table-014-r9-c1",
+              "table-014-r9-c2"
+            ],
+            [
+              "table-014-r10-c1",
+              "table-014-r10-c2"
+            ]
+          ]
+        },
+        "text-015": "block",
+        "text-016": "h2",
+        "text-017": "block",
+        "text-018": "inline",
+        "text-019": "block",
+        "text-020": "inline",
+        "table-021": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-021-r1-c1",
+              "table-021-r1-c2"
+            ],
+            [
+              "table-021-r2-c1",
+              "table-021-r2-c2"
+            ],
+            [
+              "table-021-r3-c1",
+              "table-021-r3-c2"
+            ],
+            [
+              "table-021-r4-c1",
+              "table-021-r4-c2"
+            ],
+            [
+              "table-021-r5-c1",
+              "table-021-r5-c2"
+            ],
+            [
+              "table-021-r6-c1",
+              "table-021-r6-c2"
+            ],
+            [
+              "table-021-r7-c1",
+              "table-021-r7-c2"
+            ],
+            [
+              "table-021-r8-c1",
+              "table-021-r8-c2"
+            ]
+          ]
+        },
+        "text-022": "block",
+        "text-023": "inline",
+        "text-024": "block",
+        "text-025": "inline",
+        "text-026": "block",
+        "table-027": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-027-r1-c1",
+              "table-027-r1-c2"
+            ],
+            [
+              "table-027-r2-c1",
+              "table-027-r2-c2"
+            ],
+            [
+              "table-027-r3-c1",
+              "table-027-r3-c2"
+            ],
+            [
+              "table-027-r4-c1",
+              "table-027-r4-c2"
+            ],
+            [
+              "table-027-r5-c1",
+              "table-027-r5-c2"
+            ],
+            [
+              "table-027-r6-c1",
+              "table-027-r6-c2"
+            ],
+            [
+              "table-027-r7-c1",
+              "table-027-r7-c2"
+            ],
+            [
+              "table-027-r8-c1",
+              "table-027-r8-c2"
+            ]
+          ]
+        },
+        "text-028": "block",
+        "text-029": "inline",
+        "text-030": "block",
+        "text-031": "h2",
+        "text-032": "block",
+        "text-033": "inline",
+        "text-034": "block",
+        "text-035": "inline",
+        "text-036": "block",
+        "table-037": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-037-r1-c1",
+              "table-037-r1-c2"
+            ],
+            [
+              "table-037-r2-c1",
+              "table-037-r2-c2"
+            ],
+            [
+              "table-037-r3-c1",
+              "table-037-r3-c2"
+            ],
+            [
+              "table-037-r4-c1",
+              "table-037-r4-c2"
+            ],
+            [
+              "table-037-r5-c1",
+              "table-037-r5-c2"
+            ],
+            [
+              "table-037-r6-c1",
+              "table-037-r6-c2"
+            ],
+            [
+              "table-037-r7-c1",
+              "table-037-r7-c2"
+            ],
+            [
+              "table-037-r8-c1",
+              "table-037-r8-c2"
+            ],
+            [
+              "table-037-r9-c1",
+              "table-037-r9-c2"
+            ],
+            [
+              "table-037-r10-c1",
+              "table-037-r10-c2"
+            ]
+          ]
+        },
+        "text-038": "block",
+        "text-039": "h2",
+        "text-040": "inline",
+        "text-041": "block",
+        "text-042": "h2",
+        "text-043": "block",
+        "text-044": "inline",
+        "text-045": "block",
+        "table-046": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-046-r1-c1",
+              "table-046-r1-c2",
+              "table-046-r1-c3"
+            ],
+            [
+              "table-046-r2-c1",
+              "table-046-r2-c2",
+              "table-046-r2-c3"
+            ],
+            [
+              "table-046-r3-c1",
+              "table-046-r3-c2",
+              "table-046-r3-c3"
+            ],
+            [
+              "table-046-r4-c1",
+              "table-046-r4-c2",
+              "table-046-r4-c3"
+            ],
+            [
+              "table-046-r5-c1",
+              "table-046-r5-c2",
+              "table-046-r5-c3"
+            ],
+            [
+              "table-046-r6-c1",
+              "table-046-r6-c2",
+              "table-046-r6-c3"
+            ],
+            [
+              "table-046-r7-c1",
+              "table-046-r7-c2",
+              "table-046-r7-c3"
+            ]
+          ]
+        },
+        "text-047": "h2",
+        "text-048": "block",
+        "text-049": "inline",
+        "text-050": "block",
+        "text-051": "inline",
+        "text-052": "block",
+        "table-053": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-053-r1-c1",
+              "table-053-r1-c2"
+            ],
+            [
+              "table-053-r2-c1",
+              "table-053-r2-c2"
+            ],
+            [
+              "table-053-r3-c1",
+              "table-053-r3-c2"
+            ],
+            [
+              "table-053-r4-c1",
+              "table-053-r4-c2"
+            ],
+            [
+              "table-053-r5-c1",
+              "table-053-r5-c2"
+            ],
+            [
+              "table-053-r6-c1",
+              "table-053-r6-c2"
+            ],
+            [
+              "table-053-r7-c1",
+              "table-053-r7-c2"
+            ],
+            [
+              "table-053-r8-c1",
+              "table-053-r8-c2"
+            ],
+            [
+              "table-053-r9-c1",
+              "table-053-r9-c2"
+            ],
+            [
+              "table-053-r10-c1",
+              "table-053-r10-c2"
+            ],
+            [
+              "table-053-r11-c1",
+              "table-053-r11-c2"
+            ],
+            [
+              "table-053-r12-c1",
+              "table-053-r12-c2"
+            ],
+            [
+              "table-053-r13-c1",
+              "table-053-r13-c2"
+            ],
+            [
+              "table-053-r14-c1",
+              "table-053-r14-c2"
+            ]
+          ]
+        },
+        "text-054": "block",
+        "text-055": "inline",
+        "table-056": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-056-r1-c1",
+              "table-056-r1-c2"
+            ],
+            [
+              "table-056-r2-c1",
+              "table-056-r2-c2"
+            ],
+            [
+              "table-056-r3-c1",
+              "table-056-r3-c2"
+            ],
+            [
+              "table-056-r4-c1",
+              "table-056-r4-c2"
+            ],
+            [
+              "table-056-r5-c1",
+              "table-056-r5-c2"
+            ],
+            [
+              "table-056-r6-c1",
+              "table-056-r6-c2"
+            ],
+            [
+              "table-056-r7-c1",
+              "table-056-r7-c2"
+            ],
+            [
+              "table-056-r8-c1",
+              "table-056-r8-c2"
+            ],
+            [
+              "table-056-r9-c1",
+              "table-056-r9-c2"
+            ],
+            [
+              "table-056-r10-c1",
+              "table-056-r10-c2"
+            ],
+            [
+              "table-056-r11-c1",
+              "table-056-r11-c2"
+            ],
+            [
+              "table-056-r12-c1",
+              "table-056-r12-c2"
+            ],
+            [
+              "table-056-r13-c1",
+              "table-056-r13-c2"
+            ]
+          ]
+        },
+        "text-057": "block",
+        "text-058": "h2",
+        "text-059": "block",
+        "text-060": "inline",
+        "text-061": "block",
+        "text-062": "h3",
+        "text-063": "block",
+        "table-064": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-064-r1-c1",
+              "table-064-r1-c2"
+            ],
+            [
+              "table-064-r2-c1",
+              "table-064-r2-c2"
+            ]
+          ]
+        },
+        "text-065": "block",
+        "text-066": "inline",
+        "text-067": "inline",
+        "text-068": "block",
+        "text-069": "h2",
+        "text-070": "inline",
+        "text-071": "block",
+        "text-072": "inline",
+        "table-073": {
+          "kind": "table",
+          "slots": [
+            [
+              "table-073-r1-c1",
+              "table-073-r1-c2"
+            ],
+            [
+              "table-073-r2-c1",
+              "table-073-r2-c2"
+            ],
+            [
+              "table-073-r3-c1",
+              "table-073-r3-c2"
+            ],
+            [
+              "table-073-r4-c1",
+              "table-073-r4-c2"
+            ],
+            [
+              "table-073-r5-c1",
+              "table-073-r5-c2"
+            ],
+            [
+              "table-073-r6-c1",
+              "table-073-r6-c2"
+            ]
+          ]
+        },
+        "text-074": "block",
+        "text-075": "h3",
+        "text-076": "block",
+        "text-077": "inline",
+        "text-078": "block",
+        "text-079": "h3",
+        "text-080": "inline",
+        "text-081": "inline",
+        "text-082": "inline",
+        "text-083": "block",
+        "text-084": "inline",
+        "text-085": "inline",
+        "text-086": "inline",
+        "text-087": "block",
+        "text-088": "h4",
+        "text-089": "block",
+        "text-090": "inline",
+        "text-091": "inline",
+        "text-092": "block",
+        "text-093": "inline",
+        "text-094": "block",
+        "text-095": "block",
+        "text-096": "h3",
+        "text-097": "block",
+        "text-098": "h2",
+        "text-099": "block"
+      },
+      "baseline_blob_sha": "0d292bf1375cd0acf7bc3bc404df828e2574de34",
+      "url": "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html"
+    },
+    {
+      "id": "liturgics-lesson-01-page",
+      "source": "editorial/liturgics/course/lesson-01/page.md",
+      "template": "scripts/editorial/templates/liturgics-lesson-01-page.md",
+      "target": "subjects/liturgics/2027/practicum/lessons/01.md",
+      "sections": {
+        "text-001": "inline",
+        "text-002": "h2",
+        "text-003": "block",
+        "text-004": "inline",
+        "text-005": "block",
+        "text-006": "h3",
+        "text-007": "block",
+        "text-008": "inline",
+        "learning-goals": "markdown"
+      },
+      "baseline_blob_sha": "02d53be2f58e35da625aef7a6dcb5fa36e308497",
+      "url": "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html"
+    }
+  ]
 }
