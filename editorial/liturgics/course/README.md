@@ -4,7 +4,7 @@
 
 | Занятие | На сайте | Редактор |
 | --- | --- | --- |
-| 1. Введение в Литургику | [Открыть](https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html) | [Пробный файл](../lesson-01.md) — не подключён к публикации |
+| 1. Введение в Литургику | [Открыть](https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html) | Подключён · [Лекция — редактировать](https://github.com/slobodatablichka/gos-exams-2027-public/edit/main/editorial/liturgics/course/lesson-01/lecture.md) · [Дополнительные тексты — редактировать](https://github.com/slobodatablichka/gos-exams-2027-public/edit/main/editorial/liturgics/course/lesson-01/page.md) · [Папка](lesson-01/README.md) |
 | 2. Собираем богослужебные сутки | [Открыть](https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/02.html) | Не перенесён |
 | 3. Божественная литургия | [Открыть](https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/03.html) | Не перенесён |
 | 4. Праздничное богослужение | [Открыть](https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/04.html) | Не перенесён |
