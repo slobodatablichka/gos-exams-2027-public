@@ -1,0 +1,964 @@
+{
+  "schema": 1,
+  "parts": {
+    "v-opening": {
+      "name": "@@EDITORIAL:text-001@@",
+      "explanation": "@@EDITORIAL:text-002@@"
+    },
+    "v-psalmody": {
+      "name": "@@EDITORIAL:text-003@@",
+      "explanation": "@@EDITORIAL:text-004@@"
+    },
+    "v-small-psalmody": {
+      "name": "@@EDITORIAL:text-005@@",
+      "explanation": "@@EDITORIAL:text-006@@"
+    },
+    "v-light": {
+      "name": "@@EDITORIAL:text-007@@",
+      "explanation": "@@EDITORIAL:text-008@@"
+    },
+    "v-entry": {
+      "name": "@@EDITORIAL:text-009@@",
+      "explanation": "@@EDITORIAL:text-010@@"
+    },
+    "v-lent-light": {
+      "name": "@@EDITORIAL:text-011@@",
+      "explanation": "@@EDITORIAL:text-012@@"
+    },
+    "v-prayers": {
+      "name": "@@EDITORIAL:text-013@@",
+      "explanation": "@@EDITORIAL:text-014@@"
+    },
+    "v-lity": {
+      "name": "@@EDITORIAL:text-015@@",
+      "explanation": "@@EDITORIAL:text-016@@"
+    },
+    "v-verses": {
+      "name": "@@EDITORIAL:text-017@@",
+      "explanation": "@@EDITORIAL:text-018@@"
+    },
+    "v-close": {
+      "name": "@@EDITORIAL:text-019@@",
+      "explanation": "@@EDITORIAL:text-020@@"
+    },
+    "v-lent-close": {
+      "name": "@@EDITORIAL:text-021@@",
+      "explanation": "@@EDITORIAL:text-022@@"
+    },
+    "compline-psalms": {
+      "name": "@@EDITORIAL:text-023@@",
+      "explanation": "@@EDITORIAL:text-024@@"
+    },
+    "compline-canon": {
+      "name": "@@EDITORIAL:text-025@@",
+      "explanation": "@@EDITORIAL:text-026@@"
+    },
+    "compline-close": {
+      "name": "@@EDITORIAL:text-027@@",
+      "explanation": "@@EDITORIAL:text-028@@"
+    },
+    "great-compline-trust": {
+      "name": "@@EDITORIAL:text-029@@",
+      "explanation": "@@EDITORIAL:text-030@@"
+    },
+    "great-compline-penitence": {
+      "name": "@@EDITORIAL:text-031@@",
+      "explanation": "@@EDITORIAL:text-032@@"
+    },
+    "great-compline-praise": {
+      "name": "@@EDITORIAL:text-033@@",
+      "explanation": "@@EDITORIAL:text-034@@"
+    },
+    "midnight-watch": {
+      "name": "@@EDITORIAL:text-035@@",
+      "explanation": "@@EDITORIAL:text-036@@"
+    },
+    "midnight-saturday-watch": {
+      "name": "@@EDITORIAL:text-037@@",
+      "explanation": "@@EDITORIAL:text-038@@"
+    },
+    "midnight-close": {
+      "name": "@@EDITORIAL:text-039@@",
+      "explanation": "@@EDITORIAL:text-040@@"
+    },
+    "midnight-sunday": {
+      "name": "@@EDITORIAL:text-041@@",
+      "explanation": "@@EDITORIAL:text-042@@"
+    },
+    "m-opening": {
+      "name": "@@EDITORIAL:text-043@@",
+      "explanation": "@@EDITORIAL:text-044@@"
+    },
+    "m-day-psalms": {
+      "name": "@@EDITORIAL:text-045@@",
+      "explanation": "@@EDITORIAL:text-046@@"
+    },
+    "m-lent-psalms": {
+      "name": "@@EDITORIAL:text-047@@",
+      "explanation": "@@EDITORIAL:text-048@@"
+    },
+    "m-poly": {
+      "name": "@@EDITORIAL:text-049@@",
+      "explanation": "@@EDITORIAL:text-050@@"
+    },
+    "m-sunday-gospel": {
+      "name": "@@EDITORIAL:text-051@@",
+      "explanation": "@@EDITORIAL:text-052@@"
+    },
+    "m-canon": {
+      "name": "@@EDITORIAL:text-053@@",
+      "explanation": "@@EDITORIAL:text-054@@"
+    },
+    "m-lent-canon": {
+      "name": "@@EDITORIAL:text-055@@",
+      "explanation": "@@EDITORIAL:text-056@@"
+    },
+    "m-ferial-close": {
+      "name": "@@EDITORIAL:text-057@@",
+      "explanation": "@@EDITORIAL:text-058@@"
+    },
+    "m-festal-close": {
+      "name": "@@EDITORIAL:text-059@@",
+      "explanation": "@@EDITORIAL:text-060@@"
+    },
+    "m-lent-close": {
+      "name": "@@EDITORIAL:text-061@@",
+      "explanation": "@@EDITORIAL:text-062@@"
+    },
+    "hour-psalms": {
+      "name": "@@EDITORIAL:text-063@@",
+      "explanation": "@@EDITORIAL:text-064@@"
+    },
+    "hour-troparia": {
+      "name": "@@EDITORIAL:text-065@@",
+      "explanation": "@@EDITORIAL:text-066@@"
+    },
+    "hour-close": {
+      "name": "@@EDITORIAL:text-067@@",
+      "explanation": "@@EDITORIAL:text-068@@"
+    },
+    "royal-psalms": {
+      "name": "@@EDITORIAL:text-069@@",
+      "explanation": "@@EDITORIAL:text-070@@"
+    },
+    "royal-readings": {
+      "name": "@@EDITORIAL:text-071@@",
+      "explanation": "@@EDITORIAL:text-072@@"
+    },
+    "lent-hour-psalms": {
+      "name": "@@EDITORIAL:text-073@@",
+      "explanation": "@@EDITORIAL:text-074@@"
+    },
+    "lent-hour-troparion": {
+      "name": "@@EDITORIAL:text-075@@",
+      "explanation": "@@EDITORIAL:text-076@@"
+    },
+    "lent-hour-readings": {
+      "name": "@@EDITORIAL:text-077@@",
+      "explanation": "@@EDITORIAL:text-078@@"
+    },
+    "lent-hour-close": {
+      "name": "@@EDITORIAL:text-079@@",
+      "explanation": "@@EDITORIAL:text-080@@"
+    },
+    "paschal-praise": {
+      "name": "@@EDITORIAL:text-081@@",
+      "explanation": "@@EDITORIAL:text-082@@"
+    },
+    "paschal-close": {
+      "name": "@@EDITORIAL:text-083@@",
+      "explanation": "@@EDITORIAL:text-084@@"
+    },
+    "typica-praise": {
+      "name": "@@EDITORIAL:text-085@@",
+      "explanation": "@@EDITORIAL:text-086@@"
+    },
+    "typica-prayers": {
+      "name": "@@EDITORIAL:text-087@@",
+      "explanation": "@@EDITORIAL:text-088@@"
+    },
+    "typica-close": {
+      "name": "@@EDITORIAL:text-089@@",
+      "explanation": "@@EDITORIAL:text-090@@"
+    },
+    "lit-prep": {
+      "name": "@@EDITORIAL:text-091@@",
+      "explanation": "@@EDITORIAL:text-092@@"
+    },
+    "lit-word": {
+      "name": "@@EDITORIAL:text-093@@",
+      "explanation": "@@EDITORIAL:text-094@@"
+    },
+    "lit-faithful": {
+      "name": "@@EDITORIAL:text-095@@",
+      "explanation": "@@EDITORIAL:text-096@@"
+    },
+    "lpd-vespers": {
+      "name": "@@EDITORIAL:text-097@@",
+      "explanation": "@@EDITORIAL:text-098@@"
+    },
+    "lpd-entrance": {
+      "name": "@@EDITORIAL:text-099@@",
+      "explanation": "@@EDITORIAL:text-100@@"
+    },
+    "lpd-communion": {
+      "name": "@@EDITORIAL:text-101@@",
+      "explanation": "@@EDITORIAL:text-102@@"
+    },
+    "v-lent-psalmody": {
+      "name": "@@EDITORIAL:text-103@@",
+      "explanation": "@@EDITORIAL:text-104@@"
+    },
+    "v-small-prayer": {
+      "name": "@@EDITORIAL:text-105@@",
+      "explanation": "@@EDITORIAL:text-106@@"
+    }
+  },
+  "cards": {
+    "ferial-vespers": {
+      "name": "@@EDITORIAL:text-107@@",
+      "detail": "@@EDITORIAL:text-108@@",
+      "parts": [
+        "v-opening",
+        "v-psalmody",
+        "v-light",
+        "v-prayers",
+        "v-verses",
+        "v-close"
+      ]
+    },
+    "small-vespers": {
+      "name": "@@EDITORIAL:text-109@@",
+      "detail": "@@EDITORIAL:text-110@@",
+      "parts": [
+        "v-opening",
+        "v-small-psalmody",
+        "v-light",
+        "v-small-prayer",
+        "v-verses",
+        "v-close"
+      ]
+    },
+    "great-vespers": {
+      "name": "@@EDITORIAL:text-111@@",
+      "detail": "@@EDITORIAL:text-112@@",
+      "parts": [
+        "v-opening",
+        "v-psalmody",
+        "v-entry",
+        "v-prayers",
+        "v-verses",
+        "v-close"
+      ]
+    },
+    "vigil-vespers": {
+      "name": "@@EDITORIAL:text-113@@",
+      "detail": "@@EDITORIAL:text-114@@",
+      "parts": [
+        "v-opening",
+        "v-psalmody",
+        "v-entry",
+        "v-prayers",
+        "v-lity",
+        "v-verses",
+        "v-close"
+      ]
+    },
+    "small-compline": {
+      "name": "@@EDITORIAL:text-115@@",
+      "detail": "@@EDITORIAL:text-116@@",
+      "parts": [
+        "compline-psalms",
+        "compline-canon",
+        "compline-close"
+      ]
+    },
+    "great-compline": {
+      "name": "@@EDITORIAL:text-117@@",
+      "detail": "@@EDITORIAL:text-118@@",
+      "parts": [
+        "great-compline-trust",
+        "great-compline-penitence",
+        "great-compline-praise"
+      ]
+    },
+    "midnight": {
+      "name": "@@EDITORIAL:text-119@@",
+      "detail": "@@EDITORIAL:text-120@@",
+      "parts": [
+        "midnight-watch",
+        "midnight-close"
+      ]
+    },
+    "saturday-midnight": {
+      "name": "@@EDITORIAL:text-121@@",
+      "detail": "@@EDITORIAL:text-122@@",
+      "parts": [
+        "midnight-saturday-watch",
+        "midnight-close"
+      ]
+    },
+    "sunday-midnight": {
+      "name": "@@EDITORIAL:text-123@@",
+      "detail": "@@EDITORIAL:text-124@@",
+      "parts": [
+        "midnight-sunday"
+      ]
+    },
+    "ferial-matins": {
+      "name": "@@EDITORIAL:text-125@@",
+      "detail": "@@EDITORIAL:text-126@@",
+      "parts": [
+        "m-opening",
+        "m-day-psalms",
+        "m-canon",
+        "m-ferial-close"
+      ]
+    },
+    "praise-matins": {
+      "name": "@@EDITORIAL:text-127@@",
+      "detail": "@@EDITORIAL:text-128@@",
+      "parts": [
+        "m-opening",
+        "m-day-psalms",
+        "m-canon",
+        "m-festal-close"
+      ]
+    },
+    "poly-matins": {
+      "name": "@@EDITORIAL:text-129@@",
+      "detail": "@@EDITORIAL:text-130@@",
+      "parts": [
+        "m-opening",
+        "m-day-psalms",
+        "m-poly",
+        "m-canon",
+        "m-festal-close"
+      ]
+    },
+    "sunday-matins": {
+      "name": "@@EDITORIAL:text-131@@",
+      "detail": "@@EDITORIAL:text-132@@",
+      "parts": [
+        "m-opening",
+        "m-day-psalms",
+        "m-sunday-gospel",
+        "m-canon",
+        "m-festal-close"
+      ]
+    },
+    "lent-matins": {
+      "name": "@@EDITORIAL:text-133@@",
+      "detail": "@@EDITORIAL:text-134@@",
+      "parts": [
+        "m-opening",
+        "m-lent-psalms",
+        "m-lent-canon",
+        "m-lent-close"
+      ]
+    },
+    "weekday-h1": {
+      "name": "@@EDITORIAL:text-135@@",
+      "detail": "@@EDITORIAL:text-136@@",
+      "parts": [
+        "hour-psalms",
+        "hour-troparia",
+        "hour-close"
+      ]
+    },
+    "weekday-h3": {
+      "name": "@@EDITORIAL:text-137@@",
+      "detail": "@@EDITORIAL:text-138@@",
+      "parts": [
+        "hour-psalms",
+        "hour-troparia",
+        "hour-close"
+      ]
+    },
+    "weekday-h6": {
+      "name": "@@EDITORIAL:text-139@@",
+      "detail": "@@EDITORIAL:text-140@@",
+      "parts": [
+        "hour-psalms",
+        "hour-troparia",
+        "hour-close"
+      ]
+    },
+    "weekday-h9": {
+      "name": "@@EDITORIAL:text-141@@",
+      "detail": "@@EDITORIAL:text-142@@",
+      "parts": [
+        "hour-psalms",
+        "hour-troparia",
+        "hour-close"
+      ]
+    },
+    "royal-hour": {
+      "name": "@@EDITORIAL:text-143@@",
+      "detail": "@@EDITORIAL:text-144@@",
+      "parts": [
+        "royal-psalms",
+        "royal-readings",
+        "hour-close"
+      ]
+    },
+    "lent-h1": {
+      "name": "@@EDITORIAL:text-145@@",
+      "detail": "@@EDITORIAL:text-146@@",
+      "parts": [
+        "lent-hour-psalms",
+        "lent-hour-troparion",
+        "lent-hour-close"
+      ]
+    },
+    "lent-h3": {
+      "name": "@@EDITORIAL:text-147@@",
+      "detail": "@@EDITORIAL:text-148@@",
+      "parts": [
+        "lent-hour-psalms",
+        "lent-hour-troparion",
+        "lent-hour-close"
+      ]
+    },
+    "lent-h6": {
+      "name": "@@EDITORIAL:text-149@@",
+      "detail": "@@EDITORIAL:text-150@@",
+      "parts": [
+        "lent-hour-psalms",
+        "lent-hour-troparion",
+        "lent-hour-readings",
+        "lent-hour-close"
+      ]
+    },
+    "lent-h9": {
+      "name": "@@EDITORIAL:text-151@@",
+      "detail": "@@EDITORIAL:text-152@@",
+      "parts": [
+        "lent-hour-psalms",
+        "lent-hour-troparion",
+        "lent-hour-close"
+      ]
+    },
+    "paschal-hour": {
+      "name": "@@EDITORIAL:text-153@@",
+      "detail": "@@EDITORIAL:text-154@@",
+      "parts": [
+        "paschal-praise",
+        "paschal-close"
+      ]
+    },
+    "typica": {
+      "name": "@@EDITORIAL:text-155@@",
+      "detail": "@@EDITORIAL:text-156@@",
+      "parts": [
+        "typica-praise",
+        "typica-prayers",
+        "typica-close"
+      ]
+    },
+    "chrysostom": {
+      "name": "@@EDITORIAL:text-157@@",
+      "detail": "@@EDITORIAL:text-158@@",
+      "parts": [
+        "lit-prep",
+        "lit-word",
+        "lit-faithful"
+      ]
+    },
+    "basil": {
+      "name": "@@EDITORIAL:text-159@@",
+      "detail": "@@EDITORIAL:text-160@@",
+      "parts": [
+        "lit-prep",
+        "lit-word",
+        "lit-faithful"
+      ]
+    },
+    "lenten-vespers": {
+      "name": "@@EDITORIAL:text-161@@",
+      "detail": "@@EDITORIAL:text-162@@",
+      "parts": [
+        "v-opening",
+        "v-lent-psalmody",
+        "v-lent-light",
+        "v-prayers",
+        "v-verses",
+        "v-lent-close"
+      ]
+    },
+    "tuesday-eve": {
+      "name": "@@EDITORIAL:text-163@@",
+      "detail": "@@EDITORIAL:text-164@@",
+      "parts": [
+        "lpd-vespers",
+        "lpd-entrance",
+        "lpd-communion"
+      ]
+    },
+    "wednesday-eve": {
+      "name": "@@EDITORIAL:text-165@@",
+      "detail": "@@EDITORIAL:text-166@@",
+      "parts": [
+        "v-opening",
+        "v-lent-psalmody",
+        "v-lent-light",
+        "v-prayers",
+        "v-verses",
+        "v-lent-close"
+      ]
+    },
+    "tuesday-ending": {
+      "name": "@@EDITORIAL:text-167@@",
+      "detail": "@@EDITORIAL:text-168@@",
+      "parts": [
+        "v-opening",
+        "v-lent-psalmody",
+        "v-lent-light",
+        "v-prayers",
+        "v-verses",
+        "v-lent-close"
+      ]
+    },
+    "presanctified": {
+      "name": "@@EDITORIAL:text-169@@",
+      "detail": "@@EDITORIAL:text-170@@",
+      "parts": [
+        "lpd-vespers",
+        "lpd-entrance",
+        "lpd-communion"
+      ]
+    }
+  },
+  "cases": {
+    "parts-vespers": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-171@@",
+      "title": "@@EDITORIAL:text-172@@",
+      "condition": "@@EDITORIAL:text-173@@",
+      "card": "ferial-vespers",
+      "extra": [
+        "v-lity",
+        "v-entry"
+      ],
+      "source": "02.html#lesson-02-vespers",
+      "l3": "../../q01-l3.html",
+      "hintMissing": "@@EDITORIAL:text-174@@",
+      "hintExtra": "@@EDITORIAL:text-175@@",
+      "successText": "@@EDITORIAL:text-176@@",
+      "explain": [
+        "@@EDITORIAL:text-177@@",
+        "@@EDITORIAL:text-178@@"
+      ]
+    },
+    "parts-vigil-vespers": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-179@@",
+      "title": "@@EDITORIAL:text-180@@",
+      "condition": "@@EDITORIAL:text-181@@",
+      "card": "vigil-vespers",
+      "extra": [
+        "v-small-psalmody",
+        "m-sunday-gospel"
+      ],
+      "source": "02.html#lesson-02-vespers",
+      "l3": "../../q02-l3.html",
+      "hintMissing": "@@EDITORIAL:text-182@@",
+      "hintExtra": "@@EDITORIAL:text-183@@",
+      "successText": "@@EDITORIAL:text-184@@",
+      "explain": [
+        "@@EDITORIAL:text-185@@",
+        "@@EDITORIAL:text-186@@"
+      ]
+    },
+    "parts-compline": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-187@@",
+      "title": "@@EDITORIAL:text-188@@",
+      "condition": "@@EDITORIAL:text-189@@",
+      "card": "great-compline",
+      "extra": [
+        "m-opening",
+        "v-light"
+      ],
+      "source": "02.html#lesson-02-compline",
+      "l3": "../../q05-l3.html",
+      "hintMissing": "@@EDITORIAL:text-190@@",
+      "hintExtra": "@@EDITORIAL:text-191@@",
+      "successText": "@@EDITORIAL:text-192@@",
+      "explain": [
+        "@@EDITORIAL:text-193@@",
+        "@@EDITORIAL:text-194@@"
+      ]
+    },
+    "parts-midnight": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-195@@",
+      "title": "@@EDITORIAL:text-196@@",
+      "condition": "@@EDITORIAL:text-197@@",
+      "card": "midnight",
+      "extra": [
+        "midnight-sunday",
+        "compline-close"
+      ],
+      "source": "02.html#lesson-02-midnight",
+      "l3": "../../q01-l3.html",
+      "hintMissing": "@@EDITORIAL:text-198@@",
+      "hintExtra": "@@EDITORIAL:text-199@@",
+      "successText": "@@EDITORIAL:text-200@@",
+      "explain": [
+        "@@EDITORIAL:text-201@@",
+        "@@EDITORIAL:text-202@@"
+      ]
+    },
+    "parts-matins": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-203@@",
+      "title": "@@EDITORIAL:text-204@@",
+      "condition": "@@EDITORIAL:text-205@@",
+      "card": "ferial-matins",
+      "extra": [
+        "m-poly",
+        "m-festal-close"
+      ],
+      "source": "02.html#lesson-02-matins",
+      "l3": "../../q01-l3.html",
+      "hintMissing": "@@EDITORIAL:text-206@@",
+      "hintExtra": "@@EDITORIAL:text-207@@",
+      "successText": "@@EDITORIAL:text-208@@",
+      "explain": [
+        "@@EDITORIAL:text-209@@",
+        "@@EDITORIAL:text-210@@"
+      ]
+    },
+    "parts-hours": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-211@@",
+      "title": "@@EDITORIAL:text-212@@",
+      "condition": "@@EDITORIAL:text-213@@",
+      "card": "weekday-h1",
+      "extra": [
+        "royal-readings",
+        "lent-hour-troparion"
+      ],
+      "source": "02.html#lesson-02-hours",
+      "l3": "../../q01-l3.html",
+      "hintMissing": "@@EDITORIAL:text-214@@",
+      "hintExtra": "@@EDITORIAL:text-215@@",
+      "successText": "@@EDITORIAL:text-216@@",
+      "explain": [
+        "@@EDITORIAL:text-217@@",
+        "@@EDITORIAL:text-218@@"
+      ]
+    },
+    "parts-lent-hour": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-219@@",
+      "title": "@@EDITORIAL:text-220@@",
+      "condition": "@@EDITORIAL:text-221@@",
+      "card": "lent-h6",
+      "extra": [
+        "royal-readings",
+        "hour-troparia"
+      ],
+      "source": "02.html#lesson-02-hours",
+      "l3": "../../q05-l3.html",
+      "hintMissing": "@@EDITORIAL:text-222@@",
+      "hintExtra": "@@EDITORIAL:text-223@@",
+      "successText": "@@EDITORIAL:text-224@@",
+      "explain": [
+        "@@EDITORIAL:text-225@@",
+        "@@EDITORIAL:text-226@@"
+      ]
+    },
+    "parts-presanctified": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-227@@",
+      "title": "@@EDITORIAL:text-228@@",
+      "condition": "@@EDITORIAL:text-229@@",
+      "card": "presanctified",
+      "extra": [
+        "lit-prep",
+        "v-lity"
+      ],
+      "source": "02.html#lesson-02-lenten-services",
+      "l3": "../../q15-l3.html",
+      "hintMissing": "@@EDITORIAL:text-230@@",
+      "hintExtra": "@@EDITORIAL:text-231@@",
+      "successText": "@@EDITORIAL:text-232@@",
+      "explain": [
+        "@@EDITORIAL:text-233@@",
+        "@@EDITORIAL:text-234@@"
+      ]
+    },
+    "parts-lent-matins": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-235@@",
+      "title": "@@EDITORIAL:text-236@@",
+      "condition": "@@EDITORIAL:text-237@@",
+      "card": "lent-matins",
+      "extra": [
+        "m-day-psalms",
+        "m-festal-close"
+      ],
+      "source": "02.html#lesson-02-lenten-services",
+      "l3": "../../q05-l3.html",
+      "hintMissing": "@@EDITORIAL:text-238@@",
+      "hintExtra": "@@EDITORIAL:text-239@@",
+      "successText": "@@EDITORIAL:text-240@@",
+      "explain": [
+        "@@EDITORIAL:text-241@@",
+        "@@EDITORIAL:text-242@@"
+      ]
+    },
+    "parts-small-compline": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-243@@",
+      "title": "@@EDITORIAL:text-244@@",
+      "condition": "@@EDITORIAL:text-245@@",
+      "card": "small-compline",
+      "extra": [
+        "great-compline-penitence",
+        "midnight-watch"
+      ],
+      "source": "02.html#lesson-02-compline",
+      "l3": "../../q01-l3.html",
+      "hintMissing": "@@EDITORIAL:text-246@@",
+      "hintExtra": "@@EDITORIAL:text-247@@",
+      "successText": "@@EDITORIAL:text-248@@",
+      "explain": [
+        "@@EDITORIAL:text-249@@",
+        "@@EDITORIAL:text-250@@"
+      ]
+    },
+    "parts-royal-hour": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-251@@",
+      "title": "@@EDITORIAL:text-252@@",
+      "condition": "@@EDITORIAL:text-253@@",
+      "card": "royal-hour",
+      "extra": [
+        "lent-hour-troparion",
+        "typica-close"
+      ],
+      "source": "02.html#lesson-02-hours",
+      "l3": "../../q08-l3.html",
+      "hintMissing": "@@EDITORIAL:text-254@@",
+      "hintExtra": "@@EDITORIAL:text-255@@",
+      "successText": "@@EDITORIAL:text-256@@",
+      "explain": [
+        "@@EDITORIAL:text-257@@",
+        "@@EDITORIAL:text-258@@"
+      ]
+    },
+    "parts-typica": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-259@@",
+      "title": "@@EDITORIAL:text-260@@",
+      "condition": "@@EDITORIAL:text-261@@",
+      "card": "typica",
+      "extra": [
+        "v-light",
+        "lpd-entrance"
+      ],
+      "source": "02.html#lesson-02-lenten-services",
+      "l3": "../../q05-l3.html",
+      "hintMissing": "@@EDITORIAL:text-262@@",
+      "hintExtra": "@@EDITORIAL:text-263@@",
+      "successText": "@@EDITORIAL:text-264@@",
+      "explain": [
+        "@@EDITORIAL:text-265@@",
+        "@@EDITORIAL:text-266@@"
+      ]
+    },
+    "parts-liturgy": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-267@@",
+      "title": "@@EDITORIAL:text-268@@",
+      "condition": "@@EDITORIAL:text-269@@",
+      "card": "chrysostom",
+      "extra": [
+        "lpd-entrance",
+        "v-light"
+      ],
+      "source": "02.html#lesson-02-hours",
+      "l3": "../../q11-l3.html",
+      "hintMissing": "@@EDITORIAL:text-270@@",
+      "hintExtra": "@@EDITORIAL:text-271@@",
+      "successText": "@@EDITORIAL:text-272@@",
+      "explain": [
+        "@@EDITORIAL:text-273@@",
+        "@@EDITORIAL:text-274@@"
+      ]
+    },
+    "parts-lent-vespers": {
+      "level": "parts",
+      "label": "@@EDITORIAL:text-275@@",
+      "title": "@@EDITORIAL:text-276@@",
+      "condition": "@@EDITORIAL:text-277@@",
+      "card": "lenten-vespers",
+      "extra": [
+        "v-lity",
+        "lpd-entrance"
+      ],
+      "source": "02.html#lesson-02-lenten-services",
+      "l3": "../../q05-l3.html",
+      "hintMissing": "@@EDITORIAL:text-278@@",
+      "hintExtra": "@@EDITORIAL:text-279@@",
+      "successText": "@@EDITORIAL:text-280@@",
+      "explain": [
+        "@@EDITORIAL:text-281@@",
+        "@@EDITORIAL:text-282@@"
+      ]
+    },
+    "weekday": {
+      "level": "day",
+      "label": "@@EDITORIAL:text-283@@",
+      "title": "@@EDITORIAL:text-284@@",
+      "condition": "@@EDITORIAL:text-285@@",
+      "order": [
+        "ferial-vespers",
+        "small-compline",
+        "midnight",
+        "ferial-matins",
+        "weekday-h1",
+        "weekday-h3",
+        "weekday-h6",
+        "chrysostom",
+        "weekday-h9"
+      ],
+      "extra": [
+        "great-compline",
+        "presanctified"
+      ],
+      "source": "02.html#lesson-02-weekday",
+      "l3": "../../q01-l3.html",
+      "hintMissing": "@@EDITORIAL:text-286@@",
+      "hintExtra": "@@EDITORIAL:text-287@@",
+      "successText": "@@EDITORIAL:text-288@@",
+      "explain": [
+        "@@EDITORIAL:text-289@@",
+        "@@EDITORIAL:text-290@@"
+      ]
+    },
+    "sunday": {
+      "level": "day",
+      "label": "@@EDITORIAL:text-291@@",
+      "title": "@@EDITORIAL:text-292@@",
+      "condition": "@@EDITORIAL:text-293@@",
+      "order": [
+        "small-vespers",
+        "vigil-vespers",
+        "sunday-matins",
+        "weekday-h1",
+        "weekday-h3",
+        "weekday-h6",
+        "chrysostom",
+        "weekday-h9"
+      ],
+      "extra": [
+        "small-compline",
+        "sunday-midnight"
+      ],
+      "source": "02.html#lesson-02-sunday",
+      "l3": "../../q02-l3.html",
+      "hintMissing": "@@EDITORIAL:text-294@@",
+      "hintExtra": "@@EDITORIAL:text-295@@",
+      "successText": "@@EDITORIAL:text-296@@",
+      "explain": [
+        "@@EDITORIAL:text-297@@",
+        "@@EDITORIAL:text-298@@"
+      ]
+    },
+    "wednesday": {
+      "level": "day",
+      "label": "@@EDITORIAL:text-299@@",
+      "title": "@@EDITORIAL:text-300@@",
+      "condition": "@@EDITORIAL:text-301@@",
+      "order": [
+        "wednesday-eve",
+        "great-compline",
+        "midnight",
+        "lent-matins",
+        "lent-h1",
+        "lent-h3",
+        "lent-h6",
+        "lent-h9",
+        "typica",
+        "presanctified"
+      ],
+      "extra": [
+        "chrysostom",
+        "tuesday-ending"
+      ],
+      "source": "02.html#lesson-02-wednesday",
+      "l3": "../../q05-l3.html",
+      "hintMissing": "@@EDITORIAL:text-302@@",
+      "hintExtra": "@@EDITORIAL:text-303@@",
+      "successText": "@@EDITORIAL:text-304@@",
+      "explain": [
+        "@@EDITORIAL:text-305@@",
+        "@@EDITORIAL:text-306@@"
+      ]
+    },
+    "tuesday": {
+      "level": "day",
+      "label": "@@EDITORIAL:text-307@@",
+      "title": "@@EDITORIAL:text-308@@",
+      "condition": "@@EDITORIAL:text-309@@",
+      "order": [
+        "tuesday-eve",
+        "great-compline",
+        "midnight",
+        "lent-matins",
+        "lent-h1",
+        "lent-h3",
+        "lent-h6",
+        "lent-h9",
+        "typica",
+        "tuesday-ending"
+      ],
+      "extra": [
+        "presanctified",
+        "chrysostom"
+      ],
+      "source": "02.html#lesson-02-wednesday",
+      "l3": "../../q05-l3.html",
+      "hintMissing": "@@EDITORIAL:text-310@@",
+      "hintExtra": "@@EDITORIAL:text-311@@",
+      "successText": "@@EDITORIAL:text-312@@",
+      "explain": [
+        "@@EDITORIAL:text-313@@",
+        "@@EDITORIAL:text-314@@"
+      ]
+    },
+    "orthodoxy": {
+      "level": "day",
+      "label": "@@EDITORIAL:text-315@@",
+      "title": "@@EDITORIAL:text-316@@",
+      "condition": "@@EDITORIAL:text-317@@",
+      "order": [
+        "small-vespers",
+        "vigil-vespers",
+        "sunday-matins",
+        "weekday-h1",
+        "weekday-h3",
+        "weekday-h6",
+        "basil",
+        "weekday-h9"
+      ],
+      "extra": [
+        "chrysostom",
+        "presanctified"
+      ],
+      "source": "02.html#lesson-02-orthodoxy",
+      "l3": "../../q02-l3.html",
+      "hintMissing": "@@EDITORIAL:text-318@@",
+      "hintExtra": "@@EDITORIAL:text-319@@",
+      "successText": "@@EDITORIAL:text-320@@",
+      "explain": [
+        "@@EDITORIAL:text-321@@",
+        "@@EDITORIAL:text-322@@"
+      ]
+    }
+  }
+}
