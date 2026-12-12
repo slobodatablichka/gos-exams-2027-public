@@ -5,6 +5,11 @@ kinovar_hero: "МЗ-05"
 heading_id: "занятие-2-собираем-богослужебные-сутки"
 previous_lesson: "01"
 next_lesson: "03"
+social_title: "Лунный круг, солнечный круг и даты Пасхи"
+social_description: "Литургика. Занятие 2: Великий миротворный круг, расчёт Пасхи 2027 года и богослужебные сутки."
+social_image: "https://exams.logoscosmos.org/assets/images/liturgics/paschalia/paschalia-announcement.jpg"
+social_image_alt: "Фрагмент Великого миротворного круга с отмеченными календарными числами"
+social_url: "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/02.html"
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/liturgics-lesson-02.css' | relative_url }}?v=layout-1">

@@ -4,6 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }} — Госэкзамены 2027</title>
+  {% if page.social_image %}
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Госэкзамены — 2027">
+  <meta property="og:title" content="{{ page.social_title | default: page.title | escape }}">
+  <meta property="og:description" content="{{ page.social_description | escape }}">
+  <meta property="og:url" content="{{ page.social_url | escape }}">
+  <meta property="og:image" content="{{ page.social_image | escape }}">
+  <meta property="og:image:secure_url" content="{{ page.social_image | escape }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="{{ page.social_image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.social_title | default: page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.social_description | escape }}">
+  <meta name="twitter:image" content="{{ page.social_image | escape }}">
+  <meta name="twitter:image:alt" content="{{ page.social_image_alt | escape }}">
+  {% endif %}
   {% include kinovar-head.html %}
   <link rel="stylesheet" href="{{ '/assets/css/liturgics-lesson.css' | relative_url }}?v=layout-1">
 </head>
