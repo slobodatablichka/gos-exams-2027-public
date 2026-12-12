@@ -1,0 +1,63 @@
+name: Editorial publication
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'editorial/**'
+      - 'scripts/editorial/**'
+      - 'tests/test_editorial.py'
+      - '.github/workflows/editorial-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: editorial-publication
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r scripts/editorial/requirements.txt
+          python tests/test_editorial.py
+          python scripts/editorial/render.py
+          git diff --check
+      - name: Check generated changes
+        id: changes
+        run: |
+          python - <<'PY'
+          import json, subprocess, os
+          allowed = {m["target"] for m in json.load(open("scripts/editorial/manifest.json"))["materials"]}
+          changed = set(subprocess.check_output(["git","diff","--name-only"], text=True).splitlines())
+          if not changed <= allowed:
+              raise SystemExit("Unexpected generated changes")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("publish=" + str(bool(changed)).lower(), file=out)
+          PY
+      - name: Preview actual Jekyll build
+        if: steps.changes.outputs.publish == 'true'
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Commit only validated generated targets
+        if: steps.changes.outputs.publish == 'true'
+        env:
+          PUBLICATION_TOKEN: ${{ secrets.PUBLICATION_PR_TOKEN }}
+        run: |
+          test -n "$PUBLICATION_TOKEN"
+          python scripts/editorial/render.py --check
+          git config user.name "Editorial publication"
+          git config user.email "editorial@users.noreply.github.com"
+          git diff --name-only -z | xargs -0 git add --
+          git diff --cached --check
+          git commit -m "Publish validated editorial text"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUBLICATION_TOKEN" | base64 -w0)" push origin HEAD:main
