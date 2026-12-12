@@ -1,0 +1,28 @@
+{% assign comparison = site.data.liturgics_lesson_03.comparison %}
+{% assign column_sets = '0:4 0:2 2:2' | split: ' ' %}
+<div class="lesson-wide lesson-03-comparison">
+{% for column_set in column_sets %}
+  {% assign range = column_set | split: ':' %}
+  {% assign first = range[0] | plus: 0 %}
+  {% assign count = range[1] | plus: 0 %}
+  {% assign columns = comparison.columns | slice: first, count %}
+  <table class="lesson-table" data-ranks="{% if forloop.first %}all{% else %}pair{% endif %}">
+    <caption>{% if forloop.first %}Четыре разряда в сравнении{% elsif first == 0 %}Без знака и шестеричная{% else %}Славословная и полиелейная{% endif %}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Место службы</th>
+        {% for column in columns %}<th scope="col">{{ column | escape }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in comparison.rows %}
+        {% assign cells = row.cells | slice: first, count %}
+        <tr data-comparison-row="{{ row.id | escape }}">
+          <th scope="row">{{ row.label | escape }}</th>
+          {% for cell in cells %}<td>{{ cell | escape }}</td>{% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+</div>

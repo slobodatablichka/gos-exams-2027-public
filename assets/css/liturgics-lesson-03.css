@@ -1,0 +1,119 @@
+.liturgics-lesson .lesson-03-sequence {
+  padding: clamp(.65rem, 2vw, 1.15rem);
+  border: 1px solid var(--lesson-rule);
+  background: var(--lesson-panel);
+}
+
+.lesson-03-sequence figcaption {
+  font-weight: 700;
+}
+
+.liturgics-lesson .lesson-03-sequence ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+  counter-reset: vespers;
+}
+
+.lesson-03-sequence li {
+  border-block-start: 2px solid var(--red);
+  padding: .5rem .3rem;
+  counter-increment: vespers;
+}
+
+.lesson-03-sequence li::before {
+  content: counter(vespers);
+  display: block;
+  color: var(--red);
+  font-size: .9rem;
+}
+
+.lesson-03-sequence strong,
+.lesson-03-sequence span {
+  display: block;
+}
+
+.lesson-03-sequence span {
+  font-size: .93rem;
+  color: #675747;
+}
+
+.liturgics-lesson .lesson-03-icon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 2.25rem);
+  max-inline-size: var(--lesson-visual);
+  margin: 1.3rem auto;
+}
+
+.lesson-03-icon-row figcaption {
+  font-size: .9rem;
+  line-height: 1.42;
+}
+
+.liturgics-lesson .lesson-03-comparison {
+  max-inline-size: var(--lesson-work);
+  margin-inline: auto;
+}
+
+.lesson-03-comparison .lesson-table caption {
+  caption-side: top;
+  text-align: start;
+  font-weight: 700;
+  padding-block-end: .3rem;
+}
+
+.liturgics-lesson .lesson-03-comparison .lesson-table thead th:first-child {
+  inline-size: 24%;
+}
+
+.lesson-03-comparison table[data-ranks="pair"] {
+  display: none;
+}
+
+.liturgics-lesson details.lesson-wide {
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .liturgics-lesson .lesson-03-sequence ol {
+    grid-template-columns: 1fr;
+    gap: .28rem;
+  }
+
+  .lesson-03-sequence li {
+    display: grid;
+    grid-template-columns: 1.35rem 1fr;
+    border-block-start-width: 1px;
+  }
+
+  .lesson-03-sequence span {
+    grid-column: 2;
+  }
+
+  .liturgics-lesson .lesson-03-icon-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+  }
+
+  .liturgics-lesson .lesson-03-comparison .lesson-table {
+    font-size: clamp(.76rem, 3.55vw, 1rem);
+  }
+
+  .liturgics-lesson .lesson-03-comparison .lesson-table thead th:first-child {
+    inline-size: 37%;
+  }
+
+  .lesson-03-comparison table[data-ranks="all"] {
+    display: none;
+  }
+
+  .lesson-03-comparison table[data-ranks="pair"] {
+    display: table;
+  }
+}

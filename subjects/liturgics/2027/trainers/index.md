@@ -12,22 +12,29 @@ title: "Литургика — 61 электронный практикум"
 ## Составление богослужебного последования и проверка его порядка
 
 <h3 id="lesson-01">Занятие №1 — Введение в Литургику</h3>
-<p>Первое знакомство с устройством богослужения и книгами: <a href="../practicum/lessons/01.html">первое занятие</a>. Полное составление базовых последований осваивается на занятии №2.</p>
+<p>Первое знакомство с устройством богослужения и книгами: <a href="../practicum/lessons/01.html">первое занятие</a>. На занятии №2 знакомимся с частями служб, на занятии №3 разбираем их состав.</p>
 
 {% assign trainer_prefix = '/subjects/liturgics/2027/' %}
-{% assign lesson_codes = '02,03,04,05,06,07' | split: ',' %}
+{% assign lesson_codes = '02,liturgy,04,05,06,07' | split: ',' %}
 {% for lesson_code in lesson_codes %}
 {% case lesson_code %}
 {% when '02' %}{% assign selected_ids = '01,02' | split: ',' %}{% assign lesson_caption = 'Седмичное и воскресное богослужение' %}
-{% when '03' %}{% assign selected_ids = '11,12,13,14' | split: ',' %}{% assign lesson_caption = 'Божественная литургия' %}
+{% when 'liturgy' %}{% assign selected_ids = '11,12,13,14' | split: ',' %}{% assign lesson_caption = 'Божественная литургия' %}
 {% when '04' %}{% assign selected_ids = '03,04,07' | split: ',' %}{% assign lesson_caption = 'Праздничное богослужение' %}
 {% when '05' %}{% assign selected_ids = '05,15' | split: ',' %}{% assign lesson_caption = 'Великопостное богослужение' %}
 {% when '06' %}{% assign selected_ids = '06,09' | split: ',' %}{% assign lesson_caption = 'Страстное и пасхальное богослужение' %}
 {% when '07' %}{% assign selected_ids = '08,10' | split: ',' %}{% assign lesson_caption = 'Сложные случаи составления служб' %}
 {% endcase %}
 
+{% if lesson_code == 'liturgy' %}
+<h3 id="liturgy">{{ lesson_caption }}</h3>
+{% else %}
 <h3 id="lesson-{{ lesson_code }}">Занятие №{{ lesson_code }} — {{ lesson_caption }}</h3>
 <p><a href="../practicum/lessons/{{ lesson_code }}.html">Программа и материалы занятия</a></p>
+{% if lesson_code == '02' %}
+<p id="lesson-03"><a href="../practicum/lessons/03.html">Занятие №3. Службы периода Октоиха</a> · <a href="../practicum/lessons/03-assembly.html">Сборка составов отдельных частей</a></p>
+{% endif %}
+{% endif %}
 
 <table>
 <thead><tr><th>Вопрос и тема</th><th>Основное задание</th><th>Вариант А</th><th>Разбор и теория</th></tr></thead>

@@ -151,3 +151,23 @@
   .service-handle { font-size: .93rem; }
   .service-part-title, .service-part-description { font-size: .83rem; }
 }
+
+.service-modes [aria-current="page"] {
+  border-color: var(--k-red);
+  color: white;
+  background: var(--k-red);
+}
+.service-assembly [data-training-book] label {
+  display: block;
+  margin-block-end: .3rem;
+}
+.service-assembly [data-training-book] select {
+  max-inline-size: 100%;
+  min-block-size: 2rem;
+  padding-inline: .4rem;
+  font: inherit;
+  color: var(--k-dark);
+  background: var(--k-card);
+  border: 1px solid var(--k-line);
+  border-radius: .25rem;
+}

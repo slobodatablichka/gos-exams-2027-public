@@ -10,10 +10,24 @@ assert.deepEqual(manifest.questions.map(q=>q.number),Array.from({length:15},(_,i
 new Function(engine);new Function(runner);
 function section(s,from,to){const i=s.indexOf(from),j=s.indexOf(to,i+from.length);assert.ok(i>=0&&j>i,"Missing real engine section: "+from);return s.slice(i,j)}
 const diagCode=section(engine,"function diagnose(){",'\ndocument.getElementById("checkBtn")');
-const hintCode=section(engine,"function hintProblem(){",'\ndocument.getElementById("hintBtn")');
+const hintCode=section(engine,"function hintProblem(){",'\nif(canHint)hintButton');
 const validCode=section(engine,"function validSaved(s){",'\nfunction persist()');
-const diagnoseFactory=new Function("pyramid","required","dataById","isDiagnostic","game","serviceMode",diagCode+"\n"+hintCode+"\nreturn {diagnose:diagnose(),hint:hintProblem()};");
+const diagnoseFactory=new Function("pyramid","required","dataById","isDiagnostic","game","serviceMode","bookSelect","const canHint=game.hints!==false, bookQuestion=game.bookQuestion;\n"+diagCode+"\n"+hintCode+"\nreturn {diagnose:diagnose(),hint:hintProblem()};");
 const savedFactory=new Function("dataById","DATA",validCode+"\nreturn validSaved;");
+const lessonThree=JSON.parse(read("_data/liturgics_lesson_03.json"));
+for(const exercise of Object.values(lessonThree.cases)){
+ const cards=new Map([...exercise.order,...exercise.extra].map(id=>[id,{
+  ...lessonThree.compositions[id],
+  extra:exercise.extra.includes(id)
+ }]));
+ assert.ok([...cards.values()].every(card=>card.name&&card.explanation));
+ const tryAnswer=book=>diagnoseFactory(exercise.order,exercise.order,cards,false,exercise,true,{value:book});
+ assert.equal(tryAnswer("").diagnose.correct,false,"The exercise must check the book choice too");
+ assert.deepEqual(tryAnswer("").diagnose.errors.map(error=>error.kind),["book"]);
+ const wrongBook=Object.keys(exercise.bookQuestion.choices).find(book=>book!==exercise.bookQuestion.answer);
+ assert.equal(tryAnswer(wrongBook).diagnose.correct,false,"A wrong book must fail an otherwise correct answer");
+ assert.equal(tryAnswer(exercise.bookQuestion.answer).diagnose.correct,true);
+}
 const allCases=[];
 for(const q of manifest.questions){
  assert.ok(q.title&&q.cases.length>0,"Missing game "+q.number);

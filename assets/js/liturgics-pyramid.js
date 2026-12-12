@@ -6,18 +6,19 @@ function chooseServiceCase(root, bundle) {
  const link=links.find(item=>item.dataset.trainingCase===requested)||links[0];
  const slug=link?.dataset.trainingCase;
  const entry=bundle.cases?.[slug];
- if(bundle.schema!==1||!entry||!bundle.cards||!bundle.parts)throw new Error("Случай не найден");
+ if(bundle.schema!==1||!entry)throw new Error("Случай не найден");
  const partsMode=entry.level==="parts";
- const order=partsMode?bundle.cards[entry.card]?.parts:entry.order;
+ const descriptions=entry.level==="composition"?bundle.compositions:partsMode?bundle.parts:null;
+ const order=partsMode?bundle.cards?.[entry.card]?.parts:entry.order;
  if(!Array.isArray(order)||!Array.isArray(entry.extra))throw new Error("Не найден порядок");
  const required=new Set(order);
  const items=[...order,...entry.extra].map(id=>{
-  if(partsMode){
-   const part=bundle.parts[id];
-   if(!part?.name||!part.explanation)throw new Error("Не найдено описание части");
-   return {id,name:part.name,detail:part.explanation,extra:!required.has(id)};
+  if(descriptions){
+   const item=descriptions[id];
+   if(!item?.name||!item.explanation)throw new Error("Не найдено описание карточки");
+   return {id,name:item.name,detail:item.explanation,extra:!required.has(id)};
   }
-  const service=bundle.cards[id];
+  const service=bundle.cards?.[id];
   if(!service?.name||!service.parts?.length)throw new Error("Не найдены части службы");
   const parts=service.parts.map(partId=>bundle.parts[partId]);
   return {...service,id,parts,extra:!required.has(id)};
@@ -34,7 +35,8 @@ function chooseServiceCase(root, bundle) {
  for(const instructions of root.querySelectorAll("[data-training-instructions]")){
   instructions.hidden=instructions.dataset.trainingInstructions!==entry.level;
  }
- return {...entry,items,schema:1,mode:"assembly",case_id:"lesson02-"+slug,version:"lesson02-"+slug+"-v1"};
+ const caseId=(root.dataset.trainingLesson||"lesson02")+"-"+slug;
+ return {...entry,items,schema:1,mode:"assembly",case_id:caseId,version:caseId+"-v1"};
 }
 
 async function initLiturgicsTrainer(){
@@ -64,8 +66,27 @@ async function initLiturgicsTrainer(){
  const SOURCE=game.source;
  const L3=game.l3;
  const DATA=game.items;
- const partsMode=serviceMode&&game.level==="parts";
- const orderSubject=partsMode?"частей службы":"служб";
+ const compositionMode=serviceMode&&game.level==="composition";
+ const flatCards=serviceMode&&(compositionMode||game.level==="parts");
+ const orderSubject=compositionMode?"карточек внутри части":flatCards?"частей службы":"служб";
+ const canHint=game.hints!==false;
+ const hintButton=document.getElementById("hintBtn");
+ hintButton.hidden=!canHint;
+ const bookQuestion=game.bookQuestion;
+ const bookSelect=root.querySelector("#trainingBook");
+ if(bookQuestion&&bookSelect){
+  const bookChoice=bookSelect.closest("[data-training-book]");
+  bookChoice.querySelector("[data-training-book-label]").textContent=bookQuestion.prompt;
+  for(const [id,title] of Object.entries(bookQuestion.choices))bookSelect.add(new Option(title,id));
+  bookChoice.hidden=false;
+  bookSelect.addEventListener("change",()=>{
+   clearButtonFeedback();
+   markChecked(false);
+   hintState={signature:"",level:0};
+   persist();
+   showReport("Книга для проверки",[bookSelect.selectedOptions[0].textContent]);
+  });
+ }
  const START_PYRAMID=game.initialPyramid||[];
  const isDiagnostic=game.mode==="diagnostic";
 const dataById=new Map(DATA.map(x=>[x.id,x]));
@@ -127,7 +148,7 @@ function renderServiceCard(brick,item,zone){
  });
  bar.append(handle,transfer);
  brick.append(bar);
- if(partsMode){
+ if(flatCards){
   const description=document.createElement("p");description.className="service-part-description";
   description.textContent=item.detail;brick.append(description);
  }else{
@@ -147,7 +168,7 @@ function makeGhost(id,brick){
   ghost.classList.add("service-ghost");
   const title=document.createElement("strong");title.textContent=item.name;
   ghost.append(title);
-  if(!partsMode)ghost.append(serviceParts(item.parts,true));
+  if(!flatCards)ghost.append(serviceParts(item.parts,true));
   ghost.style.width=Math.min(window.innerWidth-14,Math.max(216,brick.getBoundingClientRect().width))+"px";
  }else{
   ghost.textContent=item.name;ghost.style.width=brick.getBoundingClientRect().width+"px";
@@ -164,8 +185,8 @@ function positionGhost(ghost,x,y){
 
 function shuffled(values){let a=[...values];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function validSaved(s){return !!s&&Array.isArray(s.sand)&&Array.isArray(s.pyramid)&&[...s.sand,...s.pyramid].length===DATA.length&&new Set([...s.sand,...s.pyramid]).size===DATA.length&&[...s.sand,...s.pyramid].every(x=>dataById.has(x))}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify({sand,pyramid,layoutSwapped}));document.getElementById("saveStatus").textContent="Сохранено на этом устройстве"}catch(e){document.getElementById("saveStatus").textContent="Сохранение недоступно"}}
-function init(){let restored;try{restored=JSON.parse(localStorage.getItem(storageKey))}catch(e){}if(validSaved(restored)){sand=restored.sand;pyramid=restored.pyramid;layoutSwapped=restored.layoutSwapped===true}else{pyramid=isDiagnostic?[...START_PYRAMID]:[];sand=shuffled(DATA.map(x=>x.id).filter(id=>!pyramid.includes(id)));markChecked(false);persist()}applyLayout();render()}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({sand,pyramid,layoutSwapped,book:bookSelect?.value}));document.getElementById("saveStatus").textContent="Сохранено на этом устройстве"}catch(e){document.getElementById("saveStatus").textContent="Сохранение недоступно"}}
+function init(){let restored;try{restored=JSON.parse(localStorage.getItem(storageKey))}catch(e){}if(validSaved(restored)){sand=restored.sand;pyramid=restored.pyramid;layoutSwapped=restored.layoutSwapped===true;if(bookSelect)bookSelect.value=restored.book||""}else{pyramid=isDiagnostic?[...START_PYRAMID]:[];sand=shuffled(DATA.map(x=>x.id).filter(id=>!pyramid.includes(id)));markChecked(false);persist()}applyLayout();render()}
 function render(keepScroll=true){const leftScroll=sandNode.scrollTop,rightScroll=pyramidNode.scrollTop;sandNode.replaceChildren();pyramidNode.replaceChildren();
  for(const [node,arr,zone] of [[sandNode,sand,"sand"],[pyramidNode,pyramid,"pyramid"]]){
   if(!arr.length){let e=document.createElement("div");e.className="placeholder";e.textContent=serviceMode?(zone==="sand"?"Все карточки перенесены":"Здесь появится порядок карточек"):zone==="sand"?(isDiagnostic?"Запасные кирпичики использованы":"Все кирпичики перенесены"):(isDiagnostic?"Пирамида пуста":"Перенесите кирпичик сюда");node.append(e)}
@@ -203,12 +224,12 @@ function modalFor(id){const item=dataById.get(id);if(!item)return;modalOpen=true
  if(serviceMode){
   const closeButton=document.createElement("button");closeButton.type="button";closeButton.className="smallbtn";closeButton.textContent="Закрыть";
   closeButton.addEventListener("click",close);card.append(closeButton);
-  if(!partsMode)card.append(serviceParts(item.parts));
+  if(!flatCards)card.append(serviceParts(item.parts));
  }
  if(item.why){const h3=document.createElement("h3");h3.textContent="Место в последовательности";card.append(h3);const q=document.createElement("p");q.textContent=item.why;card.append(q)}
  const h3=document.createElement("h3");h3.textContent="Учебные материалы";card.append(h3);
  const links=document.createElement("p");const a=document.createElement("a");a.href=SOURCE;a.textContent=serviceMode?"Объяснение на занятии":"Образец преподавателя";a.target="_blank";a.rel="noopener";links.append(a,document.createTextNode(" · "));const l=document.createElement("a");l.href=L3;l.textContent=serviceMode?"Экзаменационный ответ":"Подробный ответ L3";l.target="_blank";l.rel="noopener";links.append(l);card.append(links);
- const fine=document.createElement("p");fine.className="muted";fine.textContent="Прокрутите содержимое, если оно длинное. Для закрытия нажмите вне карточки.";card.append(fine);
+ const fine=document.createElement("p");fine.className="muted";fine.textContent=compositionMode?"Для закрытия подходят кнопка «Закрыть» и клавиша Esc.":"Прокрутите содержимое, если оно длинное. Для закрытия нажмите вне карточки.";card.append(fine);
  shade.append(card);modalHost.append(shade);card.focus();
  function close(){shade.remove();modalOpen=false;document.removeEventListener("keydown",onKey);if(previous&&previous.isConnected)previous.focus({preventScroll:true})}
  function onKey(e){
@@ -269,21 +290,24 @@ function diagnose(){const present=new Set(pyramid),missing=required.filter(id=>!
  const misplaced=actual.filter(id=>!stable.has(id));
  const errors=[];if(extra.length)errors.push({kind:"extra",ids:extra,message:(serviceMode?"Лишние карточки":"Посторонние элементы")+" в Пирамиде: "+extra.map(id=>dataById.get(id).name).join(", ")+(serviceMode?". Эти карточки относятся к другому порядку службы.":". Их следует вернуть в Песочницу.")});
  if(missing.length)errors.push({kind:"missing",ids:missing,message:"Не хватает "+(serviceMode?orderSubject+": ":"обязательных элементов: ")+missing.length+". Они остаются в Песочнице."});
- if(misplaced.length)errors.push({kind:"order",ids:misplaced,message:serviceMode?"Нарушен порядок "+orderSubject+". Подсказка покажет связь соседних карточек.":"Нарушен порядок. Достаточно переставить "+misplaced.length+" "+(misplaced.length===1?"кирпичик.":"кирпичика(ов).")+" Проверьте взаимное расположение этапов."});
- return {missing,extra,misplaced,errors,correct:!missing.length&&!extra.length&&!misplaced.length}}
+ if(misplaced.length)errors.push({kind:"order",ids:misplaced,message:serviceMode?"Нарушен порядок "+orderSubject+"."+(canHint?" Подсказка покажет связь соседних карточек.":""):"Нарушен порядок. Достаточно переставить "+misplaced.length+" "+(misplaced.length===1?"кирпичик.":"кирпичика(ов).")+" Проверьте взаимное расположение этапов."});
+ if(bookQuestion&&bookSelect?.value!==bookQuestion.answer){
+  errors.push({kind:"book",message:bookSelect?.value?"Книга к этому составу выбрана неверно.":"Остался вопрос о книге."});
+ }
+ return {missing,extra,misplaced,errors,correct:errors.length===0}}
 
 document.getElementById("checkBtn").addEventListener("click",()=>{
  const d=diagnose();
  markChecked(d.correct);
  if(d.correct){
-   if(serviceMode)showReport(partsMode?"Порядок частей собран верно":"Порядок суток собран верно",[game.successText,...game.explain],"good");
+   if(serviceMode)showReport(compositionMode?"Состав собран верно":flatCards?"Порядок частей собран верно":"Порядок суток собран верно",[game.successText,...game.explain],"good");
    else showReport(isDiagnostic?"Учебная последовательность восстановлена":"Порядок учебного образца собран верно",
     [game.successText, isDiagnostic?
     "Это учебная самопроверка, а не аттестованный автоматический экзаменационный ключ. Содержание молитв и история требуют отдельного ответа.":
     "Это самопроверка последовательности, а не официальный допуск: объяснение молитв, уставные детали и история оцениваются отдельно."],"good");
  }else{
    const msgs=d.errors.map(x=>x.message);
-   if(!isDiagnostic&&d.misplaced.length)msgs.push("Подсказка под Песочницей поможет определить направление исправления.");
+   if(canHint&&!isDiagnostic&&d.misplaced.length)msgs.push("Подсказка под Песочницей поможет определить направление исправления.");
    showReport(isDiagnostic?"Остались нарушения: "+d.errors.length+" группы":"Обнаружены нарушения: "+d.errors.length+" групп(ы)",msgs,"warn");
  }
  showButtonFeedback("check",d.correct?(isDiagnostic?"Учебная последовательность восстановлена":"Порядок собран верно"):(isDiagnostic?"Проверьте нарушения":"Нарушения: "+d.errors.length+" групп(ы)"),d.correct?(serviceMode||isDiagnostic?[]:["Основные элементы в правильном порядке."]):d.errors.map(x=>x.message));
@@ -319,9 +343,12 @@ function hintProblem(){
    "Правильная опора: "+(before?"после «"+dataById.get(before).name+"»":"в начале")+(after?" и перед «"+dataById.get(after).name+"»":"")+(serviceMode?".":". Переместите кирпичик сами.")
   ]};
  }
+ if(bookQuestion&&bookSelect?.value!==bookQuestion.answer){
+  return{signature:"book",lines:[bookQuestion.hint,"Для ответа подходят названия книг из условия и пояснений к карточкам.","Ответ: "+bookQuestion.choices[bookQuestion.answer]+"."]};
+ }
  return null;
 }
-document.getElementById("hintBtn").addEventListener("click",()=>{
+if(canHint)hintButton.addEventListener("click",()=>{
  const h=hintProblem();
  if(!h){
   showReport("Подсказка не требуется",[isDiagnostic?"Учебный порядок уже восстановлен.":"Основная последовательность учебного образца собрана. Для экзамена дополнительно изучите содержание молитв и толкование."]);
@@ -340,6 +367,7 @@ document.getElementById("resetBtn").addEventListener("click",()=>{
  clearButtonFeedback();
  pyramid=isDiagnostic?[...START_PYRAMID]:[];
  sand=shuffled(DATA.map(x=>x.id).filter(id=>!pyramid.includes(id)));
+ if(bookSelect)bookSelect.value="";
  hintState={signature:"",level:0};
  markChecked(false);persist();render(false);
  showReport(isDiagnostic?"Начальная Пирамида восстановлена":"Новая сборка",

@@ -154,7 +154,7 @@ def main():
     if 'destination: "/subjects/liturgics/2027/practicum/lessons/01.html"' not in intro or "preserve_fragment: true" not in intro:
         fail("The former introduction URL must forward to lesson 1 with its fragment")
     lesson_layout=(ROOT/"_layouts/liturgics-lesson.html").read_text(encoding="utf-8")
-    expected_questions=[["01"],["01","02"],["11","12","13","14"],["03","04","07","02"],["05","15","02"],["06","09","02"],["08","10"],["16","17","18"],["19","20","21","22"],["23","24","25"]]
+    expected_questions=[["01"],["01","02"],["01","02"],["03","04","07","02"],["05","15","02"],["06","09","02"],["08","10"],["16","17","18"],["19","20","21","22"],["23","24","25"]]
     for n,ids in zip(expected_lessons,expected_questions):
         lesson=BASE/"practicum/lessons"/f"{n}.md"
         if not lesson.is_file():
@@ -178,6 +178,10 @@ def main():
             cases = ["parts-vespers", "parts-matins", "parts-lent-hour", "weekday", "sunday", "wednesday", "tuesday", "orthodoxy"]
             if list(dict.fromkeys(re.findall(r"02-assembly\.html\?case=([a-z-]+)", content))) != cases:
                 fail("Second lesson must link practice for parts and all five day cases")
+        elif n == "03":
+            required = ("#lesson-03-vespers", "#lesson-03-matins", "#lesson-03-hours", "#lesson-03-practice", "liturgics-lesson-03-comparison.html")
+            if re.findall(r"03-assembly\.html\?case=([a-z-]+)",content) != ["vespers", "matins", "first-hour"]:
+                fail("Third lesson must link all three parts of its practice in order")
         else:
             required = ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить")
         for heading in required:
@@ -188,13 +192,14 @@ def main():
     for n in ("01","02","03","04"):
         if not (BASE/"practicum/materials"/f"lesson-{n}.md").exists():
             fail("Missing existing thematic material: "+n)
-    lesson_groups={"02":["01","02"],"03":["11","12","13","14"],"04":["03","04","07"],"05":["05","15"],"06":["06","09"],"07":["08","10"]}
-    actual_groups={lesson:ids.split(",") for lesson,ids in re.findall(r"when '(\d{2})' %}{% assign selected_ids = '([\d,]+)'",catalog)}
+    lesson_groups={"02":["01","02"],"liturgy":["11","12","13","14"],"04":["03","04","07"],"05":["05","15"],"06":["06","09"],"07":["08","10"]}
+    actual_groups={lesson:ids.split(",") for lesson,ids in re.findall(r"when '(\d{2}|liturgy)' %}{% assign selected_ids = '([\d,]+)'",catalog)}
     if actual_groups!=lesson_groups:
         fail("Trainer catalog does not follow the approved course")
     nav=(ROOT/"_includes/liturgics-trainer-nav.html").read_text(encoding="utf-8")
     nav_groups=dict(re.findall(r"when '(\d{2})' %}{% assign nav_lesson = '(\d{2})'",nav))
-    if nav_groups!={q:lesson for lesson,ids in lesson_groups.items() for q in ids}:
+    contextual_groups = {"03" if lesson == "02" else lesson: ids for lesson, ids in lesson_groups.items() if lesson != "liturgy"}
+    if nav_groups != {q: lesson for lesson, ids in contextual_groups.items() for q in ids}:
         fail("Trainer contextual lesson routing mismatch")
     for content in (home,course,catalog,nav):
         if re.search(r"4\+4\+2|[Пп]ервый круг|[Вв]торой круг|[Тт]ретий круг",content):

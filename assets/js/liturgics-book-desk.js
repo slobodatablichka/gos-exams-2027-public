@@ -2,13 +2,17 @@
 (function(){
 "use strict";
 const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+const lessonBooks={
+ "lesson-02":[["lenten-triodion-part-1","index_split_052.xhtml"],["sluzhebnik-1901","index_split_010.xhtml"]],
+ "lesson-03":[["oktoechos","index_split_026.xhtml"],["june-menaion","index_split_035.xhtml"]]
+};
 async function boot(host){
  const status=host.querySelector("[data-desk-status]"),back=host.querySelector("[data-desk-return]");
  const params=new URL(location.href).searchParams;
  const question=params.get("question");
- const fromLessonTwo=host.dataset.deskPreset==="lesson-02";
+ const preset=lessonBooks[host.dataset.deskPreset];
  const fromIntroduction=question===null&&params.get("from")==="introduction";
- if(!fromLessonTwo&&!fromIntroduction&&!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){
+ if(!preset&&!fromIntroduction&&!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){
   status.textContent="Откройте рабочий стол со страницы экзаменационного вопроса.";
   return;
  }
@@ -19,7 +23,7 @@ async function boot(host){
   back.href="../"+question+".html";
   back.textContent="К вопросу №"+Number(question.slice(1));
  }
- if(!fromLessonTwo)host.closest("main")?.classList.add("wide");
+ if(!preset)host.closest("main")?.classList.add("wide");
  const controls=host.querySelector("[data-desk-controls]"),select=host.querySelector("[data-desk-book]"),add=host.querySelector("[data-desk-add]");
  const grid=host.querySelector("[data-desk-windows]"),tabs=host.querySelector("[data-desk-tabs]"),empty=host.querySelector("[data-desk-empty]");
  const mobile=matchMedia("(max-width: 700px)");
@@ -87,10 +91,8 @@ async function boot(host){
    select.append(choices);
   }
   status.hidden=true;controls.hidden=false;setColumns(2);refresh();
-  if(fromIntroduction||fromLessonTwo){
-   const initialBooks=fromLessonTwo
-    ?[["lenten-triodion-part-1","index_split_052.xhtml"],["sluzhebnik-1901","index_split_010.xhtml"]]
-    :[["typikon","index_split_050.xhtml"],["horologion","index_split_006.xhtml"]];
+  if(fromIntroduction||preset){
+   const initialBooks=preset||[["typikon","index_split_050.xhtml"],["horologion","index_split_006.xhtml"]];
    for(const [id,section] of initialBooks){
     const book=books.find(item=>item.id===id);
     if(book)open(book,section);
@@ -100,7 +102,7 @@ async function boot(host){
    window.BPDSBookHints.mount(host,{question,books,open});
   }
  }catch(error){
-  status.textContent=fromLessonTwo
+  status.textContent=preset
    ?"Каталог временно недоступен. Ссылки на книги есть в примере над рабочим столом."
    :fromIntroduction?"Каталог временно недоступен. Вернитесь к занятию и откройте библиотеку."
    :"Каталог временно недоступен. Вернитесь к вопросу и откройте библиотеку.";
