@@ -499,10 +499,11 @@
         "text-006": "h3",
         "text-007": "block",
         "text-008": "inline",
-        "learning-goals": "markdown"
+        "learning-goals": "block"
       },
       "baseline_blob_sha": "02d53be2f58e35da625aef7a6dcb5fa36e308497",
-      "url": "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html"
+      "url": "https://exams.logoscosmos.org/subjects/liturgics/2027/practicum/lessons/01.html",
+      "baseline_markdown_tail": "## Что необходимо освоить"
     }
   ]
 }

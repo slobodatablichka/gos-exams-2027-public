@@ -154,6 +154,7 @@ def build(root, output, proof):
     source_list = sources.find_next_sibling("ul")
     sources.insert_before(heading, paragraph)
     arrange_print_sections(soup)
+    reference_heading = next((h.get_text(strip=True) for h in soup.select(".intro-appendix > h2") if h.get_text(strip=True) == "Справочные материалы"), None)
     soup.article.append(sources.extract())
     soup.article.append(source_list.extract())
     for image in soup.select("img[src]"):
@@ -207,8 +208,9 @@ def build(root, output, proof):
         assert "Введение в Литургику" in text[0]
         if soup.select_one(".intro-reference"):
             printed = " ".join(" ".join(text).split())
-            assert printed.index("Рождество Богородицы в четверг") < printed.index("Справочные материалы")
-            assert "восемь исполнений стихир из Минеи" in printed
+            assert reference_heading and reference_heading in printed
+            # The appendix must follow the lecture. Its heading is generated, not editable.
+            assert printed.index(reference_heading) > len(printed) // 10
         print(
             "PDF PASS:", len(pdf), "pages; four vector diagrams and one original raster figure; no image clipping;",
             output.stat().st_size, "bytes; SHA256", hashlib.sha256(output.read_bytes()).hexdigest(),

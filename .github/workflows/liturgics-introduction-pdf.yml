@@ -12,6 +12,8 @@ permissions:
   contents: write
 jobs:
   pdf:
+    # Editorial pipeline publishes the lecture and PDF together; do not generate a competing commit.
+    if: github.event_name != 'push' || (!startsWith(github.event.head_commit.message, 'Editorial stage 3:') && !startsWith(github.event.head_commit.message, 'Publish validated editorial text'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

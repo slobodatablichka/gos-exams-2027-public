@@ -1,6 +1,9 @@
 """Render registered Markdown into protected templates; validate before writing."""
 import argparse
 import json
+import hashlib
+from html.parser import HTMLParser
+from urllib.parse import unquote
 import re
 from pathlib import Path
 from markdown_it import MarkdownIt
@@ -38,7 +41,7 @@ def sections(text):
     return result
 
 
-def render_section(body, kind):
+def checked_tokens(body):
     tokens = MD.parse(body)
     def walk(items):
         for token in items:
@@ -51,6 +54,15 @@ def render_section(body, kind):
             if token.children:
                 walk(token.children)
     walk(tokens)
+    return tokens
+
+
+def render_section(body, kind):
+    tokens = checked_tokens(body)
+    if kind in {"h2", "h3", "h4"}:
+        if [t.type for t in tokens] != ["heading_open", "inline", "heading_close"] or tokens[0].tag != kind:
+            raise ValueError("Heading must retain its Markdown level")
+        return MD.renderer.renderInline(tokens[1].children, MD.options, {})
     if kind == "inline":
         if [t.type for t in tokens] != ["paragraph_open", "inline", "paragraph_close"]:
             raise ValueError("Inline section must be one paragraph")
@@ -60,6 +72,82 @@ def render_section(body, kind):
     if kind == "block":
         return MD.render(body).rstrip()
     raise ValueError("Unknown section kind: " + str(kind))
+
+
+def render_table(body, spec):
+    tokens = checked_tokens(body)
+    if not tokens or tokens[0].type != "table_open" or tokens[-1].type != "table_close" or sum(t.type == "table_open" for t in tokens) != 1:
+        raise ValueError("Expected a single Markdown table")
+    rows = []
+    for token in tokens:
+        if token.type == "tr_open":
+            rows.append([])
+        elif token.type == "inline":
+            if not rows or not token.content.strip():
+                raise ValueError("Empty table cell")
+            rows[-1].append(MD.renderer.renderInline(token.children, MD.options, {}))
+    slots = spec["slots"]
+    if len(rows) != len(slots) or any(len(row) != len(names) for row, names in zip(rows, slots)):
+        raise ValueError("Table shape changed; preserve rows and columns")
+    # markdown-it normalizes overlong rows; reject source rows that would silently lose cells.
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if len(lines) != len(slots) + 1 or any(not line.startswith("|") or not line.endswith("|") or len(re.split(r"(?<!\\)\|", line)) != len(slots[0]) + 2 for line in lines):
+        raise ValueError("Table rows must have the original number of cells")
+    result = {}
+    for names, row in zip(slots, rows):
+        for name, value in zip(names, row):
+            if name in result:
+                raise ValueError("Duplicate table cell slot")
+            result[name] = value
+    return result
+
+
+class CanonicalHTML(HTMLParser):
+    """Compare rendered structure, attributes and text, ignoring formatting whitespace."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.events = []
+
+    def handle_starttag(self, tag, attrs):
+        self.events.append(("start", tag, tuple(sorted((k, unquote(v) if k == "href" and v else v) for k, v in attrs))))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        self.events.append(("end", tag))
+
+    def handle_data(self, data):
+        data = " ".join(data.split())
+        if data:
+            self.events.append(("text", data))
+
+
+def canonical_html(value):
+    parser = CanonicalHTML()
+    parser.feed(value)
+    parser.close()
+    return parser.events
+
+
+def check_initial(entry, old, new):
+    raw = old.encode("utf-8")
+    sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    if sha != entry.get("baseline_blob_sha"):
+        return
+    marker = entry.get("baseline_markdown_tail")
+    if marker:
+        before, sep, after = old.partition(marker)
+        if not sep:
+            raise ValueError("Missing migration baseline tail")
+        old = before + MD.render(sep + after)
+    original, converted = canonical_html(old), canonical_html(new)
+    if original != converted:
+        for i, (a, b) in enumerate(zip(original, converted)):
+            if a != b:
+                raise ValueError(f"Initial migration differs at event {i}: {a!r} != {b!r}")
+        raise ValueError(f"Initial migration event count differs: {len(original)} != {len(converted)}")
+    print("Initial migration preserved all HTML elements, attributes and text:", entry["id"])
 
 
 def candidates(root):
@@ -81,14 +169,24 @@ def candidates(root):
             raise ValueError("Duplicate source/template/target")
         sources.add(source)
         templates.add(template)
-        body = sections(source.read_text(encoding="utf-8"))
+        source_text = source.read_text(encoding="utf-8")
+        body = sections(source_text)
         frame = template.read_text(encoding="utf-8")
         slots = SLOT.findall(frame)
         kinds = entry["sections"]
-        if set(slots) != set(body) or set(slots) != set(kinds):
-            raise ValueError("Section/slot mismatch: " + ident)
-        rendered = {name: render_section(body[name], kinds[name]) for name in kinds}
+        if set(body) != set(kinds):
+            raise ValueError("Section mismatch: " + ident)
+        rendered = {}
+        for name, kind in kinds.items():
+            values = render_table(body[name], kind) if isinstance(kind, dict) and kind.get("kind") == "table" else {name: render_section(body[name], kind)}
+            if set(values) & set(rendered):
+                raise ValueError("Duplicate rendered slot")
+            rendered.update(values)
+        if set(slots) != set(rendered) or len(slots) != len(set(slots)):
+            raise ValueError("Template slot mismatch: " + ident)
         result = SLOT.sub(lambda m: rendered[m[1]], frame)
+        result = result.replace("@@EDITORIAL-DIGEST@@", hashlib.sha256(source_text.encode("utf-8")).hexdigest())
+        check_initial(entry, target.read_text(encoding="utf-8"), result)
         if "@@EDITORIAL:" in result:
             raise ValueError("Unresolved placeholder")
         outputs[target] = result

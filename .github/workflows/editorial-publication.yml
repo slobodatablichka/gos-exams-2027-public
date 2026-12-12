@@ -4,6 +4,14 @@ on:
     branches: [main]
     paths:
       - 'editorial/**'
+      - '_includes/liturgics-introduction.html'
+      - 'subjects/liturgics/2027/practicum/lessons/01.md'
+      - 'scripts/editorial/**'
+      - 'tests/test_editorial.py'
+      - '.github/workflows/editorial-publication.yml'
+  pull_request:
+    paths:
+      - 'editorial/**'
       - 'scripts/editorial/**'
       - 'tests/test_editorial.py'
       - '.github/workflows/editorial-publication.yml'
@@ -20,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -41,6 +49,25 @@ jobs:
               raise SystemExit("Unexpected generated changes")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("publish=" + str(bool(changed)).lower(), file=out)
+              print("lecture_pdf=" + str("_includes/liturgics-introduction.html" in changed).lower(), file=out)
+          PY
+      - name: Build synchronized lecture PDF
+        if: steps.changes.outputs.lecture_pdf == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core libpango-1.0-0 libpangoft2-1.0-0
+          python -m pip install --quiet weasyprint==68.0 beautifulsoup4==4.14.3 pymupdf==1.26.7 pillow
+          python scripts/build-liturgics-intro-pdf.py
+      - name: Validate final generated paths
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          allowed = {m["target"] for m in json.load(open("scripts/editorial/manifest.json"))["materials"]}
+          changed = set(subprocess.check_output(["git","diff","--name-only"], text=True).splitlines())
+          if "_includes/liturgics-introduction.html" in changed:
+              allowed.add("subjects/liturgics/2027/pdf/introduction.pdf")
+          if not changed <= allowed:
+              raise SystemExit("Unexpected generated changes")
           PY
       - name: Preview actual Jekyll build
         if: steps.changes.outputs.publish == 'true'
@@ -49,7 +76,7 @@ jobs:
           source: ./
           destination: ./_site
       - name: Commit only validated generated targets
-        if: steps.changes.outputs.publish == 'true'
+        if: steps.changes.outputs.publish == 'true' && github.event_name != 'pull_request'
         env:
           PUBLICATION_TOKEN: ${{ secrets.PUBLICATION_PR_TOKEN }}
         run: |
@@ -61,3 +88,6 @@ jobs:
           git diff --cached --check
           git commit -m "Publish validated editorial text"
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUBLICATION_TOKEN" | base64 -w0)" push origin HEAD:main
+      - name: Verify published lecture and PDF over HTTPS
+        if: steps.changes.outputs.publish == 'true' && github.event_name != 'pull_request'
+        run: python scripts/editorial/verify_live.py

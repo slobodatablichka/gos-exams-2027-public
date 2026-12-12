@@ -73,6 +73,28 @@ class EditorialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             editorial.render_section("one\n\ntwo", "inline")
 
+    def test_table_preserves_slots(self):
+        spec = {"kind": "table", "slots": [["a", "b"], ["c", "d"]]}
+        body = "| A | B |\n| --- | --- |\n| **C** | D |"
+        self.assertEqual(editorial.render_table(body, spec), {"a": "A", "b": "B", "c": "<strong>C</strong>", "d": "D"})
+        with self.assertRaises(ValueError):
+            editorial.render_table(body.replace("| **C** | D |", "| C | D | extra |"), spec)
+
+    def test_heading_preserves_anchor_wrapper(self):
+        self.assertEqual(editorial.render_section("## Новый заголовок", "h2"), "Новый заголовок")
+        with self.assertRaises(ValueError):
+            editorial.render_section("### Wrong level", "h2")
+
+    def test_initial_migration_guard(self):
+        import hashlib
+        old = '<p id="a">Текст <strong>слово</strong>.</p>\n'
+        raw = old.encode()
+        sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        entry = {"id": "test", "baseline_blob_sha": sha}
+        editorial.check_initial(entry, old, old + "<!-- revision -->")
+        with self.assertRaises(ValueError):
+            editorial.check_initial(entry, old, old.replace("слово", "другое"))
+
     def test_path_traversal(self):
         self.entry["target"] = "_includes/../index.md"
         self.manifest([self.entry])
