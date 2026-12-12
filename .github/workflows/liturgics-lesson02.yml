@@ -5,6 +5,7 @@ on:
     paths:
       - '_layouts/liturgics-lesson.html'
       - '_includes/liturgics-lesson-02-*.html'
+      - '_data/liturgics_lesson_02.json'
       - 'subjects/liturgics/2027/practicum/lessons/01.md'
       - 'subjects/liturgics/2027/practicum/lessons/02.md'
       - 'subjects/liturgics/2027/practicum/lessons/02-assembly.html'

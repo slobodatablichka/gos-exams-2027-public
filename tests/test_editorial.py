@@ -95,6 +95,15 @@ class EditorialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             editorial.check_initial(entry, old, old.replace("слово", "другое"))
 
+    def test_markdown_and_json(self):
+        self.assertEqual(editorial.render_section("## Заголовок", {"kind": "markdown-heading", "level": 2}), "## Заголовок")
+        self.assertEqual(editorial.render_section("Текст **слово**.", "markdown-prose"), "Текст **слово**.")
+        self.assertEqual(json.loads('"' + editorial.render_section('Текст "слово"', "json-text") + '"'), 'Текст "слово"')
+        with self.assertRaises(ValueError):
+            editorial.render_section("## Wrong", "markdown-prose")
+        with self.assertRaises(ValueError):
+            editorial.render_section("one\ntwo", "json-text")
+
     def test_path_traversal(self):
         self.entry["target"] = "_includes/../index.md"
         self.manifest([self.entry])

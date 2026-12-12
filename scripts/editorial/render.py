@@ -58,6 +58,30 @@ def checked_tokens(body):
 
 
 def render_section(body, kind):
+    if kind == "json-text":
+        if "\n" in body or not body.strip():
+            raise ValueError("Card text must be one line")
+        return json.dumps(body, ensure_ascii=False)[1:-1]
+    if kind == "markdown-prose":
+        tokens = checked_tokens(body)
+        if any(t.type not in {"paragraph_open", "inline", "paragraph_close"} for t in tokens):
+            raise ValueError("Expected ordinary Markdown paragraphs")
+        if re.search(r"(?m)^\s*(?:<|\{:|---|~~~)", body):
+            raise ValueError("Protected Markdown structure")
+        return body
+    if isinstance(kind, dict) and kind.get("kind") == "markdown-heading":
+        tokens = checked_tokens(body)
+        if len(tokens) != 3 or tokens[0].type != "heading_open" or tokens[0].tag != "h" + str(kind["level"]):
+            raise ValueError("Heading level changed")
+        return body
+    if isinstance(kind, dict) and kind.get("kind") == "markdown-table":
+        tokens = checked_tokens(body)
+        lines = body.splitlines()
+        if len(lines) != kind["rows"] or any(not l.startswith("|") or not l.endswith("|") or len(re.split(r"(?<!\\)\|", l)) != kind["width"] + 2 for l in lines):
+            raise ValueError("Table shape changed")
+        if not tokens or tokens[0].type != "table_open" or tokens[-1].type != "table_close":
+            raise ValueError("Expected Markdown table")
+        return body
     tokens = checked_tokens(body)
     if kind in {"h2", "h3", "h4"}:
         if [t.type for t in tokens] != ["heading_open", "inline", "heading_close"] or tokens[0].tag != kind:
@@ -135,6 +159,20 @@ def check_initial(entry, old, new):
     sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
     if sha != entry.get("baseline_blob_sha"):
         return
+    mode = entry.get("baseline_mode")
+    if mode == "json":
+        if json.loads(old) != json.loads(new):
+            raise ValueError("Initial JSON data differs: " + entry["id"])
+        print("Initial JSON data identical:", entry["id"])
+        return
+    if mode == "markdown-exact":
+        def normalized(s):
+            s = re.sub(r"(?m)^<!-- editorial-managed:.* -->\s*$", "", s)
+            return s.strip()
+        if normalized(old) != normalized(new):
+            raise ValueError("Initial Markdown differs: " + entry["id"])
+        print("Initial Markdown identical:", entry["id"])
+        return
     marker = entry.get("baseline_markdown_tail")
     if marker:
         before, sep, after = old.partition(marker)
@@ -162,8 +200,8 @@ def candidates(root):
         ids.add(ident)
         source = safe_path(root, entry["source"], "editorial/")
         template = safe_path(root, entry["template"], "scripts/editorial/templates/")
-        target = safe_path(root, entry["target"], ("_includes/" if entry["target"].startswith("_includes/") else "subjects/"))
-        if source.suffix != ".md" or target.suffix not in {".md", ".html"} or not target.is_file():
+        target = safe_path(root, entry["target"], ("_includes/" if entry["target"].startswith("_includes/") else "_data/" if entry["target"].startswith("_data/") else "subjects/"))
+        if source.suffix != ".md" or target.suffix not in {".md", ".html", ".json"} or not target.is_file():
             raise ValueError("Invalid source or missing existing target")
         if source in sources or template in templates or target in outputs:
             raise ValueError("Duplicate source/template/target")

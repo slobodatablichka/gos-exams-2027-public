@@ -1,0 +1,84 @@
+{% assign calendar = site.data.lent_calendar_2027 %}
+{% assign weekday_names = 'Понедельник|Вторник|Среда|Четверг|Пятница|Суббота|Воскресенье' | split: '|' %}
+{% assign weekday_shorts = 'пн|вт|ср|чт|пт|сб|вс' | split: '|' %}
+{% assign months = 'марта|апреля|мая' | split: '|' %}
+{% assign liturgy_keys = 'presanctified|basil|chrysostom|none' | split: '|' %}
+
+<section class="lent-calendar lesson-wide" aria-labelledby="lent-calendar-2027">
+  <header class="lent-calendar__head">
+    <h3 id="lent-calendar-2027">@@EDITORIAL:text-001@@</h3>
+    <p class="lent-calendar__period"><strong>15 марта — 2 мая</strong> <span>по новому стилю</span></p>
+  </header>
+
+  <ul class="lent-calendar__legend" role="list" aria-label="Виды литургии в календаре">
+    {% for kind in liturgy_keys %}
+      {% assign legend_rite = calendar.liturgies[kind] %}
+      <li>{% unless kind == 'none' %}<span class="lent-rite lent-rite--{{ kind }}" aria-hidden="true">{{ legend_rite.short }}</span>{% endunless %}{{ legend_rite.name }}</li>
+    {% endfor %}
+  </ul>
+  <p class="lent-calendar__reading">@@EDITORIAL:text-002@@</p>
+
+  <nav class="lent-calendar__jumps" aria-label="Перейти к седмице календаря">
+    {% for week in calendar.weeks %}
+      <a href="#{{ week.id }}">{% if forloop.last %}Страстная{% else %}{{ week.title }}{% endif %}</a>
+    {% endfor %}
+    <a class="lent-jump-pascha" href="#lent-day-2027-05-02">Пасха</a>
+  </nav>
+
+  <div class="lent-calendar__weekdays" aria-hidden="true">
+    {% for weekday in weekday_names %}<span>{{ weekday }}</span>{% endfor %}
+  </div>
+
+  {% for week in calendar.weeks %}
+    <section class="lent-week{% if forloop.last %} lent-week--holy{% endif %}" aria-labelledby="{{ week.id }}">
+      <div class="lent-week__heading">
+        <h4 id="{{ week.id }}">{{ week.title }}</h4>
+        <span>{{ week.range }}</span>
+      </div>
+      <ul class="lent-week__days" role="list">
+        {% for day in week.days %}
+          {% assign weekday_no = forloop.index0 %}
+          {% assign date_parts = day.date | split: '-' %}
+          {% assign month_no = date_parts[1] | minus: 3 %}
+          {% assign day_number = date_parts[2] | plus: 0 %}
+          {% assign rite = calendar.liturgies[day.liturgy] %}
+          <li id="lent-day-{{ day.date }}" class="lent-day{% if forloop.last %} lent-day--sunday{% endif %}{% if day.feast %} lent-day--feast{% endif %}{% if day.pascha %} lent-day--pascha{% endif %}"
+              aria-label="{{ weekday_names[weekday_no] }}, {{ day_number }} {{ months[month_no] }}{% if day.title %}, {{ day.title | escape }}{% endif %}">
+            <time class="lent-day__date" datetime="{{ day.date }}">
+              <span class="lent-day__weekday" aria-hidden="true">{{ weekday_shorts[weekday_no] }}</span>
+              <span class="lent-day__number">{{ day_number }}</span>
+              <span class="lent-day__month">{{ months[month_no] }}</span>
+            </time>
+            <div class="lent-day__body">
+              {% if day.title %}<p class="lent-day__title">{{ day.title | escape }}</p>{% endif %}
+              <span class="lent-rite lent-rite--{{ day.liturgy }}" title="{{ rite.name }}" aria-label="{{ rite.name }}">{{ rite.short }}</span>
+              {% if day.with_vespers %}<p class="lent-day__vespers">@@EDITORIAL:text-003@@</p>{% endif %}
+              {% if day.notes.size > 0 %}
+                <ul class="lent-day__notes" role="list">
+                  {% for note in day.notes %}
+                    <li{% if note.kind %} class="lent-note--{{ note.kind }}"{% endif %}>
+                      {% if note.time %}<span class="lent-note__time">{{ note.time }}</span>{% endif %}
+                      {{ note.text | escape }}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if day.practice %}<a class="lent-day__practice" href="02-assembly.html?case={{ day.practice }}" aria-label="Практикум за {{ day_number }} {{ months[month_no] }}">Сборка суток</a>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if forloop.last %}
+        <p class="lent-week__note">@@EDITORIAL:text-004@@</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+
+  <details class="lent-calendar__notes">
+    <summary>@@EDITORIAL:text-005@@</summary>
+    <p>@@EDITORIAL:text-006@@</p>
+    <p>@@EDITORIAL:text-007@@</p>
+  </details>
+</section>
+
+<!-- editorial-managed:liturgics-lesson-02-calendar:@@EDITORIAL-DIGEST@@ -->
