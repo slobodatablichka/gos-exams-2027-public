@@ -8,7 +8,7 @@ next_lesson: "03"
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/liturgics-lesson-02.css' | relative_url }}?v=layout-1">
-<link rel="stylesheet" href="{{ '/assets/css/liturgics-paschalia.css' | relative_url }}?v=layout-1">
+<link rel="stylesheet" href="{{ '/assets/css/liturgics-paschalia.css' | relative_url }}?v=announcement-1">
 <link rel="stylesheet" href="{{ '/assets/css/liturgics-lent-calendar.css' | relative_url }}?v=layout-1">
 {% include liturgics-book-desk-assets.html %}
 
