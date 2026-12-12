@@ -5,6 +5,7 @@ markdown: kramdown
 
 # Старые решения остаются в Git, но не входят в сборку сайта.
 exclude:
+  - editorial
   - sessions
   - schedule.md
   - assignments.md
