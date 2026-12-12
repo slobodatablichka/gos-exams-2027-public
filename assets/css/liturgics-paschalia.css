@@ -57,3 +57,55 @@
     margin: 0;
   }
 }
+
+/* Paschalia announcement: a single native disclosure control. */
+.liturgics-lesson .paschalia-announcement > summary.paschalia-announcement__summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  padding: .35rem 0;
+  max-inline-size: 54rem;
+  margin-inline: auto;
+}
+.paschalia-announcement__summary::-webkit-details-marker { display: none; }
+.paschalia-announcement__summary::marker { content: ''; }
+.paschalia-announcement__summary:focus-visible { outline: 2px solid var(--red, #9e352b); outline-offset: 4px; }
+.paschalia-announcement__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.paschalia-announcement__arrow {
+  flex: none;
+  inline-size: .65rem;
+  block-size: .65rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin: 0 .4rem .3rem 0;
+}
+.paschalia-announcement[open] .paschalia-announcement__arrow { transform: rotate(225deg); margin-block-start: .4rem; }
+.paschalia-announcement__preview { display: block; margin-block-start: .7rem; }
+.paschalia-announcement__preview > img {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  border: 1px solid #c9b99f;
+  border-radius: .2rem;
+  box-sizing: border-box;
+}
+.paschalia-announcement__caption {
+  display: block;
+  margin-block-start: .45rem;
+  color: #675747;
+  text-align: center;
+  font-size: .9em;
+  line-height: 1.45;
+}
+.paschalia-announcement__summary:hover .paschalia-announcement__title { text-decoration: underline; }
+.paschalia-announcement[open] > summary .paschalia-announcement__preview { display: none; }
