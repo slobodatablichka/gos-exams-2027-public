@@ -154,7 +154,7 @@ def main():
     if 'destination: "/subjects/liturgics/2027/practicum/lessons/01.html"' not in intro or "preserve_fragment: true" not in intro:
         fail("The former introduction URL must forward to lesson 1 with its fragment")
     lesson_layout=(ROOT/"_layouts/liturgics-lesson.html").read_text(encoding="utf-8")
-    expected_questions=[["01"],["01","02"],["01","02"],["05","06","02","10","15"],["11","12"],["06","09","02"],["08","10"],["16","17","18"],["19","20","21","22"],["23","24","25"]]
+    expected_questions=[["01"],["01","02"],["01","02"],["05","06","02","10","15"],["11","12"],["13","14"],["08","10"],["16","17","18"],["19","20","21","22"],["23","24","25"]]
     for n,ids in zip(expected_lessons,expected_questions):
         lesson=BASE/"practicum/lessons"/f"{n}.md"
         if not lesson.is_file():
@@ -190,6 +190,10 @@ def main():
             required = ("#whole", "#conditions", "#proskomedia", "#diskos", "#catechumens", "#practice", 'preset="lesson-05"', 'lesson-05-quiz.json')
             if re.findall(r"05-assembly\.html\?case=([a-z-]+)",content) != ["proskomedia", "catechumens"]:
                 fail("Fifth lesson must link both exercises in order")
+        elif n == "06":
+            required = ("#faithful", "#anaphora", "#books", "#communion", "#whole", "#practice", 'preset="lesson-06"', 'lesson-06-quiz.json')
+            if re.findall(r"06-assembly\.html\?case=([a-z-]+)",content) != ["anaphora", "whole"]:
+                fail("Sixth lesson must link both exercises in order")
         else:
             required = ("## Подготовка","## Содержание занятия","## Практическая работа","## Что необходимо освоить")
         for heading in required:
@@ -206,7 +210,7 @@ def main():
         fail("Trainer catalog does not follow the approved course")
     nav=(ROOT/"_includes/liturgics-trainer-nav.html").read_text(encoding="utf-8")
     nav_groups=dict(re.findall(r"when '(\d{2})' %}{% assign nav_lesson = '(\d{2})'",nav))
-    contextual_groups = {"03":["01","02"],"04":["05","06","15"],"05":["11","12"],"06":["09"],"07":["08","10"]}
+    contextual_groups = {"03":["01","02"],"04":["05","06","15"],"05":["11","12"],"06":["13","14"],"07":["08","10"]}
     if nav_groups != {q: lesson for lesson, ids in contextual_groups.items() for q in ids}:
         fail("Trainer contextual lesson routing mismatch")
     for content in (home,course,catalog,nav):

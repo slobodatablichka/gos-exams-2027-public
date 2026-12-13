@@ -4,6 +4,7 @@
 const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const lessonBooks={
  "lesson-02":[["lenten-triodion-part-1","index_split_052.xhtml"],["sluzhebnik-1901","index_split_010.xhtml"]],
+ "lesson-06":[["sluzhebnik-1901","index_split_004.xhtml"],["sluzhebnik-1901","index_split_009.xhtml"]],
  "lesson-05":[["sluzhebnik-1901","index_split_003.xhtml"],["sluzhebnik-1901","index_split_004.xhtml"]],
  "lesson-04":[["horologion","index_split_010.xhtml"],["lenten-triodion-part-1","index_split_051.xhtml"]],
  "lesson-03":[["oktoechos","index_split_026.xhtml"],["june-menaion","index_split_035.xhtml"]]

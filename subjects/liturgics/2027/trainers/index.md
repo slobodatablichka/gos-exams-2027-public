@@ -31,6 +31,9 @@ title: "Литургика — 61 электронный практикум"
 {% elsif lesson_code == 'liturgy' %}
 <h3 id="liturgy">{{ lesson_caption }}</h3>
 <p id="lesson-05"><a href="../practicum/lessons/05.html">Занятие №5. Проскомидия и Литургия оглашенных</a> · <a href="../practicum/lessons/05-assembly.html">Сборка двух частей</a></p>
+<p id="lesson-06"><a href="../practicum/lessons/06.html">Занятие №6. Литургия верных и анафора</a> · <a href="../practicum/lessons/06-assembly.html">Сборка анафоры и полной Литургии</a></p>
+{% elsif lesson_code == '06' %}
+<h3 id="paschal">{{ lesson_caption }}</h3>
 {% elsif lesson_code == '05' %}
 <h3 id="lent">{{ lesson_caption }}</h3>
 <p id="lesson-04"><a href="../practicum/lessons/04.html">Занятие №4. Службы Постной Триоди</a> · <a href="../practicum/lessons/04-assembly.html">Три задания по книгам</a></p>
