@@ -84,7 +84,7 @@ async function initLiturgicsTrainer(){
    markChecked(false);
    hintState={signature:"",level:0};
    persist();
-   showReport("Книга для проверки",[bookSelect.selectedOptions[0].textContent]);
+   showReport(bookQuestion.type==="prayer"?"Выбранное объяснение":"Книга для проверки",[bookSelect.selectedOptions[0].textContent]);
   });
  }
  const START_PYRAMID=game.initialPyramid||[];
@@ -292,7 +292,7 @@ function diagnose(){const present=new Set(pyramid),missing=required.filter(id=>!
  if(missing.length)errors.push({kind:"missing",ids:missing,message:"Не хватает "+(serviceMode?orderSubject+": ":"обязательных элементов: ")+missing.length+". Они остаются в Песочнице."});
  if(misplaced.length)errors.push({kind:"order",ids:misplaced,message:serviceMode?"Нарушен порядок "+orderSubject+"."+(canHint?" Подсказка покажет связь соседних карточек.":""):"Нарушен порядок. Достаточно переставить "+misplaced.length+" "+(misplaced.length===1?"кирпичик.":"кирпичика(ов).")+" Проверьте взаимное расположение этапов."});
  if(bookQuestion&&bookSelect?.value!==bookQuestion.answer){
-  errors.push({kind:"book",message:bookSelect?.value?"Книга к этому составу выбрана неверно.":"Остался вопрос о книге."});
+  errors.push({kind:"book",message:bookQuestion.type==="prayer"?(bookSelect?.value?"Смысл молитвы указан неверно.":"Выберите объяснение молитвы."):(bookSelect?.value?"Книга к этому составу выбрана неверно.":"Остался вопрос о книге.")});
  }
  return {missing,extra,misplaced,errors,correct:errors.length===0}}
 
@@ -344,7 +344,7 @@ function hintProblem(){
   ]};
  }
  if(bookQuestion&&bookSelect?.value!==bookQuestion.answer){
-  return{signature:"book",lines:[bookQuestion.hint,"Для ответа подходят названия книг из условия и пояснений к карточкам.","Ответ: "+bookQuestion.choices[bookQuestion.answer]+"."]};
+  return{signature:"book",lines:[bookQuestion.hint,bookQuestion.type==="prayer"?"Найдите просьбу в тексте молитвы и передайте её своими словами.":"Для ответа подходят названия книг из условия и пояснений к карточкам.","Ответ: "+bookQuestion.choices[bookQuestion.answer]+"."]};
  }
  return null;
 }
