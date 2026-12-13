@@ -66,8 +66,12 @@ def main():
             if not all(token in course_probe for token in ('class="liturgics-course-list"', 'aria-label="Литургика"', 'href="q25-l3.html"')):
                 raise ValueError("Direct course and answer routes have not yet been deployed")
             trainer_probe = request("subjects/liturgics/2027/sandbox-pyramid/index.html").decode("utf-8")
-            if "Занятие №03" not in trainer_probe or "Все задания по вопросу №11" not in trainer_probe:
+            if "Все задания по вопросу №11" not in trainer_probe or 'q11.html#practice"' not in trainer_probe or "Занятие №03" in trainer_probe:
                 raise ValueError("New contextual practice navigation has not yet been deployed")
+            for game, number, unit in (("q01-assembly", 1, "03"), ("velikiy-post", 5, "04")):
+                route = request(f"subjects/liturgics/2027/sandbox-pyramid/{game}.html").decode("utf-8")
+                if not all(token in route for token in (f"Занятие №{unit}", f"practicum/lessons/{unit}.html", f"Все задания по вопросу №{number}")):
+                    raise ValueError(f"Incorrect contextual lesson for question {number}")
             desk_probe = request("subjects/liturgics/2027/library/desk.html").decode("utf-8")
             if 'data-desk-version="zrp04-v1"' not in desk_probe:
                 raise ValueError("Liturgist desk not yet deployed")
@@ -292,7 +296,7 @@ def main():
         redirect_html = request(path).decode("utf-8")
         if f'href="/{_navigation.LITURGICS_REDIRECTS[path]}"' not in redirect_html:
             raise ValueError(f"Legacy route does not forward: {path}")
-    lesson_questions = ((1,), (1,2), (11,12,13,14), (3,4,7,2), (5,15,2), (6,9,2), (8,10), (16,17,18), (19,20,21,22), (23,24,25))
+    lesson_questions = ((1,), (1,2), (1,2), (5,6,2,10,15), (5,15,2), (6,9,2), (8,10), (16,17,18), (19,20,21,22), (23,24,25))
     for n in range(1, 11):
         relative = f"lessons/{n:02d}.html"
         lesson_path = course_root + relative
@@ -315,6 +319,10 @@ def main():
             check_navigation(practice, practice_path,"liturgics")
             if practice.count("<textarea") != 11:
                 raise ValueError("The first worksheet must have its eleven answer fields")
+        if n == 4:
+            for task in ("matins", "hour", "vespers"):
+                if f'04-assembly.html?case={task}' not in lesson:
+                    raise ValueError("Missing lesson 4 exercise: " + task)
         if n == 10 and "trainers/sequence.html" not in lesson:
             raise ValueError("Final practical lesson lacks existing independent practice entry")
     print("LIVE COURSE PASS: 10 lesson pages, all approved question references, and course navigation", flush=True)
