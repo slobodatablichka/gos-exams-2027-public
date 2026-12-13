@@ -68,7 +68,7 @@ def main():
             trainer_probe = request("subjects/liturgics/2027/sandbox-pyramid/index.html").decode("utf-8")
             if "Все задания по вопросу №11" not in trainer_probe or 'q11.html#practice"' not in trainer_probe or "Занятие №05" not in trainer_probe or "practicum/lessons/05.html" not in trainer_probe:
                 raise ValueError("New contextual practice navigation has not yet been deployed")
-            for game, number, unit in (("q01-assembly", 1, "03"), ("velikiy-post", 5, "04"), ("q12-assembly", 12, "05"), ("q13-assembly", 13, "06"), ("q14-assembly", 14, "06")):
+            for game, number, unit in (("q01-assembly", 1, "03"), ("velikiy-post", 5, "04"), ("q12-assembly", 12, "05"), ("q13-assembly", 13, "05"), ("q14-assembly", 14, "05")):
                 route = request(f"subjects/liturgics/2027/sandbox-pyramid/{game}.html").decode("utf-8")
                 if not all(token in route for token in (f"Занятие №{unit}", f"practicum/lessons/{unit}.html", f"Все задания по вопросу №{number}")):
                     raise ValueError(f"Incorrect contextual lesson for question {number}")
@@ -296,7 +296,7 @@ def main():
         redirect_html = request(path).decode("utf-8")
         if f'href="/{_navigation.LITURGICS_REDIRECTS[path]}"' not in redirect_html:
             raise ValueError(f"Legacy route does not forward: {path}")
-    lesson_questions = ((1,), (1,2), (1,2), (5,6,2,10,15), (11,12), (13,14), (8,10), (16,17,18), (19,20,21,22), (23,24,25))
+    lesson_questions = ((1,), (1,2), (1,2), (5,6,2,10,15), (1,11,12,13,14), (15,), (8,10), (16,17,18), (19,20,21,22), (23,24,25))
     for n in range(1, 11):
         relative = f"lessons/{n:02d}.html"
         lesson_path = course_root + relative
@@ -324,12 +324,12 @@ def main():
                 if f'04-assembly.html?case={task}' not in lesson:
                     raise ValueError("Missing lesson 4 exercise: " + task)
         if n == 5:
-            for task in ("proskomedia", "catechumens"):
+            for task in ("proskomedia", "catechumens", "anaphora", "whole", "basil", "thursday"):
                 if f'05-assembly.html?case={task}' not in lesson:
                     raise ValueError("Missing lesson 5 exercise: " + task)
         if n == 6:
             for task in ("anaphora", "whole"):
-                if f'06-assembly.html?case={task}' not in lesson:
+                if f'05-assembly.html?case={task}' not in lesson:
                     raise ValueError("Missing lesson 6 exercise: " + task)
         if n == 10 and "trainers/sequence.html" not in lesson:
             raise ValueError("Final practical lesson lacks existing independent practice entry")

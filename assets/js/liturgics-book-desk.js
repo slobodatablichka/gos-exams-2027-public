@@ -13,6 +13,8 @@ async function boot(host){
  const status=host.querySelector("[data-desk-status]"),back=host.querySelector("[data-desk-return]");
  const params=new URL(location.href).searchParams;
  const question=params.get("question");
+ const deskIndex=Array.from(document.querySelectorAll("[data-liturgics-desk]")).indexOf(host);
+ const scope=deskIndex>0?"d"+deskIndex+"-":"";
  const preset=lessonBooks[host.dataset.deskPreset];
  const fromIntroduction=question===null&&params.get("from")==="introduction";
  if(!preset&&!fromIntroduction&&!/^q(?:0[1-9]|1[0-9]|2[0-5])$/.test(question||"")){
@@ -57,12 +59,12 @@ async function boot(host){
  function open(book,section="index.html"){
   if(!window.BPDSBookReader.resolveAddress(book,section))return;
   const id=++serial;
-  const panel=make("section","desk-panel");panel.id="desk-panel-"+id;panel.dataset.window=String(id);panel.dataset.book=book.id;
-  const titleId="desk-title-"+id;
+  const panel=make("section","desk-panel");panel.id="desk-panel-"+scope+id;panel.dataset.window=String(id);panel.dataset.book=book.id;
+  const titleId="desk-title-"+scope+id;
   const top=make("div","desk-panel-top"),label=make("span","desk-panel-label",book.title+" · "+id);label.id=titleId;
   const remove=make("button","quiet-button desk-close","Закрыть");remove.type="button";remove.setAttribute("aria-label","Закрыть "+book.title+" · "+id);remove.addEventListener("click",()=>close(id));top.append(label,remove);
   const target=make("div","desk-reader");panel.append(top,target);
-  const tab=make("button","desk-tab",book.title+" · "+id);tab.id="desk-tab-"+id;tab.type="button";tab.setAttribute("role","tab");tab.setAttribute("aria-controls",panel.id);tab.addEventListener("click",()=>activate(id));
+  const tab=make("button","desk-tab",book.title+" · "+id);tab.id="desk-tab-"+scope+id;tab.type="button";tab.setAttribute("role","tab");tab.setAttribute("aria-controls",panel.id);tab.addEventListener("click",()=>activate(id));
   tab.addEventListener("keydown",event=>{
    const i=windows.findIndex(w=>w.id===id);if(i<0)return;
    let next=i;

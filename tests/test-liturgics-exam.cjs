@@ -16,13 +16,15 @@ const diagnoseFactory=new Function("pyramid","required","dataById","isDiagnostic
 const savedFactory=new Function("dataById","DATA",validCode+"\nreturn validSaved;");
 const lessonThree=JSON.parse(read("_data/liturgics_lesson_03.json"));
 const lessonFive=JSON.parse(read("_data/liturgics_lesson_05.json"));
-assert.deepEqual(Object.keys(lessonFive.cases),["proskomedia","catechumens"]);
+assert.deepEqual(Object.keys(lessonFive.cases),["proskomedia","catechumens","anaphora","whole","basil","thursday"]);
 for(const lesson of [lessonThree,lessonFive])for(const exercise of Object.values(lesson.cases)){
  const cards=new Map([...exercise.order,...exercise.extra].map(id=>[id,{
   ...lesson.compositions[id],
   extra:exercise.extra.includes(id)
  }]));
  assert.ok([...cards.values()].every(card=>card.name&&card.explanation));
+ assert.equal(cards.size, exercise.order.length+exercise.extra.length);
+ assert.ok(Object.hasOwn(exercise.bookQuestion.choices,exercise.bookQuestion.answer));
  const tryAnswer=book=>diagnoseFactory(exercise.order,exercise.order,cards,false,exercise,true,{value:book});
  assert.equal(tryAnswer("").diagnose.correct,false,"The exercise must check the book choice too");
  assert.deepEqual(tryAnswer("").diagnose.errors.map(error=>error.kind),["book"]);
