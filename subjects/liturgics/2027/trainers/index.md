@@ -30,12 +30,13 @@ title: "Литургика — 61 электронный практикум"
 <h3 id="feasts">{{ lesson_caption }}</h3>
 {% elsif lesson_code == 'liturgy' %}
 <h3 id="liturgy">{{ lesson_caption }}</h3>
+<p id="lesson-05"><a href="../practicum/lessons/05.html">Занятие №5. Проскомидия и Литургия оглашенных</a> · <a href="../practicum/lessons/05-assembly.html">Сборка двух частей</a></p>
+{% elsif lesson_code == '05' %}
+<h3 id="lent">{{ lesson_caption }}</h3>
+<p id="lesson-04"><a href="../practicum/lessons/04.html">Занятие №4. Службы Постной Триоди</a> · <a href="../practicum/lessons/04-assembly.html">Три задания по книгам</a></p>
 {% else %}
 <h3 id="lesson-{{ lesson_code }}">Занятие №{{ lesson_code }} — {{ lesson_caption }}</h3>
 <p><a href="../practicum/lessons/{{ lesson_code }}.html">Программа и материалы занятия</a></p>
-{% if lesson_code == '05' %}
-<p id="lesson-04"><a href="../practicum/lessons/04.html">Занятие №4. Службы Постной Триоди</a> · <a href="../practicum/lessons/04-assembly.html">Три задания по книгам</a></p>
-{% endif %}
 {% if lesson_code == '02' %}
 <p id="lesson-03"><a href="../practicum/lessons/03.html">Занятие №3. Службы периода Октоиха</a> · <a href="../practicum/lessons/03-assembly.html">Сборка составов отдельных частей</a></p>
 {% endif %}

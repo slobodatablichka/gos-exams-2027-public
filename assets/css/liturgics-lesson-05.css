@@ -1,0 +1,76 @@
+.liturgics-lesson .lit5-route {
+  counter-reset: stage;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+  margin: 1.4rem auto;
+}
+.lit5-route li {
+  counter-increment: stage;
+  border-top: 3px solid var(--red,#922e24);
+  padding: 1rem;
+  background: var(--lesson-panel);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+}
+.lit5-route strong::before {
+  content: counter(stage,upper-roman) ". ";
+  color: var(--red,#922e24);
+}
+.lit5-route li a { margin-top: auto; }
+.liturgics-lesson .lit5-disk {
+  text-align: center;
+  margin-block: 1.5rem;
+  --original-width: 39rem;
+}
+.lit5-disk > strong { display: block; margin-bottom: .8rem; }
+.lit5-plate {
+  box-sizing: border-box;
+  width: min(100%,25rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  background: radial-gradient(circle,#fffaf0 55%,#f0e2c4);
+  border: .29rem double #ae8651;
+  border-radius: 50%;
+  display:grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-rows: 1.2fr 1fr;
+  padding-inline: 3%;
+  align-content:center;
+  font: 600 clamp(.78rem,3.8vw,1.05rem)/1.2 "PT Sans",sans-serif;
+  color:#4e3527;
+}
+.lit5-plate > div { align-self: end; }
+.lit5-mary span, .lit5-saints span {
+  display:block;
+  color:#932f23;
+  margin-bottom:.4rem;
+}
+.lit5-mary span {font-size:2em;}
+.lit5-saints span {font: bold 1.1em/1.17 Georgia,serif;word-spacing:.28em;}
+.lit5-seal {
+  width: 4.1em;
+  aspect-ratio:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin:0 auto .38em;
+  border: 2px solid #8e3b2b;
+  color:#842c20;
+  font: bold 1.05em/1 Georgia,serif;
+}
+.lit5-seal span {display:grid;place-items:center;border:.5px solid #b88d65;}
+.lit5-plate .lit5-names {grid-column:1/-1;align-self:start;margin-top:1em;}
+.lit5-names span {display:block;margin-bottom:.6em;}
+.lit5-names span::before {
+  display:block;
+  content:"";
+  height:.4em;
+  width:6em;
+  margin:0 auto .28em;
+  background:radial-gradient(circle,#913727 35%,transparent 40%) 0 0/.6em .4em;
+}
+@media (max-width: 375px) {
+  .lit5-plate {padding-inline:1%;font-size:.75rem;}
+  .lit5-saints {padding-inline:.25em;}
+}

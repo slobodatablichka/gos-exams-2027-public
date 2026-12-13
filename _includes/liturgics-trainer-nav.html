@@ -10,6 +10,8 @@
 {% if nav_question and nav_case %}
 {% assign nav_lesson = '' %}
 {% case nav_question.id %}
+{% when '11' %}{% assign nav_lesson = '05' %}
+{% when '12' %}{% assign nav_lesson = '05' %}
 {% when '01' %}{% assign nav_lesson = '03' %}
 {% when '02' %}{% assign nav_lesson = '03' %}
 {% when '03' %}{% assign nav_lesson = '' %}
