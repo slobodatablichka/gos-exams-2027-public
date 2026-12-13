@@ -26,11 +26,16 @@ title: "Литургика — 61 электронный практикум"
 {% when '07' %}{% assign selected_ids = '08,10' | split: ',' %}{% assign lesson_caption = 'Сложные случаи составления служб' %}
 {% endcase %}
 
-{% if lesson_code == 'liturgy' %}
+{% if lesson_code == '04' %}
+<h3 id="feasts">{{ lesson_caption }}</h3>
+{% elsif lesson_code == 'liturgy' %}
 <h3 id="liturgy">{{ lesson_caption }}</h3>
 {% else %}
 <h3 id="lesson-{{ lesson_code }}">Занятие №{{ lesson_code }} — {{ lesson_caption }}</h3>
 <p><a href="../practicum/lessons/{{ lesson_code }}.html">Программа и материалы занятия</a></p>
+{% if lesson_code == '05' %}
+<p id="lesson-04"><a href="../practicum/lessons/04.html">Занятие №4. Службы Постной Триоди</a> · <a href="../practicum/lessons/04-assembly.html">Три задания по книгам</a></p>
+{% endif %}
 {% if lesson_code == '02' %}
 <p id="lesson-03"><a href="../practicum/lessons/03.html">Занятие №3. Службы периода Октоиха</a> · <a href="../practicum/lessons/03-assembly.html">Сборка составов отдельных частей</a></p>
 {% endif %}
