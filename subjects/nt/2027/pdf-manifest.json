@@ -89,15 +89,17 @@
     },
     {
       "file": "pdf/q15-l3.pdf",
-      "pages": 3,
-      "bytes": 60519,
-      "sha256": "e3490510d79bd4c53631077656e76b3d2a8af1494aedaf208e70b6ab43ca4bc4"
+      "pages": 4,
+      "bytes": 68382,
+      "sha256": "d29ccdf368c4a2522ab679bc5c5346a13ab655f7d271db8276350930759be33d",
+      "source_revision": "a280d8169f5fb592c80fa172e4686aafc0ab3891"
     },
     {
       "file": "pdf/q16-l3.pdf",
-      "pages": 2,
-      "bytes": 58932,
-      "sha256": "30bdc5ef9d578f9c5de1c02bf12f077e321ce58880313a9f2cf076b0e2129da4"
+      "pages": 5,
+      "bytes": 73983,
+      "sha256": "b77eed53d7a70727896e2f18ae200204f8c22dfddd6011320a4a0c9d1379c196",
+      "source_revision": "a280d8169f5fb592c80fa172e4686aafc0ab3891"
     },
     {
       "file": "pdf/q17-l3.pdf",
@@ -156,10 +158,10 @@
     },
     {
       "file": "pdf/l3.pdf",
-      "pages": 70,
-      "bytes": 346215,
-      "sha256": "6238c32b1526b47ea990142e8edc0766b9770047f942090bcc54a04ae8d6a39d",
-      "source_revision": "298a8633e3e87be8fb1357935f5f6e5ea46e559b"
+      "pages": 74,
+      "bytes": 364152,
+      "sha256": "f29d75c802b4b2cb848d14bb9d7e4c1fe306afeb5eeebf443357b6d327d8e59e",
+      "source_revision": "d77c86b6d359304ba9bb75d53cfa542df13b67cd"
     },
     {
       "file": "pdf/q01-l2.pdf",
@@ -249,15 +251,17 @@
     },
     {
       "file": "pdf/q15-l2.pdf",
-      "pages": 1,
-      "bytes": 54343,
-      "sha256": "f59412d2eb74e6474c1c625881d8d3d8d4de5759d6c5f9158d1a0b534f71d9ff"
+      "pages": 2,
+      "bytes": 56582,
+      "sha256": "d324da292065c954fda96c16addadf57002491a6f1f3e94d726eec8c0edaf546",
+      "source_revision": "a280d8169f5fb592c80fa172e4686aafc0ab3891"
     },
     {
       "file": "pdf/q16-l2.pdf",
-      "pages": 1,
-      "bytes": 54192,
-      "sha256": "30fc4f342495a587a3e2a15f63ec41d3ded5f4e945477859ebdd449f729168b7"
+      "pages": 2,
+      "bytes": 57094,
+      "sha256": "b18d1dc6085cc3cc4cb529dda37d204641258c50e296fccebb2f2759b773dbae",
+      "source_revision": "a280d8169f5fb592c80fa172e4686aafc0ab3891"
     },
     {
       "file": "pdf/q17-l2.pdf",
@@ -316,10 +320,10 @@
     },
     {
       "file": "pdf/l2.pdf",
-      "pages": 30,
-      "bytes": 184123,
-      "sha256": "fab9b5ee6a8d1686af82aad2541a1782072643137a3ec2075376c60d298b75e3",
-      "source_revision": "298a8633e3e87be8fb1357935f5f6e5ea46e559b"
+      "pages": 32,
+      "bytes": 189156,
+      "sha256": "9b40166a7cdd9fcc4f7308ee0311586d582e5216fec0cc172bc1b799f991f3a9",
+      "source_revision": "d77c86b6d359304ba9bb75d53cfa542df13b67cd"
     },
     {
       "file": "pdf/q01-l1.pdf",
@@ -409,15 +413,17 @@
     },
     {
       "file": "pdf/q15-l1.pdf",
-      "pages": 1,
-      "bytes": 53584,
-      "sha256": "f5489f91c4f736b898ad2efe6aead75a7b8d66b2e01e42ee36cac03324e99e26"
+      "pages": 2,
+      "bytes": 54975,
+      "sha256": "cd3e6e4c467eda5174141ce024169aad70492de763b1704a24829c3f9f1b74ea",
+      "source_revision": "a280d8169f5fb592c80fa172e4686aafc0ab3891"
     },
     {
       "file": "pdf/q16-l1.pdf",
-      "pages": 1,
-      "bytes": 53244,
-      "sha256": "5edbc224390125a8f852612da2cde7a43b352f00e480f2d75c94577be1980a11"
+      "pages": 2,
+      "bytes": 54756,
+      "sha256": "14a5ebe2d5eea7ccbad6892f048f82dad31b492a525f5fdbb650f3d86709fd66",
+      "source_revision": "a280d8169f5fb592c80fa172e4686aafc0ab3891"
     },
     {
       "file": "pdf/q17-l1.pdf",
@@ -477,21 +483,23 @@
     {
       "file": "pdf/l1.pdf",
       "pages": 27,
-      "bytes": 153777,
-      "sha256": "5cc29fe99b2716bf12c76ca24b21c8708ddf4623c757dcea9b863cc842c92eae",
-      "source_revision": "298a8633e3e87be8fb1357935f5f6e5ea46e559b"
+      "bytes": 156022,
+      "sha256": "43d3c8047bdcddc62e952070747cfba60332828a1125dc5a58066affc8010865",
+      "source_revision": "d77c86b6d359304ba9bb75d53cfa542df13b67cd"
     },
     {
       "file": "pdf/full-l3-l2-l1.pdf",
-      "pages": 132,
-      "bytes": 4210650,
-      "sha256": "63ae7b614587ba4f0c7123dab1adc0c7873547004e3017b776379aa9edb8bb3b",
-      "source_revision": "298a8633e3e87be8fb1357935f5f6e5ea46e559b"
+      "pages": 140,
+      "bytes": 4241795,
+      "sha256": "ff7ac387f32477186be8f2383f06549b1a7b2a213fbba47ad3c02fd4b0c7a62f",
+      "source_revision": "d77c86b6d359304ba9bb75d53cfa542df13b67cd"
     }
   ],
   "question_revisions": {
     "13": "b5d842abd62cd5b27302f895f54fd205fcd395e7",
     "19": "b5d842abd62cd5b27302f895f54fd205fcd395e7",
-    "14": "14604e9a7442e3ac7d61f400ab8d95807b5ccac3"
+    "14": "14604e9a7442e3ac7d61f400ab8d95807b5ccac3",
+    "15": "a280d8169f5fb592c80fa172e4686aafc0ab3891",
+    "16": "a280d8169f5fb592c80fa172e4686aafc0ab3891"
   }
 }
