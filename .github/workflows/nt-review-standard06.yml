@@ -1,0 +1,47 @@
+name: NT 06 staged corrections of both exemplars
+on:
+  push:
+    branches: ['nt-review/standard06']
+    paths:
+      - 'subjects/nt/2027/q13-*.md'
+      - 'subjects/nt/2027/q19-*.md'
+      - 'scripts/nt-review-release.py'
+      - '.github/workflows/nt-review-standard06.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nt-review/standard06
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing generator dependencies
+        run: |
+          python -m pip install reportlab markdown beautifulsoup4 pypdf pillow python-docx
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core poppler-utils
+      - name: Build and verify scoped derivatives
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python scripts/nt-review-release.py --question 13 19 --source-revision b5d842abd62cd5b27302f895f54fd205fcd395e7 --base 6d00a2673344ba05418e7a13e23a0cbd85fec750
+          python scripts/check-current-fos-2027.py --root .
+          git diff --check -- '*.md' '*.json' '*.py' '*.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nt-standard06-print-proofs
+          path: nt-review-proofs/
+          if-no-files-found: error
+      - name: Commit only validated derivatives to staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subjects/nt/2027/pdf/q13-l*.pdf subjects/nt/2027/pdf/q19-l*.pdf subjects/nt/2027/pdf/l1.pdf subjects/nt/2027/pdf/l2.pdf subjects/nt/2027/pdf/l3.pdf subjects/nt/2027/pdf/full-l3-l2-l1.pdf subjects/nt/2027/pdf-manifest.json subjects/nt/2027/docx/
+          git diff --cached --check -- '*.md' '*.json' '*.py' '*.yml'
+          git commit -m "НЗ-06: synchronized both exemplars PDF and DOCX derivatives"
+          git push origin HEAD:refs/heads/nt-review/standard06
