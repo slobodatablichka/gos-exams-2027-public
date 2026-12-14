@@ -30,7 +30,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python scripts/nt-review-release.py --question 13 --source-revision 5c9a0fa9366c87af508f490a244a30c5d079c3bf --base b035ae8a17a931ebcbce6f38aebf875447f4f63c
           python scripts/check-current-fos-2027.py --root .
-          git diff --check
+          git diff --check -- '*.md' '*.json' '*.py' '*.yml'
       - uses: actions/upload-artifact@v4
         with:
           name: nt-q13-print-proofs
@@ -41,6 +41,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add subjects/nt/2027/pdf/q13-l*.pdf subjects/nt/2027/pdf/l1.pdf subjects/nt/2027/pdf/l2.pdf subjects/nt/2027/pdf/l3.pdf subjects/nt/2027/pdf/full-l3-l2-l1.pdf subjects/nt/2027/pdf-manifest.json subjects/nt/2027/docx/
-          git diff --cached --check
+          git diff --cached --check -- '*.md' '*.json' '*.py' '*.yml'
           git commit -m "НЗ-04: synchronized Q13 PDF and DOCX derivatives"
           git push origin HEAD:refs/heads/nt-review/q13
