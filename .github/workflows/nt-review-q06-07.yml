@@ -1,0 +1,47 @@
+name: NT 11 staged questions 6 and 7
+on:
+  push:
+    branches: ['nt-review/q06-07']
+    paths:
+      - 'subjects/nt/2027/q06-*.md'
+      - 'subjects/nt/2027/q07-*.md'
+      - 'scripts/nt-review-release.py'
+      - '.github/workflows/nt-review-q06-07.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nt-review/q06-07
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing generator dependencies
+        run: |
+          python -m pip install reportlab markdown beautifulsoup4 pypdf pillow python-docx
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core poppler-utils
+      - name: Build and verify scoped derivatives
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python scripts/nt-review-release.py --question 6 7 --source-revision cb31f328ec6c2fbeba2861fcbbdcaea625925af8 --base 1f9756717e8b55b3fe9e5ce110fc927f1b6b04f8
+          python scripts/check-current-fos-2027.py --root .
+          git diff --check -- '*.md' '*.json' '*.py' '*.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nt-q06-07-print-proofs
+          path: nt-review-proofs/
+          if-no-files-found: error
+      - name: Commit only validated derivatives to staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subjects/nt/2027/pdf/q06-l*.pdf subjects/nt/2027/pdf/q07-l*.pdf subjects/nt/2027/pdf/l1.pdf subjects/nt/2027/pdf/l2.pdf subjects/nt/2027/pdf/l3.pdf subjects/nt/2027/pdf/full-l3-l2-l1.pdf subjects/nt/2027/pdf-manifest.json subjects/nt/2027/docx/
+          git diff --cached --check -- '*.md' '*.json' '*.py' '*.yml'
+          git commit -m "НЗ-11: synchronized Q06 and Q07 PDF and DOCX derivatives"
+          git push origin HEAD:refs/heads/nt-review/q06-07
