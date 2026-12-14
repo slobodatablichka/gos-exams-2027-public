@@ -1,0 +1,57 @@
+name: NT 14 exact live release of questions 10 and 11
+on:
+  push:
+    branches: ['nt-review/q10-11']
+    paths: ['.github/workflows/nt-review-q10-11-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fb6957e75d78b0fa795116614c4dda419a52fcea
+      - name: Compare live answer markers and every changed download byte-for-byte
+        run: |
+          python - <<'PY'
+          import hashlib, time, urllib.request, urllib.parse
+          from pathlib import Path
+          root=Path('subjects/nt/2027')
+          base='https://exams.logoscosmos.org/'
+          markers={
+            'q10-l3':['белильщика','ἔξοδος','Мейрона','2 Пет. 1:16–18','Избранном','Златоусту','Палама','θέωσις'],
+            'q10-l2':['белильщик','ἔξοδος','Мейрон','2 Пет. 1:16–18','Избранном','Златоусту','Палама','θέωσις'],
+            'q10-l1':['белильщик','ἔξοδος','Мейрон','2 Пет. 1:16–18','Избранный','Златоуст','Палама','θέωσις'],
+            'q11-l3':['Πέτρος','πέτρα','1 Пет. 2:4–8','Мф. 18:18','Деян. 15','Халкидонского','Цыпин','Фома','Агнец'],
+            'q11-l2':['Πέτρος','πέτρα','1 Пет. 2:4–8','Мф. 18:18','Деян. 15','Халкидона','Цыпин','Фома','Агнец'],
+            'q11-l1':['Πέτρος','πέτρα','1 Пет. 2:4–8','Мф. 18:18','Деян. 15','Халкидона','Цыпин','Фома','Агнец'],
+          }
+          downloads=[root/'pdf'/f'{stem}.pdf' for stem in markers]
+          downloads += [root/'pdf'/f'{l}.pdf' for l in ('l3','l2','l1')]
+          downloads += [root/'pdf/full-l3-l2-l1.pdf', root/'docx/Новый_Завет_2027_L1-L2-L3.docx']
+          def get(path):
+              req=urllib.request.Request(base+urllib.parse.quote(str(path)),headers={'Cache-Control':'no-cache','User-Agent':'FOS2027-NT14-Exact-Audit/1.0'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  assert res.status==200, str(path)
+                  return res.read()
+          for attempt in range(12):
+              try:
+                  for stem,checks in markers.items():
+                      p=root/f'{stem}.html'
+                      body=get(p).decode('utf-8')
+                      assert all(m in body for m in checks), str(p)
+                      print('LIVE CONTENT PASS',p,flush=True)
+                  for p in downloads:
+                      a=hashlib.sha256(get(p)).hexdigest()
+                      b=hashlib.sha256(p.read_bytes()).hexdigest()
+                      assert a==b, str(p)
+                      print('LIVE SHA256 PASS',p,a,flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          print('PASS: 6 revised HTML answers and all 11 changed downloads match main',flush=True)
+          PY
