@@ -119,7 +119,7 @@ def main():
             for token in anchors[level]:
                 assert token in normalized(txt),(level,token,"docx")
     allowed={"subjects/nt/2027/"+s for s in changed}|{"subjects/nt/2027/pdf-manifest.json","subjects/nt/2027/docx/"+docx.FILENAMES["nt"]}
-    actual=set(subprocess.check_output(["git","diff","--name-only"],cwd=ROOT,text=True).splitlines())
+    actual=set(subprocess.check_output(["git","-c","core.quotepath=false","diff","--name-only"],cwd=ROOT,text=True).splitlines())
     assert actual==allowed,(actual,allowed)
     print("PASS: 3 individual PDFs, 3 level collections, combined PDF, DOCX; 72 other individual PDF hashes unchanged")
 if __name__=="__main__":main()
