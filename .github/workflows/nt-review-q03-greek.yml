@@ -1,0 +1,45 @@
+name: NT question 3 Greek text extraction
+on:
+  push:
+    branches: ['nt-review/q03']
+    paths: ['.github/workflows/nt-review-q03-greek.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a38d26bdfce127d82ab168bdf1f470920e4ad75
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pypdf python-docx
+      - name: Verify polytonic Greek in printed answers and DOCX
+        run: |
+          python - <<'PY'
+          import unicodedata, re
+          from pathlib import Path
+          from pypdf import PdfReader
+          from zipfile import ZipFile
+          from lxml import etree
+          root=Path('subjects/nt/2027')
+          def norm(s):
+              return re.sub(r'\s+', ' ', unicodedata.normalize('NFC',s).casefold()).strip()
+          markers=['λόγος','ἦν','πρὸς τὸν θεόν','θεὸς ἦν ὁ λόγος','ἐγένετο','ἐξουσία','ἐσκήνωσεν','χάριν ἀντὶ χάριτος','μονογενὴς θεός','ἐξηγήσατο']
+          for l in ['l3','l2','l1']:
+              for f in [root/'pdf'/f'q03-{l}.pdf',root/'pdf'/f'{l}.pdf']:
+                  s=norm(' '.join(p.extract_text() or '' for p in PdfReader(f).pages))
+                  for m in markers:
+                      assert norm(m) in s, (str(f),m)
+                  print('GREEK PASS', f, len(markers), flush=True)
+          with ZipFile(root/'docx'/'Новый_Завет_2027_L1-L2-L3.docx') as z:
+              doc=etree.fromstring(z.read('word/document.xml'))
+              ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+              s=norm(' '.join(doc.xpath('//w:t/text()',namespaces=ns)))
+              for m in markers:
+                  assert norm(m) in s, ('docx',m)
+              print('GREEK PASS DOCX',len(markers),flush=True)
+          PY
