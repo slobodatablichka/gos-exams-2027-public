@@ -1,0 +1,96 @@
+name: NT final 24 exact HTTPS acceptance
+on:
+  push:
+    branches: ['nt-review/final-24']
+    paths: ['.github/workflows/nt-final-24-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 739022a30d84891dfa0e90928d5cf7852c371620
+          fetch-depth: 0
+      - name: Validate approved FOS and PDF manifest
+        run: python scripts/check-current-fos-2027.py --root .
+      - name: Render actual Jekyll pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./rendered-final-24
+      - name: Verify exact HTML, navigation and downloads
+        run: |
+          python - <<'PY'
+          import hashlib, re, time, urllib.request, urllib.parse, subprocess
+          from pathlib import Path
+          from html.parser import HTMLParser
+          source=Path('subjects/nt/2027')
+          root=Path('rendered-final-24')/source
+          base='https://exams.logoscosmos.org/subjects/nt/2027/'
+          changed=subprocess.check_output(['git','-c','core.quotepath=false','diff','--name-only','d7753f14c04000f1634ad582f0416ff77febf3ee','HEAD'],text=True).splitlines()
+          assert len(changed)==56 and all(s.startswith(str(source)+'/') for s in changed),changed
+          docs=[str(Path(s).relative_to(source).with_suffix('.html')) for s in changed if s.endswith('.md')]
+          downloads=[Path(s).relative_to(source) for s in changed if s.endswith(('.pdf','.docx','.json'))]
+          assert len(docs)==27 and len(downloads)==29,(docs,downloads)
+          refs={'isagogics.html','gospel-chronology.html','gospel-synopsis.html','glossary.html','apostolic-chronology.html'}
+          class Parse(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.inside=False;self.parts=[];self.links=[];self.tables=0;self.rows=0
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='article' and a.get('id')=='kinovar-study-body': self.inside=True
+                  if self.inside:
+                      if tag=='table':self.tables+=1
+                      if tag=='tr':self.rows+=1
+                      if tag=='a':self.links.append(a.get('href',''))
+                      if tag in ('p','h1','h2','h3','li','td','th','tr','br'):self.parts.append(' ')
+              def handle_endtag(self,tag):
+                  if tag=='article' and self.inside:self.inside=False
+                  if self.inside and tag in ('p','h1','h2','h3','li','td','th','tr'):self.parts.append(' ')
+              def handle_data(self,data):
+                  if self.inside:self.parts.append(data)
+              def signature(self):return (re.sub(r'\s+',' ',''.join(self.parts)).strip(),sorted(self.links),self.tables,self.rows)
+          def parse(s):
+              x=Parse();x.feed(s);return x
+          def get(name):
+              req=urllib.request.Request(base+urllib.parse.quote(str(name)),headers={'Cache-Control':'no-cache','User-Agent':'FOS2027-NT24-Exact-Audit/1.0'})
+              with urllib.request.urlopen(req,timeout=25) as res:
+                  assert res.status==200,(name,res.status)
+                  return res.read()
+          expected={}
+          for name in sorted(set(docs)|refs):
+              x=parse((root/name).read_text(encoding='utf-8'))
+              sig=x.signature()
+              assert len(sig[0])>500,(name,len(sig[0]))
+              if name in refs:
+                  assert 'index.html' in x.links and 'index.html#nt-reference' in x.links,name
+                  assert (refs-{name})<=set(x.links),(name,x.links)
+                  assert x.tables>=1,name
+              expected[name]=sig
+              print('RENDER PASS',name,len(sig[0]),flush=True)
+          def index_check(s):
+              assert 'id="nt-reference"' in s
+              assert all('href="'+name+'"' in s for name in refs|{'revision-2026-12-15.html'})
+          index_check((root/'index.html').read_text(encoding='utf-8'))
+          for attempt in range(18):
+              try:
+                  index_check(get('index.html').decode('utf-8'))
+                  for name,sig in expected.items():
+                      assert parse(get(name).decode('utf-8')).signature()==sig,(name,'live article differs')
+                      print('LIVE EXACT CONTENT PASS',name,flush=True)
+                  for name in downloads:
+                      a=hashlib.sha256(get(name)).hexdigest()
+                      b=hashlib.sha256((source/name).read_bytes()).hexdigest()
+                      assert a==b,(name,a,b)
+                      print('LIVE SHA256 PASS',name,a,flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==17:raise
+                  time.sleep(8)
+          print('PASS: 27 revised articles, all 5 reference navigation blocks, and 29 changed downloads match exact main',flush=True)
+          PY
