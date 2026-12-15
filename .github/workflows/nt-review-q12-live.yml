@@ -1,0 +1,54 @@
+name: NT question 12 exact live release
+on:
+  push:
+    branches: ['nt-review/q12']
+    paths: ['.github/workflows/nt-review-q12-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4534c588445f02cc392000caa8a41231defa0032
+      - name: Compare live answer markers and every changed download byte-for-byte
+        run: |
+          python - <<'PY'
+          import hashlib, time, urllib.request, urllib.parse
+          from pathlib import Path
+          root=Path('subjects/nt/2027')
+          base='https://exams.logoscosmos.org/'
+          markers={
+            'l3':['Ефраим','Каиафа','смоковницы','виноградарях','Еллины','десять дев','Августина','сребреников','κειρίαι'],
+            'l2':['Ефраим','Каиафа','смоковницы','виноградарях','Еллины','десять дев','Августином','сребреников','лепты'],
+            'l1':['Ефраим','Каиафа','смоковница','виноградари','Еллины','десять дев','Августин','сребреников','лепты'],
+          }
+          downloads=[root/'pdf'/f'q12-{l}.pdf' for l in markers]
+          downloads += [root/'pdf'/f'{l}.pdf' for l in markers]
+          downloads += [root/'pdf/full-l3-l2-l1.pdf', root/'docx/Новый_Завет_2027_L1-L2-L3.docx']
+          def get(path):
+              req=urllib.request.Request(base+urllib.parse.quote(str(path)),headers={'Cache-Control':'no-cache','User-Agent':'FOS2027-Q12-Exact-Audit/1.0'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  assert res.status==200, str(path)
+                  return res.read()
+          for attempt in range(12):
+              try:
+                  for l,checks in markers.items():
+                      p=root/f'q12-{l}.html'
+                      body=get(p).decode('utf-8')
+                      assert all(m in body for m in checks), str(p)
+                      print('LIVE CONTENT PASS',p,flush=True)
+                  for p in downloads:
+                      a=hashlib.sha256(get(p)).hexdigest()
+                      b=hashlib.sha256(p.read_bytes()).hexdigest()
+                      assert a==b, str(p)
+                      print('LIVE SHA256 PASS',p,a,flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          print('PASS: 3 revised HTML answers and all 8 changed downloads match main',flush=True)
+          PY
