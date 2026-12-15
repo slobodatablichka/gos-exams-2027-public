@@ -1,0 +1,96 @@
+name: NT reference materials exact live release
+on:
+  push:
+    branches: ['nt-review/reference']
+    paths: ['.github/workflows/nt-reference-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 22441af22fe8c978b6929a96cf7b70bf2826e877
+      - name: Check official sources and unchanged downloads
+        run: python scripts/check-current-fos-2027.py --root .
+      - name: Render actual Jekyll pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./rendered-reference
+      - name: Verify five reference pages, navigation and exact visible content over HTTPS
+        run: |
+          python - <<'PY'
+          import html, re, time, urllib.request, urllib.parse
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root=Path('rendered-reference/subjects/nt/2027')
+          base='https://exams.logoscosmos.org/subjects/nt/2027/'
+          docs={
+            'isagogics.html':['Исагогика Нового Завета','27 книгам','Пастырские послания','Послание к Евреям','95–96'],
+            'gospel-chronology.html':['Евангельская хронология','четырехпасхальную','7 апреля','40-й день','Пятидесятница'],
+            'gospel-synopsis.html':['Евангельский синопсис','Слепорожденный','16:13–19','Пустой гроб','Море Тивериадское'],
+            'glossary.html':['Словарь ключевых понятий','Логос','Параклет','Парусия','Хилиазм'],
+            'apostolic-chronology.html':['Апостольская хронология','46–49','50–53','53–58','Мальты','57–58'],
+          }
+          class Parse(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.inside=False;self.depth=0;self.parts=[];self.links=[];self.tables=0;self.rows=0
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='article' and a.get('id')=='kinovar-study-body': self.inside=True
+                  if self.inside:
+                      if tag=='table':self.tables+=1
+                      if tag=='tr':self.rows+=1
+                      if tag=='a':self.links.append(a.get('href',''))
+                      if tag in ('p','h1','h2','h3','li','td','th','tr','br'):self.parts.append(' ')
+              def handle_endtag(self,tag):
+                  if tag=='article' and self.inside:self.inside=False
+                  if self.inside and tag in ('p','h1','h2','h3','li','td','th','tr'):self.parts.append(' ')
+              def handle_data(self,data):
+                  if self.inside:self.parts.append(data)
+              def body(self):return re.sub(r'\s+',' ',''.join(self.parts)).strip()
+          def parse(s):
+              x=Parse();x.feed(s);return x
+          def get(name):
+              req=urllib.request.Request(base+urllib.parse.quote(name),headers={'Cache-Control':'no-cache','User-Agent':'FOS2027-NT-Reference-Audit/1.0'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  assert res.status==200,(name,res.status)
+                  return res.read().decode('utf-8')
+          expected={}
+          questions=set()
+          for name,markers in docs.items():
+              x=parse((root/name).read_text(encoding='utf-8'))
+              body=x.body()
+              assert len(body)>3000,(name,len(body))
+              assert all(m.casefold() in body.casefold() for m in markers),(name,[m for m in markers if m.casefold() not in body.casefold()])
+              assert 'index.html' in x.links and 'index.html#nt-reference' in x.links,name
+              assert all(k in x.links for k in docs if k!=name),(name,x.links)
+              assert x.tables>=1,name
+              for l in x.links:
+                  if re.fullmatch(r'q\d{2}-l3\.html',l):questions.add(l)
+                  if not l.startswith(('https://','http://','#')):
+                      assert (root/l.split('#')[0]).is_file(),(name,l)
+              expected[name]=(body,sorted(x.links),x.tables,x.rows)
+              print('RENDER PASS',name,'tables',x.tables,'rows',x.rows,'characters',len(body),flush=True)
+          assert questions=={f'q{n:02}-l3.html' for n in range(1,26)},sorted(questions)
+          idx=(root/'index.html').read_text(encoding='utf-8')
+          assert 'id="nt-reference"' in idx and all('href="'+name+'"' in idx for name in docs)
+          for attempt in range(20):
+              try:
+                  idx=get('index.html')
+                  assert 'id="nt-reference"' in idx and all('href="'+name+'"' in idx for name in docs)
+                  for name in docs:
+                      x=parse(get(name))
+                      assert (x.body(),sorted(x.links),x.tables,x.rows)==expected[name],(name,'live content differs')
+                      print('LIVE EXACT CONTENT PASS',name,flush=True)
+                  print('PASS: five reference pages, catalog, cross-links, all 25 question destinations, exact rendered article text and table structure',flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==19:raise
+                  time.sleep(8)
+          PY
