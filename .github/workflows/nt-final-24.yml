@@ -1,0 +1,45 @@
+name: NT final 24 staged derivatives
+on:
+  push:
+    branches: ['nt-review/final-24']
+    paths:
+      - '.github/workflows/nt-final-24.yml'
+      - 'scripts/nt-final-24.py'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nt-review/final-24
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing generator dependencies
+        run: |
+          python -m pip install reportlab markdown beautifulsoup4 pypdf pillow python-docx
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core poppler-utils
+      - name: Build and verify scoped derivatives
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python scripts/nt-final-24.py --question 3 6 10 11 12 17 20 21 22 23 24 25 --source-revision 07092011b8a8ffbd102499a2dab3c8bd4f5c6fb0 --base d7753f14c04000f1634ad582f0416ff77febf3ee
+          python scripts/check-current-fos-2027.py --root .
+          git diff --check -- '*.md' '*.json' '*.py' '*.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nt-final-24-print-proofs
+          path: nt-review-proofs/
+          if-no-files-found: error
+      - name: Commit only validated derivatives to staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subjects/nt/2027/pdf subjects/nt/2027/pdf-manifest.json subjects/nt/2027/docx/
+          git diff --cached --check -- '*.md' '*.json' '*.py' '*.yml'
+          git commit -m "НЗ-24: synchronized final scoped PDF and DOCX derivatives"
+          git push origin HEAD:refs/heads/nt-review/final-24
