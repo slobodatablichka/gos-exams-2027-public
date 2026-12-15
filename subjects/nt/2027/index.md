@@ -7,6 +7,8 @@ kinovar_hero: "БЗ-06"
 
 <section class="quiet-group" id="additional-sources"><h2>Библиотека</h2><div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="https://library.logoscosmos.org/bpds/gos-exams-2027/nt/additional-sources-2027/index.html">Дополнительные источники по Новому Завету</a></div></section>
 
+<section class="quiet-group" id="nt-reference"><h2>Справочные материалы</h2><div class="quiet-entry-grid"><a class="quiet-button quiet-entry" href="isagogics.html">Исагогика Нового Завета</a><a class="quiet-button quiet-entry" href="gospel-chronology.html">Евангельская хронология</a><a class="quiet-button quiet-entry" href="gospel-synopsis.html">Евангельский синопсис</a><a class="quiet-button quiet-entry" href="glossary.html">Словарь ключевых понятий</a><a class="quiet-button quiet-entry" href="apostolic-chronology.html">Апостольская хронология</a></div></section>
+
 <div class="quiet-questions" id="questions" markdown="1">
 
 <section markdown="1" class="quiet-question" id="q01"><p class="fos-number">Вопрос 1</p><p class="quiet-question-text"><a href="q01-l3.html">Классификация рукописей Нового Завета и важнейшие представители отдельных групп. История перевода Нового Завета на славянский и русский язык. Православные принципы толкования Священного Писания.</a></p><div class="quiet-actions"><a class="quiet-button quiet-material" href="q01-l3.html">L3</a><a class="quiet-button quiet-material" href="q01-l2.html">L2</a><a class="quiet-button quiet-material" href="q01-l1.html">L1</a></div>
