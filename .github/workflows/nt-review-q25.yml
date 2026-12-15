@@ -1,0 +1,46 @@
+name: NT question 25 staged derivatives
+on:
+  push:
+    branches: ['nt-review/q25']
+    paths:
+      - 'subjects/nt/2027/q25-*.md'
+      - 'scripts/nt-review-release.py'
+      - '.github/workflows/nt-review-q25.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nt-review/q25
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing generator dependencies
+        run: |
+          python -m pip install reportlab markdown beautifulsoup4 pypdf pillow python-docx
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core poppler-utils
+      - name: Build and verify scoped derivatives
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python scripts/nt-review-release.py --question 25 --source-revision a2fc6d0b99d1d5714eef6dff9ec793f5b3356829 --base 960b747e95c484a07791397f48abfd8773d124a3
+          python scripts/check-current-fos-2027.py --root .
+          git diff --check -- '*.md' '*.json' '*.py' '*.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nt-q25-print-proofs
+          path: nt-review-proofs/
+          if-no-files-found: error
+      - name: Commit only validated derivatives to staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subjects/nt/2027/pdf/q25-l*.pdf subjects/nt/2027/pdf/l1.pdf subjects/nt/2027/pdf/l2.pdf subjects/nt/2027/pdf/l3.pdf subjects/nt/2027/pdf/full-l3-l2-l1.pdf subjects/nt/2027/pdf-manifest.json subjects/nt/2027/docx/
+          git diff --cached --check -- '*.md' '*.json' '*.py' '*.yml'
+          git commit -m "НЗ-21: synchronized Q25 PDF and DOCX derivatives"
+          git push origin HEAD:refs/heads/nt-review/q25
