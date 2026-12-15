@@ -16,7 +16,7 @@ jobs:
       - name: Compare live answer markers and every changed download byte-for-byte
         run: |
           python - <<'PY'
-          import hashlib, time, urllib.request, urllib.parse
+          import hashlib, time, urllib.request, urllib.parse, html, re
           from pathlib import Path
           root=Path('subjects/nt/2027')
           base='https://exams.logoscosmos.org/'
@@ -34,8 +34,10 @@ jobs:
                   for q,checks in markers.items():
                       for l in ('l3','l2','l1'):
                           p=root/f'q{q}-{l}.html'
-                          body=get(p).decode('utf-8').casefold()
-                          assert all(m.casefold() in body for m in checks), str(p)
+                          body=html.unescape(re.sub(r'<[^>]+>', ' ', get(p).decode('utf-8')))
+                          body=re.sub(r'\s+', ' ', body).casefold()
+                          missing=[m for m in checks if m.casefold() not in body]
+                          assert not missing, (str(p), missing, body[-15000:])
                           print('LIVE CONTENT PASS',p,flush=True)
                   for p in downloads:
                       a=hashlib.sha256(get(p)).hexdigest()
