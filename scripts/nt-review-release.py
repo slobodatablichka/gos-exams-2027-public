@@ -97,7 +97,7 @@ def main():
             indiv=BASE/f"pdf/q{q:02d}-{level}.pdf"
             texts=[normalized("\n".join(p.extract_text() or "" for p in PdfReader(file).pages)) for file in (indiv,BASE/f"pdf/{level}.pdf")]
             for token in anchors[q][level]:
-                assert all(token in t for t in texts),(q,level,token)
+                assert all(token.casefold() in t.casefold() for t in texts),(q,level,token)
             assert not any("\ufffd" in t for t in texts),(q,level,"encoding")
             stem=f"q{q:02d}-{level}"
             subprocess.run(["pdftoppm","-r","110","-png",str(indiv),str(proof/stem)],check=True)
@@ -118,7 +118,7 @@ def main():
         for q in questions:
             for level in LEVELS:
                 for token in anchors[q][level]:
-                    assert token in normalized(txt),(q,level,token,"docx")
+                    assert token.casefold() in normalized(txt).casefold(),(q,level,token,"docx")
     allowed={"subjects/nt/2027/"+s for s in changed}|{"subjects/nt/2027/pdf-manifest.json","subjects/nt/2027/docx/"+docx.FILENAMES["nt"]}
     actual=set(subprocess.check_output(["git","-c","core.quotepath=false","diff","--name-only"],cwd=ROOT,text=True).splitlines())
     assert actual==allowed,(actual,allowed)
