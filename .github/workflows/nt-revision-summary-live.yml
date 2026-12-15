@@ -1,0 +1,87 @@
+name: NT revision summary and catalog live verification
+on:
+  push:
+    branches: ['nt-review/revision-2026-12-15']
+    paths: ['.github/workflows/nt-revision-summary-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d7753f14c04000f1634ad582f0416ff77febf3ee
+      - name: Validate unchanged exam materials
+        run: python scripts/check-current-fos-2027.py --root .
+      - name: Render actual pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./rendered-revision
+      - name: Verify actual catalog and revision page
+        run: |
+          python - <<'PY'
+          import re, time, urllib.request
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root=Path('rendered-revision/subjects/nt/2027')
+          name='revision-2026-12-15.html'
+          base='https://exams.logoscosmos.org/subjects/nt/2027/'
+          library='https://library.logoscosmos.org/bpds/gos-exams-2027/'
+          additional=library+'nt/additional-sources-2027/index.html'
+          class Parse(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.inside=False;self.parts=[];self.links=[];self.rows=0
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if t=='article' and a.get('id')=='kinovar-study-body':self.inside=True
+                  if self.inside:
+                      if t=='a':self.links.append(a.get('href',''))
+                      if t=='tr':self.rows+=1
+                      if t in ('p','h1','h2','li','td','th','tr'):self.parts.append(' ')
+              def handle_endtag(self,t):
+                  if t=='article':self.inside=False
+                  if self.inside and t in ('p','h1','h2','li','td','th','tr'):self.parts.append(' ')
+              def handle_data(self,d):
+                  if self.inside:self.parts.append(d)
+              def result(self):
+                  return re.sub(r'\s+',' ',''.join(self.parts)).strip(),sorted(self.links),self.rows
+          def parse(s):
+              x=Parse();x.feed(s);return x.result()
+          def catalog(s):
+              start=s.index('class="quiet-downloads"')
+              end=s.index('</section>',start)
+              assert s.count('id="additional-sources"')==1
+              assert start<s.index('id="additional-sources"')<end
+              assert start<s.index('href="'+additional+'"')<end
+              assert s.count('href="'+additional+'"')==1
+              assert start<s.index('href="'+name+'"')<end
+              assert 'href="'+library+'"' in s[start:end]
+              assert s.index('id="nt-reference"')<s.index('id="questions"')<start
+              assert len(re.findall(r'class="quiet-question" id="q\d{2}"',s))==25
+          expected=parse((root/name).read_text(encoding='utf-8'))
+          catalog((root/'index.html').read_text(encoding='utf-8'))
+          body,links,rows=expected
+          assert rows==26 and all(f'q{n:02}-l3.html' in links for n in range(1,26))
+          assert all(n in links for n in ['index.html','isagogics.html','gospel-chronology.html','gospel-synopsis.html','glossary.html','apostolic-chronology.html'])
+          assert all(x in body for x in ['15.12.2026','75 учебных текстов','62 выполнены полностью','шесть — частично','еще не проведена'])
+          print('RENDER PASS: all 25 question rows, five reference links, catalog lower section',flush=True)
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache','User-Agent':'FOS2027-NT-Revision-Audit/1.0'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  assert res.status==200
+                  return res.read().decode('utf-8')
+          for attempt in range(20):
+              try:
+                  catalog(get('index.html'))
+                  assert parse(get(name))==expected
+                  print('LIVE PASS: catalog location and exact revision article content and links',flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==19:raise
+                  time.sleep(8)
+          PY
