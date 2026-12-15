@@ -1,0 +1,53 @@
+name: NT questions 23 and 24 exact live release
+on:
+  push:
+    branches: ['nt-review/q23-24']
+    paths: ['.github/workflows/nt-review-q23-24-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 960b747e95c484a07791397f48abfd8773d124a3
+      - name: Compare live answer markers and every changed download byte-for-byte
+        run: |
+          python - <<'PY'
+          import hashlib, time, urllib.request, urllib.parse, html, re
+          from pathlib import Path
+          root=Path('subjects/nt/2027')
+          base='https://exams.logoscosmos.org/'
+          markers={23:['63–65','66–67','блюститель','старейшина','единобрачи','чистой совести','домостроитель','здрав'],24:['50–51','50–52','64–67','130','Паруси','сретение','тайна беззакония','удерживающее','новое небо','долготерпение']}
+          downloads=[root/'pdf'/f'q{q}-{l}.pdf' for q in markers for l in ('l3','l2','l1')]
+          downloads += [root/'pdf'/f'{l}.pdf' for l in ('l3','l2','l1')]
+          downloads += [root/'pdf/full-l3-l2-l1.pdf', root/'docx/Новый_Завет_2027_L1-L2-L3.docx']
+          def get(path):
+              req=urllib.request.Request(base+urllib.parse.quote(str(path)),headers={'Cache-Control':'no-cache','User-Agent':'FOS2027-Q23-24-Exact-Audit/1.0'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  assert res.status==200, str(path)
+                  return res.read()
+          for attempt in range(12):
+              try:
+                  for q,checks in markers.items():
+                      for l in ('l3','l2','l1'):
+                          p=root/f'q{q}-{l}.html'
+                          body=html.unescape(re.sub(r'<[^>]+>', ' ', get(p).decode('utf-8')))
+                          body=re.sub(r'\s+', ' ', body).casefold()
+                          missing=[m for m in checks if m.casefold() not in body]
+                          assert not missing, (str(p), missing, body[-15000:])
+                          print('LIVE CONTENT PASS',p,flush=True)
+                  for p in downloads:
+                      a=hashlib.sha256(get(p)).hexdigest()
+                      b=hashlib.sha256(p.read_bytes()).hexdigest()
+                      assert a==b, str(p)
+                      print('LIVE SHA256 PASS',p,a,flush=True)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,repr(e),flush=True)
+                  if attempt==11: raise
+                  time.sleep(8)
+          print('PASS: 6 revised HTML answers and all 11 changed downloads match main',flush=True)
+          PY
